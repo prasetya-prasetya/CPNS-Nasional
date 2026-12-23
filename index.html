@@ -248,4 +248,50 @@ gantiFree(document.body);
 new MutationObserver(function(){ gantiFree(document.body); })
   .observe(document.body,{childList:true,subtree:true});
 </script>
+ <script>
+// ANALISIS HASIL PER SUBTES + BAGIKAN WA
+let analisisTerpasang="";
+function pasangAnalisis(){
+  try{
+    if(typeof soal==="undefined"||typeof jaw==="undefined")return;
+    if(jaw.filter(function(x){return x>=0}).length<soal.length)return;
+    let kunci=mode+"|"+jaw.join(",");
+    if(kunci===analisisTerpasang)return;
+    let target=null;
+    document.querySelectorAll(".card,div").forEach(function(el){
+      if(el.innerText&&el.innerText.includes("Nilai")&&el.innerText.length<600)target=el;
+    });
+    if(!target)return;
+    analisisTerpasang=kunci;
+    let kat=["TWK","TIU","TKP"], baris="", ringkas=[];
+    kat.forEach(function(k){
+      let tot=0,benar=0;
+      soal.forEach(function(s,idx){
+        if(s[0]===k){tot++;if(jaw[idx]===s[5])benar++;}
+      });
+      let persen=tot?Math.round(benar/tot*100):0;
+      let status=persen>=80?"✅ Kuat":persen>=60?"⚠️ Cukup, perlu diasah":"❌ Lemah, fokus latihan di sini";
+      baris+="<p><b>"+k+"</b>: benar "+benar+" dari "+tot+" ("+persen+"%)<br>"+status+"</p>";
+      ringkas.push(k+" "+benar+"/"+tot+" ("+persen+"%)");
+    });
+    let lemah=kat[0],min=101;
+    kat.forEach(function(k){
+      let tot=0,benar=0;
+      soal.forEach(function(s,idx){if(s[0]===k){tot++;if(jaw[idx]===s[5])benar++;}});
+      let p=tot?benar/tot*100:0; if(p<min){min=p;lemah=k;}
+    });
+    let teks="Saya baru selesai "+mode+" di CPNS-NASIONAL 🇮🇩\n"+
+      ringkas.join("\n")+"\nFokus latihan saya berikutnya: "+lemah+
+      "\nYuk latihan SKD TWK TIU TKP bareng, ada tryout FREE-nya!";
+    let div=document.createElement("div");
+    div.innerHTML="<hr><h3>📊 Analisis Hasil per Subtes</h3>"+baris+
+      "<p>🎯 Fokus latihan berikutnya: <b>"+lemah+"</b></p>"+
+      '<a class="btn" style="display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none" target="_blank" href="https://wa.me/?text='+
+      encodeURIComponent(teks)+'">📲 BAGIKAN HASIL KE WHATSAPP</a>';
+    target.appendChild(div);
+  }catch(e){}
+}
+new MutationObserver(function(){setTimeout(pasangAnalisis,300);})
+  .observe(document.body,{childList:true,subtree:true});
+</script>
 </body></html>
