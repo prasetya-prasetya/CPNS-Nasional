@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPNS-Nasional</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f3f5f9}
+header{background:#0b2a6b;color:#fff;padding:16px}
+.wrap{max-width:520px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px}
+.blue{background:#0b2a6b;color:#fff}.yellow{background:#ffcc00}
+.opt{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff}
+.correct{background:#d9f8d9}.wrong{background:#ffdede}
+.hide{display:none}.small{font-size:12px;color:#666}
+input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+.chat{background:#eef2ff;padding:10px;border-radius:10px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>🇮🇩 CPNS-Nasional</h1><p>Tryout SKD Nasional • TWK TIU TKP • AI Tutor</p></header>
+<div class="wrap" id="home">
+<div class="card"><b>GRATIS</b><h2>Tryout 1 - SKD Nasional</h2><p class="small">15 Soal • TWK 5 TIU 5 TKP 5 • Pembahasan AI + Alasan Nilai 1-5</p><button class="btn blue" onclick="start()">▶ MULAI TRYOUT GRATIS</button></div>
+<div class="card"><h3>🔒 Tryout 2-20 Premium</h3><p class="small">110 Soal • 100 Menit • 1.500 Bank Soal • Ranking Nasional • AI Psikotes • AI Wawancara • Video</p><button class="btn yellow" onclick="alert('Terkunci. Premium Rp39.000 untuk buka semua. Kode promo: NASIONAL39 jadi Rp29.000')">🔓 BUKA PREMIUM Rp39.000</button></div>
+<div class="card"><h3>🏆 Ranking Nasional</h3><p>1. Rizky - 432<br>2. Sari - 421<br>3. Andi - 415<br>5. Kamu - ??? Kerjakan Tryout 1 dulu</p></div>
+<div class="card"><h3>🤖 AI Tutor CPNS-Nasional</h3><p class="small">Tanya apa saja. Contoh: deret, pancasila, tkp, passing grade</p><div id="chatBox"><div class="chat">Halo! Aku AI Tutor kamu. Mau tanya materi apa hari ini?</div></div><input id="q" placeholder="Ketik pertanyaan kamu..."><button class="btn blue" onclick="askAI()">TANYA AI TUTOR</button></div>
+<div class="card"><h3>💎 Premium Sekali Bayar</h3><p><b>Rp39.000</b> / 3 Bulan<br><b>Rp65.000</b> / Sampai Lulus + AI Tutor + AI Wawancara + Grup WA Nasional<br><b>Rp99.000</b> / Lifetime</p><input id="promo" placeholder="Kode Promo: NASIONAL39"><button class="btn yellow" onclick="cekPromo()">CEK PROMO</button><p id="promoMsg" class="small"></p></div>
+</div>
+<div class="wrap hide" id="tryout"><div class="card"><b id="title"></b><p id="soal"></p><div id="opsi"></div><div id="bahas" class="chat hide"></div><button class="btn blue hide" id="next" onclick="nextQ()">BERIKUTNYA →</button></div></div>
+<div class="wrap hide" id="hasil"><div class="card"><h2>Hasil Kamu</h2><p id="skor"></p><p id="analisis" class="chat"></p><button class="btn yellow" onclick="alert('Premium Rp39.000 - Kode NASIONAL39 jadi Rp29.000')">BUKA TRYOUT 2-20</button><button class="btn blue" onclick="location.reload()">ULANGI GRATIS</button></div></div>
+<script>
+const soal=[
+{q:"[TWK] Sila ke-4 Pancasila adalah...",o:["Ketuhanan","Kemanusiaan","Persatuan","Kerakyatan","Keadilan"],a:3,e:"Jawaban D Nilai 5. Kerakyatan = musyawarah demokrasi."},
+{q:"[TWK] Indonesia adalah negara hukum, Pasal...",o:["1 ayat 1","1 ayat 2","1 ayat 3","2 ayat 1","3 ayat 1"],a:2,e:"Jawaban C Nilai 5. Pasal 1 ayat 3 UUD 1945."},
+{q:"[TWK] Bhinneka Tunggal Ika artinya...",o:["Satu bangsa","Berbeda-beda tetap satu","Bersatu teguh","Satu semua","Beragam sama"],a:1,e:"Jawaban B Nilai 5."},
+{q:"[TWK] Bela negara bagi mahasiswa...",o:["Demo anarkis","Belajar sungguh-sungguh","Tidak peduli","Sebar hoaks","Bolos"],a:1,e:"Jawaban B Nilai 5. Bela negara sipil."},
+{q:"[TWK] Sinonim ABSTRAK...",o:["Nyata","Majemuk","Tidak berwujud","Jelas","Konkret"],a:2,e:"Jawaban C Nilai 5."},
+{q:"[TIU] 2,4,8,16,...",o:["20","24","28","32","36"],a:3,e:"Jawaban D Nilai 5. Pola x2 terus."},
+{q:"[TIU] BUKU:MEMBACA = PISAU:...",o:["Tajam","Dapur","MEMOTONG","Besi","Makan"],a:2,e:"Jawaban C Nilai 5. Alat : fungsi."},
+{q:"[TIU] Semua PNS adalah ASN. Budi PNS. Maka Budi...",o:["Bukan ASN","Adalah ASN","Mungkin ASN","TNI","Tidak tahu"],a:1,e:"Jawaban B Nilai 5. Silogisme pasti."},
+{q:"[TIU] Antonim SETIA...",o:["Jujur","Khianat","Taat","Patuh","Rajin"],a:1,e:"Jawaban B Nilai 5."},
+{q:"[TIU] 15% dari 200...",o:["20","25","30","35","40"],a:2,e:"Jawaban C Nilai 5. 10%=20, 5%=10 total 30."},
+{q:"[TKP] Warga marah antrean lama, sistem error. Kamu...",o:["Suruh diam","Abaikan","Minta maaf, jelaskan, beri solusi","Salahkan IT","Suruh pulang"],a:2,e:"C Nilai 5: empati+solusi. A,B Nilai 1. D,E Nilai 2."},
+{q:"[TKP] Rekan minta kerjakan tugasnya, tugasmu menumpuk...",o:["Tolak kasar","Terima semua","Selesaikan tugasmu dulu lalu bantu sebisanya","Marahi rekan","Pura-pura sakit"],a:2,e:"C Nilai 5: prioritas+teamwork. B Nilai 3. Lainnya 1-2."},
+{q:"[TKP] Teman titip absen ke kamu...",o:["Bantu titip","Tolak sopan, jelaskan pelanggaran","Ikut titip","Diam","Lapor kasar di grup"],a:1,e:"B Nilai 5: integritas+sopan. D Nilai 3. A,C Nilai 1."},
+{q:"[TKP] Rekan beda budaya, cara bicara beda...",o:["Jauhi","Ejek","Hargai dan pahami","Paksakan budaya sendiri","Laporkan"],a:2,e:"C Nilai 5: toleransi. Lainnya 1-2."},
+{q:"[TKP] Atasan minta kirim data rahasia via WA pribadi...",o:["Kirim saja","Kirim via channel resmi aman, jelaskan risiko","Sebar ke grup","Tolak tanpa penjelasan","Suruh orang lain"],a:1,e:"B Nilai 5: keamanan data. D Nilai 3. A Nilai 2. C,E Nilai 1."}
+];
+let i=0,skor=0,twk=0,tiu=0,tkp=0;
+function start(){home.classList.add('hide');tryout.classList.remove('hide');show()}
+function show(){let s=soal[i];title.innerText='Soal '+(i+1)+' / 15';soalEl=document.getElementById('soal');soalEl.innerText=s.q;bahas.classList.add('hide');next.classList.add('hide');opsi.innerHTML='';s.o.forEach((o,idx)=>{let b=document.createElement('button');b.className='opt';b.innerText='ABCDE'[idx]+'. '+o;b.onclick=()=>jawab(b,idx);opsi.appendChild(b)})}
+function jawab(b,idx){let s=soal[i];document.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(idx==s.a){b.classList.add('correct');skor+=5;if(i<5)twk+=5;else if(i<10)tiu+=5;else tkp+=5}else{b.classList.add('wrong');document.querySelectorAll('.opt')[s.a].classList.add('correct')}bahas.innerText=s.e;bahas.classList.remove('hide');next.classList.remove('hide')}
+function nextQ(){i++;if(i>=soal.length){tryout.classList.add('hide');hasil.classList.remove('hide');document.getElementById('skor').innerHTML='Total <b>'+skor+'/75</b><br>TWK '+twk+' TIU '+tiu+' TKP '+tkp;let lemah=twk<=tiu&&twk<=tkp?'TWK':tiu<=tkp?'TIU':'TKP';analisis.innerText='AI Analisis: Kamu paling lemah di '+lemah+'. Besok fokus 10 soal '+lemah+' ya. Target aman nasional TWK 65+ TIU 80+ TKP 166+'}else show()}
+function askAI(){let t=q.value.toLowerCase();let j='Pertanyaan bagus! Di Premium, AI Tutor jawab full dengan trik cepat. Untuk demo, coba tanya: deret, pancasila, tkp, passing grade.';if(t.includes('deret'))j='Trik deret: cek dulu x2, x3, +2+4+6. Contoh 2,4,8,16 itu x2 jadi 32.';if(t.includes('pancasila'))j='Pancasila: 1 Ketuhanan, 2 Kemanusiaan, 3 Persatuan, 4 Kerakyatan, 5 Keadilan. Sering keluar sila 4 dan 5.';if(t.includes('tkp'))j='TKP tidak ada salah, nilai 1-5. Pilih yang paling empati, solutif, profesional, jujur.';if(t.includes('passing')||t.includes('grade'))j='Passing grade SKD: TWK 65, TIU 80, TKP 166. Target aman total 311+.';chatBox.innerHTML+='<div class="chat"><b>Kamu:</b> '+q.value+'</div><div class="chat"><b>AI Tutor:</b> '+j+'</div>';q.value=''}
+function cekPromo(){promoMsg.innerText=promo.value.toUpperCase()=='NASIONAL39'?'✅ Benar! Premium jadi Rp29.000':'❌ Coba kode NASIONAL39'}
+</script>
+</body>
+</html>
