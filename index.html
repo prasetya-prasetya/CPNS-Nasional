@@ -112,7 +112,7 @@ if(!deviceId){deviceId="dev-"+Date.now()+"-"+Math.random().toString(36).slice(2,
 let kartu=document.createElement("div");
 kartu.className="card";kartu.style.border="2px solid #0b2a6b";
 kartu.innerHTML='<h3>🔑 LOGIN KODE PREMIUM / FULL</h3><p class="small">Sudah beli? Masukkan kode dari admin. 1 kode hanya untuk 1 HP.</p><input id="kodeInput" placeholder="Contoh: TES8492" style="text-transform:uppercase"><button class="btn blue" id="btnLogin">MASUK PREMIUM</button><p class="small" id="loginInfo"></p><div id="premiumMenu" class="hide"><button class="btn purple" onclick="startPremium(45)">▶ TRYOUT PREMIUM 45 SOAL ACAK</button><button class="btn orange" id="btnFull" onclick="startPremium(110)">🔥 FULL 110 SOAL CAT</button></div>';
-document.getElementById("home").prepend(kartu);
+let homeEl=document.getElementById("home");homeEl.insertBefore(kartu,homeEl.children[4]);
 function acak(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startPremium(n){mode=n==110?"FULL 110 Soal":"Premium 45 Soal";soal=[];while(soal.length<n)soal=soal.concat(acak(S));soal=soal.slice(0,n);i=0;jaw=new Array(n).fill(-1);mulai()}
 async function loginKode(){
