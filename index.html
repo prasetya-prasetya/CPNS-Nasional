@@ -141,4 +141,58 @@ document.getElementById("btnLogin").onclick=loginKode;
 let kodeTersimpan=localStorage.getItem("cpns_kode");
 if(kodeTersimpan){document.getElementById("kodeInput").value=kodeTersimpan;loginKode()}
 </script>
+ <script>
+const S2=[
+["TWK","Pancasila FR2024","Lambang sila ke-2...",["Bintang","Rantai","Beringin","Banteng","Padi Kapas"],1,"Proses: Sila 2 Kemanusiaan lambang Rantai. Solusi B."],
+["TWK","UUD FR2024","Kebebasan beragama Pasal...",["27","28","29","30","31"],2,"Proses: Pasal 29 agama. Solusi C."],
+["TWK","Sejarah FR2023","Proklamasi dibacakan oleh...",["Soekarno","Hatta","Sjahrir","Sudirman","Ahmad Yani"],0,"Proses: Teks dibacakan Soekarno didampingi Hatta. Solusi A."],
+["TWK","NKRI FR2024","Lambang negara diatur Pasal...",["35","36","36A","37","38"],2,"Proses: 36 bahasa 36A lambang 36B lagu. Solusi C."],
+["TWK","Bela Negara FR2024","Pertahanan negara Pasal...",["27","29","30","31","33"],2,"Proses: Pasal 30 pertahanan keamanan. Solusi C."],
+["TWK","Bahasa FR2024","Sinonim KONKRET...",["Abstrak","Nyata","Samar","Umum","Sulit"],1,"Proses: Konkret artinya nyata berwujud. Solusi B."],
+["TWK","Pancasila FR2023","Sila ke-1 lambang...",["Bintang","Rantai","Beringin","Banteng","Padi Kapas"],0,"Proses: Sila 1 Ketuhanan Bintang. Solusi A."],
+["TWK","UUD FR2023","Pendidikan Pasal...",["29","30","31","32","33"],2,"Proses: Pasal 31 pendidikan. Solusi C."],
+["TWK","Integritas FR2024","Gratifikasi wajib...",["Diterima","Dilaporkan KPK","Dibagi","Disimpan","Ditolak diam"],1,"Proses: Gratifikasi dilaporkan ke KPK. Solusi B."],
+["TWK","NKRI FR2023","Laut sebagai penghubung disebut...",["Wawasan Nusantara","Otonomi","Desentralisasi","Federal","Konfederasi"],0,"Proses: Nusantara laut penghubung bukan pemisah. Solusi A."],
+["TWK","Sejarah FR2024","BPUPKI dibentuk tahun...",["1942","1943","1944","1945","1946"],3,"Proses: BPUPKI 1945 menyiapkan kemerdekaan. Solusi D."],
+["TWK","Pancasila FR2024","Musyawarah sila ke...",["1","2","3","4","5"],3,"Proses: Sila 4 Kerakyatan musyawarah mufakat. Solusi D."],
+["TWK","UUD FR2024","Bahasa negara Pasal...",["35","36","36A","37","38"],1,"Proses: Pasal 36 Bahasa Indonesia. Solusi B."],
+["TWK","Bahasa FR2023","Antonim MAYOR...",["Besar","Utama","Minor","Penting","Luas"],2,"Proses: Mayor lawan minor. Solusi C."],
+["TWK","NKRI FR2024","NKRI bentuk negara...",["Federal","Kesatuan","Monarki","Republik Serikat","Konfederasi"],1,"Proses: Pasal 1(1) Negara Kesatuan Republik. Solusi B."],
+["TIU","Deret FR2024","3,6,12,24,...",["30","36","42","48","54"],3,"Proses: Dikali 2 terus 24x2=48. Solusi D."],
+["TIU","Analogi FR2024","MATA:MELIHAT=TELINGA:...",["Kepala","MENDENGAR","Suara","Bunyi","Rambut"],1,"Proses: Organ dan fungsinya. Solusi B."],
+["TIU","Logika FR2024","Semua kucing mamalia. Milo kucing...",["Bukan","Mamalia","Mungkin","Burung","Tidak tahu"],1,"Proses: Ikuti premis semua. Solusi B."],
+["TIU","Antonim FR2024","Antonim KAYA...",["Miskin","Hemat","Boros","Sederhana","Pelit"],0,"Proses: Kaya lawan miskin. Solusi A."],
+["TIU","Hitung FR2024","25% dari 400...",["50","75","100","125","150"],2,"Proses: 25% seperempat 400 dibagi 4 =100. Solusi C."],
+["TIU","Deret FR2023","2,5,9,14,20,...",["24","25","26","27","28"],3,"Proses: Selisih +3+4+5+6 berikutnya +7 jadi 27. Solusi D."],
+["TIU","Hitung FR2024","5x-10=20 x=...",["4","5","6","7","8"],2,"Proses: 5x=30 x=6. Solusi C."],
+["TIU","Logika FR2023","Semua guru sabar. Rina guru...",["Tidak","Sabar","Mungkin","Murid","Tidak tahu"],1,"Proses: Semua guru sabar maka Rina sabar. Solusi B."],
+["TIU","Verbal FR2024","Sinonim CEPAT...",["Lambat","Lekas","Tenang","Diam","Santai"],1,"Proses: Cepat sinonim lekas. Solusi B."],
+["TIU","Numerik FR2024","Rata-rata 5,10,15,20...",["10","11","12","12,5","15"],3,"Proses: Total 50 dibagi 4 =12,5. Solusi D."],
+["TIU","Deret FR2024","100,90,81,73,...",["65","66","67","68","69"],1,"Proses: Selisih -10-9-8 berikutnya -7 jadi 66. Solusi B."],
+["TIU","Hitung FR2023","Harga 80rb diskon 10% bayar...",["70rb","72rb","74rb","76rb","78rb"],1,"Proses: Diskon 8rb bayar 72rb. Solusi B."],
+["TIU","Analogi FR2023","PETANI:SAWAH=NELAYAN:...",["Ikan","LAUT","Perahu","Jala","Pasar"],1,"Proses: Profesi tempat bekerja. Solusi B."],
+["TIU","Logika FR2024","Belajar maka lulus. Tidak lulus...",["Belajar","Tidak belajar","Mungkin","Lulus","Tidak tahu"],1,"Proses: Kontraposisi tidak lulus maka tidak belajar. Solusi B."],
+["TIU","Numerik FR2023","1,4,9,16,25,...",["30","32","36","40","49"],2,"Proses: Kuadrat 1 2 3 4 5 berikutnya 36. Solusi C."],
+["TKP","Pelayanan FR2024","Warga bingung syarat berkas...",["Suruh pulang","Jelaskan sabar beri daftar","Abaikan","Suruh tanya satpam","Marahi"],1,"Proses: Jelaskan sabar sampai paham. Solusi B nilai 5."],
+["TKP","Kerja Tim FR2024","Rekan sakit deadline dekat...",["Biarkan","Bantu bagi tugas","Salahkan","Ikut pulang","Diam"],1,"Proses: Bantu tim bagi tugas. Solusi B nilai 5."],
+["TKP","Integritas FR2024","Salah hitung uang warga lebih...",["Simpan","Kembalikan jujur","Bagi teman","Diam","Anggap rezeki"],1,"Proses: Jujur kembalikan kelebihan. Solusi B nilai 5."],
+["TKP","Sosial FR2024","Tetangga kantor beda agama puasa...",["Makan di depannya","Hormati jaga sikap","Ejek","Paksakan ikut","Jauhi"],1,"Proses: Hormati ibadah orang lain. Solusi B nilai 5."],
+["TKP","TIK FR2024","Aplikasi kantor update baru...",["Tolak","Pelajari dan pakai","Pakai cara lama","Suruh orang","Marahi IT"],1,"Proses: Adaptasi teknologi baru. Solusi B nilai 5."],
+["TKP","Pelayanan FR2023","Antrean panjang loket satu...",["Tutup loket","Buka loket tambahan","Diam","Pulang","Salahkan warga"],1,"Proses: Solusi tambah loket. Solusi B nilai 5."],
+["TKP","Integritas FR2023","Diminta tanda tangan berkas belum dicek...",["Tanda tangan","Cek dulu baru tanda tangan","Suruh rekan","Diam","Minta imbalan"],1,"Proses: Cek dulu tanggung jawab. Solusi B nilai 5."],
+["TKP","Kerja Tim FR2023","Ide rekan lebih baik dari idemu...",["Tolak","Dukung ide terbaik","Dendam","Diam","Salahkan"],1,"Proses: Dukung ide terbaik tim. Solusi B nilai 5."],
+["TKP","Profesional FR2024","Pekerjaan menumpuk bersamaan...",["Panik","Prioritaskan yang penting","Tinggalkan","Marah","Bolos"],1,"Proses: Prioritas dan kelola waktu. Solusi B nilai 5."],
+["TKP","TIK FR2023","Email mencurigakan minta password...",["Klik isi","Hapus laporkan IT","Teruskan teman","Balas","Simpan"],1,"Proses: Phishing hapus laporkan. Solusi B nilai 5."],
+["TKP","Pelayanan FR2024","Warga difabel datang sendiri...",["Abaikan","Sambut bantu aksesnya","Suruh pulang","Suruh orang lain","Diam"],1,"Proses: Pelayanan inklusif bantu akses. Solusi B nilai 5."],
+["TKP","Integritas FR2024","Lihat rekan pungli kecil...",["Ikut","Ingatkan laporkan jalur resmi","Diam","Minta bagian","Sebar gosip"],1,"Proses: Ingatkan dan laporkan resmi. Solusi B nilai 5."],
+["TKP","Sosial FR2023","Bencana di daerah lain...",["Abaikan","Donasi sesuai kemampuan","Ejek","Salahkan","Diam"],1,"Proses: Empati sosial donasi. Solusi B nilai 5."],
+["TKP","Kerja Tim FR2024","Rapat beda pendapat panas...",["Keluar","Dengarkan cari titik temu","Marah balik","Diam selamanya","Salahkan ketua"],1,"Proses: Dengarkan cari solusi bersama. Solusi B nilai 5."],
+["TKP","Profesional FR2023","Tugas baru belum pernah dikerjakan...",["Tolak","Pelajari tanya mentor","Suruh rekan","Diam","Pura-pura sakit"],1,"Proses: Belajar dan tanya mentor. Solusi B nilai 5."]
+];
+function startTryout2(){mode="Tryout 2 Premium";soal=S2;i=0;jaw=new Array(45).fill(-1);mulai()}
+let btn2=document.createElement("button");
+btn2.className="btn blue";btn2.innerText="▶ TRYOUT 2 - 45 SOAL BARU";
+btn2.onclick=startTryout2;
+document.getElementById("premiumMenu").appendChild(btn2);
+</script>
 </body></html>
