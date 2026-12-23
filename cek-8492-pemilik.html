@@ -1,1 +1,69 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CEK PREMIUM - Pemilik</title>
+<style>
+body{font-family:Arial;margin:0;background:#f3f5f9}header{background:#7c2d12;color:#fff;padding:16px}
+.wrap{max-width:560px;margin:auto;padding:14px}.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{display:block;width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px;text-align:center;box-sizing:border-box}
+.blue{background:#0b2a6b;color:#fff}.orange{background:#ff7a00;color:#fff}.purple{background:#7c3aed;color:#fff}.grey{background:#e5e7eb}.green{background:#16a34a;color:#fff}
+.opt{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff}
+.correct{background:#d9f8d9}.wrong{background:#ffdede}.hide{display:none}.small{font-size:12px;color:#555;line-height:1.7}
+.chat{background:#eef2ff;padding:11px;border-radius:10px;margin:8px 0;line-height:1.6;font-size:14px}
+.sumber{background:#fff8d6;border:1px solid #ffcc00;padding:7px;border-radius:8px;font-size:12px;margin-bottom:10px}
+.nav{display:flex;gap:8px}.nav button{flex:1}textarea,input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+table{width:100%;font-size:13px;border-collapse:collapse}td{padding:6px;border-bottom:1px solid #eee}
+</style></head><body>
+<header><h1>🔍 CEK PREMIUM</h1><p>Khusus Pemilik • Contoh Pola Final Premium & Bank 1.500</p></header>
 
+<div class="wrap" id="pinBox"><div class="card"><h3>🔒 Masukkan PIN Pemilik</h3>
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN pemilik" onkeydown="if(event.key=='Enter')cekPIN()">
+<button class="btn orange" onclick="cekPIN()">MASUK</button><p class="small" id="pinSalah"></p></div></div>
+
+<div class="wrap hide" id="menu">
+<div class="card"><h3>📚 Peta Bank Soal 1.500</h3><table>
+<tr><td><b>TWK 500</b></td><td>Pancasila 100, UUD 100, NKRI 100, Bela Negara 50, Bahasa 50, Sejarah & Integritas 100</td></tr>
+<tr><td><b>TIU 500</b></td><td>Verbal 150, Numerik 200, Logika 100, Figural 50</td></tr>
+<tr><td><b>TKP 500</b></td><td>Pelayanan 100, Tim 100, Sosial Budaya 75, TIK 75, Profesional 75, Integritas 75</td></tr>
+<tr><td><b>Full 110</b></td><td>TWK 30, TIU 35, TKP 45, Timer 100 menit, PG 65-80-166</td></tr>
+</table></div>
+<div class="card"><h3>Cek Contoh Soal + Pembahasan Proses</h3>
+<button class="btn blue" onclick="mulai('premium')">CEK TRYOUT PREMIUM</button>
+<button class="btn orange" onclick="mulai('full')">CEK FULL 110 POLA</button>
+<button class="btn blue" onclick="mulai('TWK')">CEK BANK TWK</button>
+<button class="btn blue" onclick="mulai('TIU')">CEK BANK TIU</button>
+<button class="btn blue" onclick="mulai('TKP')">CEK BANK TKP</button></div>
+<div class="card"><h3>🎤 AI Wawancara</h3><button class="btn purple" onclick="wawancara()">MULAI CONTOH</button><div id="wawancaraBox"></div></div>
+<div class="card"><h3>🧠 AI Psikotes</h3><button class="btn purple" onclick="psikotes()">MULAI CONTOH</button><div id="psikotesBox"></div></div>
+</div>
+
+<div class="wrap hide" id="tryout"><div class="card"><b id="title"></b><div class="sumber" id="sumber"></div><p id="soal"></p><div id="opsi"></div>
+<div id="bahas" class="chat hide"></div><button class="btn purple hide" id="videoBtn" onclick="videoAI()">▶ VIDEO AI PROSESNYA</button>
+<div class="nav"><button class="btn grey" id="prevBtn" onclick="prevQ()">← SEBELUMNYA</button><button class="btn blue" id="nextBtn" onclick="nextQ()">BERIKUTNYA →</button></div>
+<button class="btn grey" onclick="location.reload()">MENU CEK</button></div></div>
+
+<script>
+const PIN_PEMILIK="8492";
+function cekPIN(){if(document.getElementById('pin').value===PIN_PEMILIK){pinBox.classList.add('hide');menu.classList.remove('hide')}else pinSalah.innerText='PIN salah Kak'}
+const DB=[
+["TWK","UUD FR2024","Presiden dipilih langsung Pasal...",["6","6A","7","8","9"],1,"Pasal 6 syarat, 6A pemilihan langsung, 7 masa jabatan.","A syarat, C masa jabatan, D penggantian, E sumpah.","Solusi B 6A. Trik 6A dipilih rAkyat. Jebakan pasal tetangga."],
+["TWK","Pancasila FR2024","ASN melayani tanpa membeda-bedakan dan musyawarah dalam tim. Sila dominan...",["1 dan 2","2 dan 4","3 saja","5 saja","1 saja"],1,"Tanpa membedakan sila 2, musyawarah sila 4.","A tidak ada ketuhanan, C D E cuma satu sila.","Solusi B. Trik garis bawahi perilaku."],
+["TIU","Deret FR2024","2,6,12,20,...",["24","28","30","32","36"],2,"Selisih +4 +6 +8 naik genap.","Lainnya selisih mengulang atau loncat.","Solusi +10 jadi 30 C. Trik cek selisih dulu."],
+["TIU","Analogi FR2023","DOKTER:RUMAH SAKIT=GURU:...",["Murid","Buku","SEKOLAH","Mengajar","Pintar"],2,"Profesi dan tempat bekerja.","Murid dilayani, buku alat, mengajar kegiatan.","Solusi C Sekolah."],
+["TIU","Hitung FR2024","15% dari 240...",["24","30","36","40","48"],2,"10% =24, 5%=12, total 36.","24 baru 10%, 48 itu 20%.","Solusi C 36. Trik 10%+5%."],
+["TKP","Integritas FR2024","Atasan suruh ubah data laporan...",["Ubah","Tolak kasar","Tolak sopan data benar beri solusi","Suruh rekan","Ubah sedikit"],2,"Bentrok perintah vs integritas, ubah data manipulasi.","A E manipulasi, B kasar, D lempar tanggung jawab.","Solusi C nilai 5 integritas profesional solutif."],
+["TKP","Pelayanan FR2024","Sistem error antre 2 jam warga marah...",["Tutup loket","Diam","Salahkan IT","Minta maaf jelaskan antre manual info jelas","Suruh besok"],3,"Warga butuh empati info dan solusi sementara.","A B E abaikan, C lempar tanggung jawab.","Solusi D nilai 5. Trik Minta maaf Jelaskan Solusi."]
+];
+let soal=[],i=0,jaw=[],mode='';
+function mulai(j){mode=j;soal=(j=='premium'||j=='full')?DB:DB.filter(s=>s[0]==j);i=0;jaw=new Array(soal.length).fill(-1);menu.classList.add('hide');tryout.classList.remove('hide');show()}
+function show(){let s=soal[i];title.innerText=mode+' Soal '+(i+1)+'/'+soal.length;sumber.innerText='📚 '+s[0]+' '+s[1];document.getElementById('soal').innerText=s[2];opsi.innerHTML='';
+s[3].forEach((o,idx)=>{let b=document.createElement('button');b.className='opt';b.innerText='ABCDE'[idx]+'. '+o;if(jaw[i]!==-1){b.disabled=true;if(idx===s[4])b.classList.add('correct');else if(idx===jaw[i])b.classList.add('wrong')}b.onclick=()=>{jaw[i]=idx;show()};opsi.appendChild(b)});
+if(jaw[i]!==-1){bahas.innerHTML='<b>🤖 Proses:</b> '+s[5]+'<br><br><b>Kenapa Lain Salah:</b> '+s[6]+'<br><br><b>Solusi Trik Jebakan:</b> '+s[7];bahas.classList.remove('hide');videoBtn.classList.remove('hide')}else{bahas.classList.add('hide');videoBtn.classList.add('hide')}
+prevBtn.style.visibility=i===0?'hidden':'visible';nextBtn.innerText=i===soal.length-1?'SELESAI ✓':'BERIKUTNYA →'}
+function prevQ(){if(i>0){i--;show()}}function nextQ(){if(jaw[i]===-1)return alert('Pilih dulu');if(i<soal.length-1){i++;show()}else alert('Selesai cek Kak')}
+function bicara(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.92;speechSynthesis.speak(u)}
+function videoAI(){let s=soal[i];bicara('Prosesnya '+s[5]+'. Kenapa lain salah '+s[6]+'. Solusinya '+s[7])}
+function wawancara(){wawancaraBox.innerHTML='<div class="chat"><b>🎤 AI:</b> Kenapa ingin jadi ASN dan siap ditempatkan jauh?</div><textarea id="jawabW" rows="4"></textarea><button class="btn green" onclick="nilaiW()">NILAI SAYA</button><div id="nilaiW"></div>';bicara('Kenapa ingin jadi ASN dan siap ditempatkan jauh?')}
+function nilaiW(){let t=jawabW.value.toLowerCase(),skor=60;if(t.includes('melayani'))skor+=15;if(t.includes('siap'))skor+=15;if(t.length>80)skor+=10;nilaiW.innerHTML='<div class="chat"><b>Nilai '+skor+'/100</b><br>Contoh benar: Saya ingin melayani masyarakat profesional berintegritas, siap ditempatkan di mana pun sebagai pengabdian.</div>'}
+function psikotes(){psikotesBox.innerHTML='<div class="chat">Dalam tim Anda... B. Inisiatif mengajak tim selesai</div><button class="btn blue" onclick="nilaiP.innerHTML=\'<div class=chat>Analisa: inisiatif, kepemimpinan, kerja tim. Jawab konsisten jangan berubah-ubah.</div>\'">PILIH B</button><div id="nilaiP"></div>'}
+</script></body></html>
