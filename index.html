@@ -195,4 +195,30 @@ btn2.className="btn blue";btn2.innerText="▶ TRYOUT 2 - 45 SOAL BARU";
 btn2.onclick=startTryout2;
 document.getElementById("premiumMenu").appendChild(btn2);
 </script>
+ <script>
+// 1. Cek dan hapus soal dobel di Tryout Free (S)
+let seen={}, dobel=[];
+for(let k=S.length-1;k>=0;k--){
+  let kunci=S[k][2].toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(seen[kunci]){ dobel.push(S[k][2]); S.splice(k,1); }
+  else seen[kunci]=true;
+}
+if(dobel.length){
+  alert("Ditemukan "+dobel.length+" soal dobel dan sudah dihapus:\n- "+dobel.join("\n- ")+"\nSisa soal Free: "+S.length);
+}else{
+  alert("Aman Kak, tidak ada soal dobel. Soal Free tetap "+S.length+" soal.");
+}
+// 2. Ganti Gratis menjadi Free di semua tulisan
+function gantiFree(el){
+  el.childNodes.forEach(function(n){
+    if(n.nodeType===3){
+      n.nodeValue=n.nodeValue.replace(/GRATIS/g,"FREE").replace(/Gratis/g,"Free").replace(/gratis/g,"free");
+    }else if(n.nodeType===1){ gantiFree(n); }
+  });
+}
+gantiFree(document.body);
+// 3. Jaga tulisan yang muncul belakangan, misalnya sesudah login
+new MutationObserver(function(){ gantiFree(document.body); })
+  .observe(document.body,{childList:true,subtree:true});
+</script>
 </body></html>
