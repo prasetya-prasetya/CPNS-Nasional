@@ -11,175 +11,96 @@ body{font-family:Arial;margin:0;background:#f3f5f9}header{background:#0b2a6b;col
 input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
 .chat{background:#eef2ff;padding:10px;border-radius:10px;margin:8px 0;line-height:1.5}
 .sumber{background:#fff8d6;border:1px solid #ffcc00;padding:7px;border-radius:8px;font-size:12px;margin-bottom:10px}
-.nav{display:flex;gap:8px}.nav button{flex:1}
-.chip{display:inline-block;padding:7px 10px;margin:3px;border:1px solid #0b2a6b;color:#0b2a6b;border-radius:20px;background:#fff;font-size:12px;font-weight:bold;cursor:pointer}
+.nav{display:flex;gap:8px}.nav button{flex:1}.chip{display:inline-block;padding:7px 10px;margin:3px;border:1px solid #0b2a6b;color:#0b2a6b;border-radius:20px;background:#fff;font-size:12px;font-weight:bold;cursor:pointer}
 </style></head><body>
 <header><h1>🇮🇩 CPNS-Nasional</h1><p>Tryout SKD • TWK TIU TKP • AI Tutor • Video AI</p><p style="font-size:12px">Berdasarkan FR Peserta SKD CPNS 2023-2024 & Kisi-Kisi Resmi BKN</p></header>
-
 <div class="wrap" id="home">
-<div class="card" style="border:2px solid #ff7a00"><b style="color:#ff7a00">🎁 SOAL HARIAN GRATIS</b><h2>5 Soal Hari Ini</h2><p class="small" id="tgl"></p><p class="small">Besok dapat 5 soal baru lagi gratis</p><button class="btn orange" onclick="startHarian()">▶ KERJAKAN 5 SOAL HARIAN</button></div>
-
-<div class="card"><b>GRATIS</b><h2>Tryout 1 - 45 Soal Variasi</h2><p class="small">TWK 15 • TIU 15 • TKP 15<br>✅ Pembahasan AI + Trik Cepat<br>✅ Video AI Bersuara tiap soal<br>✅ Analisa AI Kelemahan<br>✅ Sumber FR 2023-2024 & Kisi-Kisi BKN</p><button class="btn blue" onclick="start()">▶ MULAI 45 SOAL GRATIS</button></div>
-
-<div class="card"><h3>🔒 PREMIUM Rp29.000</h3><p class="small">✅ 19 Paket Tryout Premium (Tryout 2 s/d 20)<br>✅ Semua Soal Ada Pembahasan AI + Video AI<br>✅ Analisa AI + Ranking Nasional<br><s>Rp39.000</s> jadi Rp29.000 / 3 bulan</p><a class="btn green" target="_blank" href="https://wa.me/6289636505530?text=Halo%20Kak%20mau%20Premium%20Rp29.000%2019%20Paket%20Tryout">💬 PREMIUM VIA WA Rp29.000</a></div>
-
-<div class="card" style="border:3px solid #ffcc00;background:#fffdf0"><b style="color:#ff7a00">⭐ PROMO-FULL PALING LARIS</b><h3>SAMPAI LULUS Rp49.000</h3><p class="small">✅ Full 110 Soal CAT BKN + Timer 100 Menit<br>✅ 1.500 Bank Soal TWK 500 TIU 500 TKP 500<br>✅ Semua Soal Ada Pembahasan AI + Video AI<br>✅ AI Wawancara + AI Psikotes<br>✅ Grup WA Nasional + AI Agen<br>✅ Akses Sampai Lulus<br><s>Rp65.000</s> jadi <b>Rp49.000 sekali bayar</b></p><a class="btn orange" target="_blank" href="https://wa.me/6289636505530?text=Halo%20Kak%20mau%20PROMO-FULL%20Rp49.000">🔥 AMBIL PROMO-FULL Rp49.000</a></div>
-
-<div class="card"><h3>🏆 Ranking Nasional</h3><p>1. Rizky - 432<br>2. Sari - 421<br>3. Andi - 415<br>5. Kamu - ???</p></div>
-
-<div class="card"><h3>🤖 AI Tutor Gratis</h3>
-<p class="small">Klik topiknya atau ketik pertanyaan TWK TIU TKP:</p>
-<div>
-<button class="chip" onclick="tanyaCepat('pancasila')">Pancasila</button>
-<button class="chip" onclick="tanyaCepat('deret')">Deret TIU</button>
-<button class="chip" onclick="tanyaCepat('tkp nilai 5')">TKP Nilai 5</button>
-<button class="chip" onclick="tanyaCepat('passing grade')">Passing Grade</button>
-<button class="chip" onclick="tanyaCepat('uud')">UUD 1945</button>
-<button class="chip" onclick="tanyaCepat('analogi')">Analogi</button>
-<button class="chip" onclick="tanyaCepat('cara lulus')">Cara Lulus SKD</button>
-<button class="chip" onclick="tanyaCepat('skor maksimal')">Skor Maksimal</button>
+<div class="card" style="border:2px solid #ff7a00"><b style="color:#ff7a00">🎁 SOAL HARIAN GRATIS</b><h2>5 Soal Hari Ini</h2><p class="small" id="tgl"></p><button class="btn orange" onclick="startHarian()">▶ KERJAKAN 5 SOAL HARIAN</button></div>
+<div class="card"><b>GRATIS</b><h2>Tryout 1 - 45 Soal Variasi</h2><p class="small">TWK 15 • TIU 15 • TKP 15<br>✅ Pembahasan AI Proses + Trik Cepat<br>✅ Video AI Bersuara<br>✅ Analisa AI Kelemahan</p><button class="btn blue" onclick="start()">▶ MULAI 45 SOAL GRATIS</button></div>
+<div class="card"><h3>🔒 PREMIUM Rp29.000</h3><p class="small">✅ 19 Paket Tryout Premium (Tryout 2 s/d 20)<br>✅ Pembahasan AI Proses + Video AI<br>✅ Analisa AI + Ranking Nasional<br><s>Rp39.000</s> jadi Rp29.000 / 3 bulan<br><b>Setelah 3 bulan: perpanjang Rp29.000 atau upgrade tambah Rp20.000 jadi Sampai Lulus</b></p><a class="btn green" target="_blank" href="https://wa.me/6289636505530?text=Halo%20Kak%20mau%20Premium%20Rp29.000">💬 PREMIUM VIA WA Rp29.000</a></div>
+<div class="card" style="border:3px solid #ffcc00;background:#fffdf0"><b style="color:#ff7a00">⭐ PROMO-FULL PALING LARIS</b><h3>SAMPAI LULUS Rp49.000</h3><p class="small">✅ Full 110 Soal CAT BKN + Timer 100 Menit<br>✅ 1.500 Bank Soal TWK 500 TIU 500 TKP 500<br>✅ Pembahasan AI Proses + Video AI Semua Soal<br>✅ AI Wawancara + AI Psikotes + Grup WA Nasional<br><s>Rp65.000</s> jadi <b>Rp49.000 sekali bayar sampai lulus</b></p><a class="btn orange" target="_blank" href="https://wa.me/6289636505530?text=Halo%20Kak%20mau%20PROMO-FULL%20Rp49.000">🔥 AMBIL PROMO-FULL Rp49.000</a></div>
+<div class="card"><h3>🏆 Ranking Nasional</h3><p>1. Rizky - 432<br>2. Sari - 421<br>3. Andi - 415</p></div>
+<div class="card"><h3>🤖 AI Tutor Gratis</h3><p class="small">Klik topik atau ketik pertanyaan:</p>
+<div><button class="chip" onclick="tanyaCepat('pancasila')">Pancasila</button><button class="chip" onclick="tanyaCepat('deret')">Deret TIU</button><button class="chip" onclick="tanyaCepat('tkp nilai 5')">TKP Nilai 5</button><button class="chip" onclick="tanyaCepat('passing grade')">Passing Grade</button><button class="chip" onclick="tanyaCepat('uud')">UUD</button><button class="chip" onclick="tanyaCepat('cara lulus')">Cara Lulus</button></div>
+<div id="chatBox"><div class="chat"><b>AI Tutor:</b> Selamat datang Pejuang ASN CPNS, tanya Pancasila, deret, TKP, passing grade, UUD, cara lulus ya.</div></div>
+<input id="q" placeholder="Contoh: sila ke 3 apa?" onkeydown="if(event.key=='Enter')askAI()"><button class="btn blue" onclick="askAI()">TANYA AI TUTOR</button></div>
 </div>
-<div id="chatBox"><div class="chat"><b>AI Tutor:</b> Assalamualaikum, saya AI Tutor CPNS. Tanya saya tentang Pancasila, deret, TKP, passing grade, UUD, analogi, cara lulus, dan materi SKD lainnya ya.</div></div>
-<input id="q" placeholder="Contoh: sila ke 3 apa? trik deret?" onkeydown="if(event.key=='Enter')askAI()">
-<button class="btn blue" onclick="askAI()">TANYA AI TUTOR</button></div>
-</div>
-
-<div class="wrap hide" id="tryout"><div class="card"><b id="title"></b><div class="sumber" id="sumber"></div><p id="soal"></p><div id="opsi"></div>
-<div id="bahas" class="chat hide"></div>
-<button class="btn purple hide" id="videoBtn" onclick="videoAI()">▶ VIDEO AI - Dengarkan Pembahasan</button>
-<div class="nav"><button class="btn grey" id="prevBtn" onclick="prevQ()">← SEBELUMNYA</button><button class="btn blue" id="nextBtn" onclick="nextQ()">BERIKUTNYA →</button></div>
-</div></div>
-
-<div class="wrap hide" id="hasil"><div class="card"><h2 id="judulHasil"></h2><p id="skor"></p><div id="analisis" class="chat"></div>
-<button class="btn purple" onclick="bicara(teksAnalisa)">▶ VIDEO AI - Dengarkan Analisa Kamu</button>
-<a class="btn orange" target="_blank" href="https://wa.me/6289636505530?text=Halo%20Kak%20selesai%2045%20soal%20gratis%20mau%20PROMO-FULL%20Rp49.000">🔥 LANJUT PROMO-FULL 110 SOAL Rp49.000</a>
-<a class="btn green" target="_blank" href="https://wa.me/6289636505530?text=Halo%20Kak%20mau%20Premium%20Rp29.000%2019%20Paket">💬 PREMIUM 19 PAKET Rp29.000</a>
-<button class="btn blue" onclick="location.reload()">KEMBALI KE HOME</button></div></div>
-
+<div class="wrap hide" id="tryout"><div class="card"><b id="title"></b><div class="sumber" id="sumber"></div><p id="soal"></p><div id="opsi"></div><div id="bahas" class="chat hide"></div><button class="btn purple hide" id="videoBtn" onclick="videoAI()">▶ VIDEO AI PROSESNYA</button><div class="nav"><button class="btn grey" id="prevBtn" onclick="prevQ()">← SEBELUMNYA</button><button class="btn blue" id="nextBtn" onclick="nextQ()">BERIKUTNYA →</button></div></div></div>
+<div class="wrap hide" id="hasil"><div class="card"><h2 id="judulHasil"></h2><p id="skor"></p><div id="analisis" class="chat"></div><button class="btn purple" onclick="bicara(teksAnalisa)">▶ VIDEO AI ANALISA</button><a class="btn orange" target="_blank" href="https://wa.me/6289636505530?text=Halo%20Kak%20mau%20PROMO-FULL%20Rp49.000">🔥 PROMO-FULL Rp49.000</a><button class="btn blue" onclick="location.reload()">HOME</button></div></div>
 <script>
 const S=[
-["TWK","Pancasila FR2024","Sila ke-4 Pancasila...",["Ketuhanan","Kemanusiaan","Persatuan","Kerakyatan","Keadilan"],3,"D Nilai 5 K-K-P-K-K."],
-["TWK","UUD FR2023","Negara hukum Pasal...",["1(1)","1(2)","1(3)","2(1)","3(1)"],2,"C Nilai 5 Pasal 1 ayat 3."],
-["TWK","NKRI FR2024","Bhinneka Tunggal Ika artinya...",["Satu bangsa","Berbeda tetap satu","Bersatu","Satu semua","Beragam"],1,"B Nilai 5."],
-["TWK","Bela Negara FR2024","Bela negara mahasiswa...",["Demo","Belajar sungguh-sungguh","Tidak peduli","Hoaks","Bolos"],1,"B Nilai 5."],
-["TWK","Bahasa FR2023","Sinonim ABSTRAK...",["Nyata","Majemuk","Tidak berwujud","Jelas","Konkret"],2,"C Nilai 5."],
-["TWK","Sejarah FR2024","Sumpah Pemuda 1928 di...",["Bandung","Jakarta","Surabaya","Yogya","Semarang"],1,"B Nilai 5."],
-["TWK","Pancasila FR2024","Lambang sila ke-3...",["Bintang","Rantai","Pohon Beringin","Banteng","Padi Kapas"],2,"C Nilai 5."],
-["TWK","UUD FR2023","HAM Pasal...",["27","28A-28J","29","30","31"],1,"B Nilai 5."],
-["TWK","Integritas FR2024","ASN dilarang...",["Netral","Berpolitik praktis","Melayani","Disiplin","Jujur"],1,"B Nilai 5."],
-["TWK","NKRI FR2024","Wawasan Nusantara adalah...",["Cara pandang bangsa","Peta","Lagu","Semboyan","Dasar negara"],0,"A Nilai 5."],
-["TWK","Sejarah FR2024","Proklamasi dibacakan di...",["Istana","Pegangsaan Timur 56","Monas","DPR","Rengasdengklok"],1,"B Nilai 5."],
-["TWK","Pancasila FR2023","Sila ke-5 lambangnya...",["Bintang","Rantai","Beringin","Banteng","Padi dan Kapas"],4,"E Nilai 5."],
-["TWK","UUD FR2024","Presiden dipilih langsung Pasal...",["6","6A","7","8","9"],1,"B Nilai 5."],
-["TWK","Bahasa FR2024","Antonim KONKRET...",["Nyata","Jelas","ABSTRAK","Pasti","Wujud"],2,"C Nilai 5."],
-["TWK","NKRI FR2024","Ibu kota menurut UU IKN...",["Jakarta","Nusantara","Bandung","Surabaya","Makassar"],1,"B Nilai 5."],
-["TIU","Deret FR2024","2,4,8,16,...",["20","24","28","32","36"],3,"D Nilai 5 x2."],
-["TIU","Analogi FR2023","BUKU:MEMBACA=PISAU:...",["Tajam","Dapur","MEMOTONG","Besi","Makan"],2,"C Nilai 5."],
-["TIU","Logika FR2024","Semua PNS ASN. Budi PNS...",["Bukan","Adalah ASN","Mungkin","TNI","Tidak tahu"],1,"B Nilai 5."],
-["TIU","Antonim FR2023","Antonim SETIA...",["Jujur","Khianat","Taat","Patuh","Rajin"],1,"B Nilai 5."],
-["TIU","Hitung FR2024","15% dari 200...",["20","25","30","35","40"],2,"C Nilai 5."],
-["TIU","Deret FR2024","5,10,20,40,...",["50","60","70","80","90"],3,"D Nilai 5."],
-["TIU","Hitung FR2024","3x+6=21 x=...",["3","4","5","6","7"],2,"C Nilai 5."],
-["TIU","Logika FR2023","Semua dokter pintar. Ani dokter...",["Tidak","Pintar","Mungkin","Guru","Tidak tahu"],1,"B Nilai 5."],
-["TIU","Verbal FR2024","Sinonim KONSISTEN...",["Berubah","Tetap","Ragu","Cepat","Lambat"],1,"B Nilai 5."],
-["TIU","Numerik FR2024","Rata-rata 4,6,8,10...",["6","7","8","9","10"],1,"B Nilai 5."],
-["TIU","Deret FR2024","1,3,6,10,15,...",["18","20","21","24","25"],2,"C Nilai 5 +2+3+4+5+6."],
-["TIU","Hitung FR2023","20% dari 150...",["20","25","30","35","40"],2,"C Nilai 5."],
-["TIU","Analogi FR2024","GURU:SEKOLAH=DOKTER:...",["Pasien","Obat","RUMAH SAKIT","Suntik","Sehat"],2,"C Nilai 5."],
-["TIU","Logika FR2024","Jika hujan jalan basah. Jalan tidak basah...",["Hujan","Tidak hujan","Mungkin","Basah","Tidak tahu"],1,"B Nilai 5."],
-["TIU","Numerik FR2024","2,6,12,20,...",["24","28","30","32","36"],2,"C Nilai 5."],
-["TKP","Pelayanan FR2024","Warga marah antrean lama...",["Diam","Abaikan","Minta maaf beri solusi","Salahkan IT","Pulang"],2,"C Nilai 5."],
-["TKP","Kerja Tim FR2024","Rekan minta kerjakan tugasnya...",["Tolak kasar","Terima semua","Selesaikan tugasmu dulu lalu bantu","Marahi","Sakit"],2,"C Nilai 5."],
-["TKP","Integritas FR2023","Teman titip absen...",["Bantu","Tolak sopan jelaskan","Ikut","Diam","Lapor kasar"],1,"B Nilai 5."],
-["TKP","Sosial FR2024","Rekan beda budaya...",["Jauhi","Ejek","Hargai pahami","Paksakan","Laporkan"],2,"C Nilai 5."],
-["TKP","TIK FR2024","Data rahasia via WA pribadi...",["Kirim","Channel resmi aman","Sebar","Tolak diam","Suruh orang"],1,"B Nilai 5."],
-["TKP","Pelayanan FR2024","Lansia kesulitan formulir...",["Pulang","Bantu sabar selesai","Abaikan","Suruh orang","Marahi"],1,"B Nilai 5."],
-["TKP","Integritas FR2024","Diberi amplop warga...",["Terima","Tolak sopan jelaskan aturan","Bagi teman","Minta lebih","Terima nanti"],1,"B Nilai 5."],
-["TKP","Kerja Tim FR2023","Tim gagal target...",["Salahkan","Evaluasi bersama solusi","Diam","Keluar","Marah"],1,"B Nilai 5."],
-["TKP","Profesional FR2024","Dikritik atasan di depan umum...",["Marah balik","Dengarkan terima perbaiki","Dendam","Keluar","Salahkan rekan"],1,"B Nilai 5."],
-["TKP","TIK FR2024","Password diminta rekan...",["Kasih","Tolak jelaskan keamanan","Kasih nanti","Tulis kertas","Marahi"],1,"B Nilai 5."],
-["TKP","Pelayanan FR2024","Sistem error antre 2 jam...",["Pulang","Minta maaf antrean manual info jelas","Diam","Salahkan pusat","Tutup"],1,"B Nilai 5."],
-["TKP","Integritas FR2023","Atasan suruh ubah data...",["Ubah","Tolak sopan data benar","Ubah diam","Suruh rekan","Diam"],1,"B Nilai 5."],
-["TKP","Sosial FR2024","Rekan ibadah rapat bentrok...",["Paksakan","Atur ulang hormati ibadah","Ejek","Abaikan","Laporkan"],1,"B Nilai 5."],
-["TKP","Kerja Tim FR2024","Anggota baru lambat...",["Marahi","Bimbing dampingi","Kerjakan sendiri","Jauhi","Laporkan"],1,"B Nilai 5."],
-["TKP","Profesional FR2024","Deadline mepet sakit ringan...",["Bolos","Kabari atasan prioritas backup","Paksakan","Diam","Salahkan tim"],1,"B Nilai 5."]
+["TWK","Pancasila FR2024","Sila ke-4 Pancasila...",["Ketuhanan","Kemanusiaan","Persatuan","Kerakyatan","Keadilan"],3,"Proses: K-K-P-K-K sila 4 Kerakyatan. Lain salah urutan sila. Solusi D banteng."],
+["TWK","UUD FR2023","Negara hukum Pasal...",["1(1)","1(2)","1(3)","2(1)","3(1)"],2,"Proses: Pasal 1(3) negara hukum. Solusi C."],
+["TWK","NKRI FR2024","Bhinneka Tunggal Ika...",["Satu","Berbeda tetap satu","Bersatu","Satu semua","Beragam"],1,"Proses: Bhinneka berbeda, Tunggal Ika tetap satu. Solusi B."],
+["TWK","Bela Negara FR2024","Bela negara mahasiswa...",["Demo","Belajar sungguh-sungguh","Tidak peduli","Hoaks","Bolos"],1,"Proses: Bela negara sipil belajar taat hukum. Solusi B."],
+["TWK","Bahasa FR2023","Sinonim ABSTRAK...",["Nyata","Majemuk","Tidak berwujud","Jelas","Konkret"],2,"Proses: Abstrak tidak berwujud lawan konkret. Solusi C."],
+["TWK","Sejarah FR2024","Sumpah Pemuda di...",["Bandung","Jakarta","Surabaya","Yogya","Semarang"],1,"Proses: 28-10-1928 Jakarta. Solusi B."],
+["TWK","Pancasila FR2024","Lambang sila ke-3...",["Bintang","Rantai","Beringin","Banteng","Padi Kapas"],2,"Proses: Sila 3 Persatuan Beringin. Solusi C."],
+["TWK","UUD FR2023","HAM Pasal...",["27","28A-28J","29","30","31"],1,"Proses: 28 itu HAM. Solusi B."],
+["TWK","Integritas FR2024","ASN dilarang...",["Netral","Berpolitik praktis","Melayani","Disiplin","Jujur"],1,"Proses: ASN wajib netral. Solusi B."],
+["TWK","NKRI FR2024","Wawasan Nusantara...",["Cara pandang bangsa","Peta","Lagu","Semboyan","Dasar"],0,"Proses: Cara pandang bangsa Indonesia. Solusi A."],
+["TWK","Sejarah FR2024","Proklamasi di...",["Istana","Pegangsaan Timur 56","Monas","DPR","Rengasdengklok"],1,"Proses: 17-8-1945 Pegangsaan Timur 56. Solusi B."],
+["TWK","Pancasila FR2023","Sila ke-5 lambang...",["Bintang","Rantai","Beringin","Banteng","Padi Kapas"],4,"Proses: Sila 5 Keadilan Padi Kapas. Solusi E."],
+["TWK","UUD FR2024","Presiden dipilih langsung Pasal...",["6","6A","7","8","9"],1,"Proses: 6 syarat 6A langsung 7 masa jabatan. Solusi B."],
+["TWK","Bahasa FR2024","Antonim KONKRET...",["Nyata","Jelas","ABSTRAK","Pasti","Wujud"],2,"Proses: Konkret nyata lawan abstrak. Solusi C."],
+["TWK","NKRI FR2024","Ibu kota UU IKN...",["Jakarta","Nusantara","Bandung","Surabaya","Makassar"],1,"Proses: UU IKN Nusantara. Solusi B."],
+["TIU","Deret FR2024","2,4,8,16,...",["20","24","28","32","36"],3,"Proses: Selisih dikali 2 terus. 16x2=32. Solusi D."],
+["TIU","Analogi FR2023","BUKU:MEMBACA=PISAU:...",["Tajam","Dapur","MEMOTONG","Besi","Makan"],2,"Proses: Alat dan fungsinya. Solusi C memotong."],
+["TIU","Logika FR2024","Semua PNS ASN. Budi PNS...",["Bukan","ASN","Mungkin","TNI","Tidak tahu"],1,"Proses: Ikuti premis semua. Solusi B ASN."],
+["TIU","Antonim FR2023","Antonim SETIA...",["Jujur","Khianat","Taat","Patuh","Rajin"],1,"Proses: Setia lawan khianat. Solusi B."],
+["TIU","Hitung FR2024","15% dari 200...",["20","25","30","35","40"],2,"Proses: 10%=20, 5%=10, total 30. Solusi C."],
+["TIU","Deret FR2024","5,10,20,40,...",["50","60","70","80","90"],3,"Proses: Dikali 2. 40x2=80. Solusi D."],
+["TIU","Hitung FR2024","3x+6=21 x=...",["3","4","5","6","7"],2,"Proses: 3x=15, x=5. Solusi C."],
+["TIU","Logika FR2023","Semua dokter pintar. Ani dokter...",["Tidak","Pintar","Mungkin","Guru","Tidak tahu"],1,"Proses: Semua dokter pintar maka Ani pintar. Solusi B."],
+["TIU","Verbal FR2024","Sinonim KONSISTEN...",["Berubah","Tetap","Ragu","Cepat","Lambat"],1,"Proses: Konsisten artinya tetap. Solusi B."],
+["TIU","Numerik FR2024","Rata-rata 4,6,8,10...",["6","7","8","9","10"],1,"Proses: Total 28 dibagi 4 =7. Solusi B."],
+["TIU","Deret FR2024","1,3,6,10,15,...",["18","20","21","24","25"],2,"Proses: Selisih +2+3+4+5 berikutnya +6. 15+6=21. Solusi C."],
+["TIU","Hitung FR2023","20% dari 150...",["20","25","30","35","40"],2,"Proses: 10%=15 kali 2 =30. Solusi C."],
+["TIU","Analogi FR2024","GURU:SEKOLAH=DOKTER:...",["Pasien","Obat","RUMAH SAKIT","Suntik","Sehat"],2,"Proses: Profesi tempat bekerja. Solusi C."],
+["TIU","Logika FR2024","Hujan jalan basah. Tidak basah...",["Hujan","Tidak hujan","Mungkin","Basah","Tidak tahu"],1,"Proses: Kontraposisi tidak basah maka tidak hujan. Solusi B."],
+["TIU","Numerik FR2024","2,6,12,20,...",["24","28","30","32","36"],2,"Proses: Selisih +4+6+8 berikutnya +10. 20+10=30. Solusi C."],
+["TKP","Pelayanan FR2024","Warga marah antre lama...",["Diam","Abaikan","Minta maaf beri solusi","Salahkan IT","Pulang"],2,"Proses: Empati dulu baru solusi. Solusi C nilai 5."],
+["TKP","Kerja Tim FR2024","Rekan minta kerjakan tugasnya...",["Tolak kasar","Terima semua","Tugasmu dulu lalu bantu","Marahi","Sakit"],2,"Proses: Prioritas tugas sendiri lalu bantu tim. Solusi C nilai 5."],
+["TKP","Integritas FR2023","Teman titip absen...",["Bantu","Tolak sopan","Ikut","Diam","Lapor kasar"],1,"Proses: Integritas menolak sopan. Solusi B nilai 5."],
+["TKP","Sosial FR2024","Rekan beda budaya...",["Jauhi","Ejek","Hargai pahami","Paksakan","Laporkan"],2,"Proses: Toleransi sosial budaya. Solusi C nilai 5."],
+["TKP","TIK FR2024","Data rahasia via WA pribadi...",["Kirim","Channel resmi aman","Sebar","Diam","Suruh orang"],1,"Proses: Keamanan data pakai channel resmi. Solusi B nilai 5."],
+["TKP","Pelayanan FR2024","Lansia kesulitan formulir...",["Pulang","Bantu sabar","Abaikan","Suruh orang","Marahi"],1,"Proses: Empati bantu sampai selesai. Solusi B nilai 5."],
+["TKP","Integritas FR2024","Diberi amplop...",["Terima","Tolak sopan aturan","Bagi teman","Minta lebih","Nanti"],1,"Proses: Anti gratifikasi tolak sopan. Solusi B nilai 5."],
+["TKP","Kerja Tim FR2023","Tim gagal target...",["Salahkan","Evaluasi bersama","Diam","Keluar","Marah"],1,"Proses: Evaluasi bersama cari solusi. Solusi B nilai 5."],
+["TKP","Profesional FR2024","Dikritik atasan...",["Marah balik","Dengarkan perbaiki","Dendam","Keluar","Salahkan"],1,"Proses: Profesional terima kritik perbaiki. Solusi B nilai 5."],
+["TKP","TIK FR2024","Password diminta rekan...",["Kasih","Tolak keamanan","Nanti","Tulis","Marahi"],1,"Proses: Password rahasia jangan dibagi. Solusi B nilai 5."],
+["TKP","Pelayanan FR2024","Sistem error antre 2 jam...",["Pulang","Minta maaf manual info jelas","Diam","Salahkan","Tutup"],1,"Proses: Minta maaf jelaskan solusi manual. Solusi B nilai 5."],
+["TKP","Integritas FR2023","Atasan suruh ubah data...",["Ubah","Tolak sopan data benar","Diam-diam","Suruh rekan","Diam"],1,"Proses: Integritas data benar tolak sopan. Solusi B nilai 5."],
+["TKP","Sosial FR2024","Rekan ibadah rapat bentrok...",["Paksakan","Atur ulang hormati","Ejek","Abaikan","Laporkan"],1,"Proses: Hormati ibadah atur ulang. Solusi B nilai 5."],
+["TKP","Kerja Tim FR2024","Anggota baru lambat...",["Marahi","Bimbing dampingi","Sendiri","Jauhi","Laporkan"],1,"Proses: Mentoring bimbing anggota baru. Solusi B nilai 5."],
+["TKP","Profesional FR2024","Deadline sakit ringan...",["Bolos","Kabari atasan backup","Paksakan","Diam","Salahkan"],1,"Proses: Komunikasi atasan siapkan backup. Solusi B nilai 5."]
 ];
 let soal=[],i=0,jaw=[],mode='',teksAnalisa='';
 tgl.innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-function start(){mode='45 Soal Gratis';soal=S;i=0;jaw=new Array(soal.length).fill(-1);mulai()}
-function startHarian(){mode='Soal Harian';let d=new Date().getDate();soal=[];for(let k=0;k<5;k++)soal.push(S[(d*5+k)%S.length]);i=0;jaw=new Array(5).fill(-1);mulai()}
+function start(){mode='45 Soal Gratis';soal=S;i=0;jaw=new Array(45).fill(-1);mulai()}
+function startHarian(){mode='Soal Harian';let d=new Date().getDate();soal=[];for(let k=0;k<5;k++)soal.push(S[(d*5+k)%45]);i=0;jaw=new Array(5).fill(-1);mulai()}
 function mulai(){home.classList.add('hide');tryout.classList.remove('hide');show()}
-function show(){let s=soal[i];title.innerText=mode+' • Soal '+(i+1)+'/'+soal.length+' • '+s[0];
-sumber.innerText='📚 Sumber: '+s[0]+' '+s[1]+' • Kisi-Kisi BKN';
-document.getElementById('soal').innerText='['+s[0]+'] '+s[2];opsi.innerHTML='';
-s[3].forEach((o,idx)=>{let b=document.createElement('button');b.className='opt';b.innerText='ABCDE'[idx]+'. '+o;
-if(jaw[i]!==-1){b.disabled=true;if(idx===s[4])b.classList.add('correct');else if(idx===jaw[i])b.classList.add('wrong')}
-b.onclick=()=>{jaw[i]=idx;show()};opsi.appendChild(b)});
-if(jaw[i]!==-1){bahas.innerHTML='<b>🤖 Pembahasan AI:</b> '+s[5];bahas.classList.remove('hide');videoBtn.classList.remove('hide')}
-else{bahas.classList.add('hide');videoBtn.classList.add('hide')}
-prevBtn.style.visibility=i===0?'hidden':'visible';
-nextBtn.innerText=i===soal.length-1?'SELESAI & ANALISA AI ✓':'BERIKUTNYA →'}
-function prevQ(){speechSynthesis.cancel();if(i>0){i--;show()}}
-function nextQ(){speechSynthesis.cancel();if(jaw[i]===-1)return alert('Pilih jawaban dulu Kak');if(i<soal.length-1){i++;show()}else finish()}
-function bicara(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.95;speechSynthesis.speak(u)}
-function videoAI(){let s=soal[i];bicara('Video AI Pembahasan. '+s[2]+'. '+s[5])}
-function finish(){let twk=0,tiu=0,tkp=0,tot=0;
-jaw.forEach((j,idx)=>{if(j===soal[idx][4]){tot+=5;if(soal[idx][0]=='TWK')twk+=5;if(soal[idx][0]=='TIU')tiu+=5;if(soal[idx][0]=='TKP')tkp+=5}});
-tryout.classList.add('hide');hasil.classList.remove('hide');judulHasil.innerText='Hasil '+mode;
-skor.innerHTML='Total <b>'+tot+'/'+(soal.length*5)+'</b><br>TWK '+twk+' • TIU '+tiu+' • TKP '+tkp;
-let lemah=twk<=tiu&&twk<=tkp?'TWK':tiu<=tkp?'TIU':'TKP';
-teksAnalisa='Analisa AI total '+tot+'. Paling lemah '+lemah+'. Target aman TWK 65 TIU 80 TKP 166.';
-analisis.innerHTML='<b>🤖 Analisa AI:</b> '+teksAnalisa}
-
-// AI TUTOR PINTAR
+function show(){let s=soal[i];title.innerText=mode+' '+(i+1)+'/'+soal.length+' '+s[0];sumber.innerText='📚 '+s[1]+' Kisi-Kisi BKN';document.getElementById('soal').innerText='['+s[0]+'] '+s[2];opsi.innerHTML='';
+s[3].forEach((o,idx)=>{let b=document.createElement('button');b.className='opt';b.innerText='ABCDE'[idx]+'. '+o;if(jaw[i]!==-1){b.disabled=true;if(idx===s[4])b.classList.add('correct');else if(idx===jaw[i])b.classList.add('wrong')}b.onclick=()=>{jaw[i]=idx;show()};opsi.appendChild(b)});
+if(jaw[i]!==-1){bahas.innerHTML='<b>🤖 Pembahasan AI:</b> '+s[5];bahas.classList.remove('hide');videoBtn.classList.remove('hide')}else{bahas.classList.add('hide');videoBtn.classList.add('hide')}
+prevBtn.style.visibility=i===0?'hidden':'visible';nextBtn.innerText=i===soal.length-1?'SELESAI ✓':'BERIKUTNYA →'}
+function prevQ(){if(i>0){i--;show()}}function nextQ(){if(jaw[i]===-1)return alert('Pilih dulu');if(i<soal.length-1){i++;show()}else finish()}
+function bicara(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u)}
+function videoAI(){bicara('Pembahasan prosesnya. '+soal[i][5])}
+function finish(){let tot=0,twk=0,tiu=0,tkp=0;jaw.forEach((j,idx)=>{if(j===soal[idx][4]){tot+=5;if(soal[idx][0]=='TWK')twk+=5;if(soal[idx][0]=='TIU')tiu+=5;if(soal[idx][0]=='TKP')tkp+=5}});tryout.classList.add('hide');hasil.classList.remove('hide');judulHasil.innerText='Hasil '+mode;skor.innerHTML='Total <b>'+tot+'</b> TWK '+twk+' TIU '+tiu+' TKP '+tkp;teksAnalisa='Analisa AI total '+tot+' target TWK 65 TIU 80 TKP 166';analisis.innerHTML=teksAnalisa}
 const OTAK=[
-[["bismillah","assalamualaikum","halo","hai","pagi"],"Waalaikumsalam, Bismillah kita mulai belajar CPNS ya. Mau bahas Pancasila, deret TIU, TKP nilai 5, atau passing grade dulu? Klik tombol topik di atas juga bisa."],
-[["sila ke 3","sila 3","sila ketiga"],"Sila ke-3 Persatuan Indonesia, lambang Pohon Beringin. Trik hafal K-K-P-K-K. Sering keluar di TWK FR 2024."],
-[["sila ke 4","sila 4","sila keempat"],"Sila ke-4 Kerakyatan dipimpin hikmat kebijaksanaan permusyawaratan perwakilan, lambang Kepala Banteng."],
-[["sila ke 5","sila 5","sila kelima"],"Sila ke-5 Keadilan Sosial bagi Seluruh Rakyat Indonesia, lambang Padi dan Kapas."],
-[["sila ke 1","sila 1","sila pertama"],"Sila ke-1 Ketuhanan Yang Maha Esa, lambang Bintang."],
-[["sila ke 2","sila 2","sila kedua"],"Sila ke-2 Kemanusiaan yang Adil dan Beradab, lambang Rantai."],
-[["pancasila"],"Pancasila: 1 Ketuhanan-Bintang, 2 Kemanusiaan-Rantai, 3 Persatuan-Beringin, 4 Kerakyatan-Banteng, 5 Keadilan-Padi Kapas. Hafal K-K-P-K-K, ini fondasi TWK. Di Premium ada 500 soal TWK Pancasila variasi FR."],
-[["uud","pasal","konstitusi"],"UUD yang sering keluar: Pasal 1(3) negara hukum, Pasal 6A presiden dipilih langsung, Pasal 28A-28J HAM, Pasal 29 agama, Pasal 31 pendidikan. Trik: 28 itu HAM."],
-[["nkri","bhinneka","wawasan nusantara"],"NKRI harga mati. Bhinneka Tunggal Ika artinya berbeda-beda tetapi tetap satu. Wawasan Nusantara adalah cara pandang bangsa Indonesia."],
-[["bela negara"],"Bela negara bukan cuma angkat senjata. Belajar sungguh-sungguh, taat hukum, tidak sebar hoaks, bayar pajak, itu bela negara sipil nilai 5."],
-[["proklamasi","sejarah","sumpah pemuda"],"Proklamasi 17-8-1945 di Pegangsaan Timur 56 Jakarta, dibacakan Soekarno-Hatta. Sumpah Pemuda 28-10-1928 di Jakarta. Dua tanggal ini langganan TWK."],
-[["bahasa","sinonim","antonim"],"Sinonim persamaan kata, antonim lawan kata. Contoh abstrak lawan konkret, setia lawan khianat, konsisten artinya tetap. TIU verbal banyak dari sini."],
-[["deret"],"Trik deret TIU: cek 3 pola. 1) Dikali: 2,4,8,16 x2. 2) Selisih naik: 1,3,6,10,15 itu +2+3+4+5+6. 3) Selisih genap: 2,6,12,20 itu +4+6+8+10. Lihat selisihnya dulu, jangan langsung hitung."],
-[["analogi"],"Analogi cari hubungannya: BUKU:MEMBACA = PISAU:MEMOTONG (alat-fungsi). GURU:SEKOLAH = DOKTER:RUMAH SAKIT (profesi-tempat). Samakan hubungannya, bukan katanya."],
-[["logika","silogisme"],"Logika: Semua PNS adalah ASN, Budi PNS, maka Budi ASN. Jika hujan jalan basah, jalan tidak basah, maka tidak hujan. Ikuti premisnya saja."],
-[["hitung","persen","rata-rata","numerik"],"Hitung cepat: 15% dari 200 = 10% 20 + 5% 10 = 30. Rata-rata = total dibagi jumlah. Di TIU kecepatan lebih penting dari rumus panjang."],
-[["figural","gambar"],"Figural TIU lihat pola: jumlah sisi, arah putar, arsiran, tambah/kurang bentuk. Kerjakan yang paling jelas polanya dulu."],
-[["tkp nilai 5","tkp","nilai 5"],"TKP tidak ada salah, nilai 1-5. Nilai 5 selalu yang: empati + solutif + profesional + sesuai aturan. Contoh warga marah: minta maaf, jelaskan, beri solusi. Bukan diam, bukan marah balik, bukan suruh pulang."],
-[["pelayanan"],"Pelayanan publik nilai 5: sambut ramah, dengarkan, bantu sampai selesai, beri info jelas. Lansia dan disabilitas prioritaskan."],
-[["integritas","gratifikasi","amplop","titip absen"],"Integritas: tolak amplop/gratifikasi dengan sopan jelaskan aturan, tolak titip absen, jangan ubah data walau disuruh atasan. Itu nilai 5 TKP dan TWK."],
-[["kerja tim","tim"],"Kerja tim nilai 5: selesaikan tugasmu dulu baru bantu rekan, evaluasi bersama kalau gagal, bimbing anggota baru. Bukan salahkan orang."],
-[["profesional"],"Profesional: dikritik dengarkan dan perbaiki, deadline kabari atasan dan beri solusi backup, jangan baper dan jangan bolos tanpa kabar."],
-[["sosial budaya","toleransi","budaya"],"Sosial budaya: hargai beda budaya dan agama, atur jadwal hormati ibadah rekan. Toleransi itu nilai 5."],
-[["tik","password","data rahasia"],"TIK: jangan kasih password, jangan kirim data rahasia via WA pribadi, pakai channel resmi yang aman."],
-[["passing grade","passing","nilai ambang"],"Passing grade SKD: TWK 65, TIU 80, TKP 166. Harus lolos ketiganya, total tinggi saja tidak cukup kalau satu di bawah ambang."],
-[["skor maksimal","skor","total 550","550"],"Skor maksimal SKD 550: TWK 30 soal x5=150, TIU 35x5=175, TKP 45x5=225. Total 110 soal 100 menit. Target aman di atas 400."],
-[["cara lulus","lulus","tips"],"Cara lulus SKD: 1) Kuasai TKP dulu karena 225 poin terbesar, 2) TIU deret dan hitung cepat, 3) TWK hafalan Pancasila UUD. Latihan full 110 soal pakai timer, bukan cuma baca materi. Itu ada di Promo-Full Rp49.000."],
-[["skb","wawancara"],"Setelah SKD lolos passing grade dan ranking, lanjut SKB: tes bidang, wawancara, psikotes. Di Promo-Full ada AI Wawancara dan AI Psikotes buat latihan."],
-[["formasi","syarat","jadwal","daftar"],"Formasi, syarat, dan jadwal resmi hanya dari SSCASN BKN. Jangan percaya calo. Yang bisa kita siapkan dari sekarang adalah skor SKD-nya, itu penentu ranking."],
-[["premium","harga","bayar","promo","49","29"],"Premium Rp29.000 dapat 19 Paket Tryout. Promo-Full Rp49.000 dapat Full 110 soal CAT + 1.500 bank soal + AI Wawancara sampai lulus. Klik tombol WA di atas ya, admin kasih kode unik khusus buat kamu."],
-[["terima kasih","makasih","syukron"],"Sama-sama, semangat belajarnya ya. Coba kerjakan 45 soal gratis di atas, nanti Analisa AI kasih tahu kelemahanmu di TWK TIU atau TKP."]
+[["bismillah","assalamualaikum","halo","selamat"],"Selamat datang Pejuang ASN CPNS, kita belajar SKD bareng ya. Mau Pancasila, deret, TKP, atau passing grade?"],
+[["sila ke 3","sila 3"],"Sila 3 Persatuan Beringin K-K-P-K-K."],
+[["pancasila"],"1 Ketuhanan Bintang 2 Kemanusiaan Rantai 3 Persatuan Beringin 4 Kerakyatan Banteng 5 Keadilan Padi Kapas."],
+[["uud","pasal"],"Pasal 1(3) negara hukum 6A presiden langsung 28 HAM 29 agama 31 pendidikan."],
+[["deret"],"Deret cek selisih dulu: x2, +2+3+4 naik, +4+6+8 genap."],
+[["analogi"],"Analogi samakan hubungan alat-fungsi profesi-tempat."],
+[["tkp","nilai 5"],"TKP nilai 5 empati solutif profesional sesuai aturan."],
+[["passing"],"Passing grade TWK 65 TIU 80 TKP 166 harus lolos ketiganya."],
+[["cara lulus","lulus"],"Kuasai TKP 225 poin, TIU deret, TWK Pancasila UUD, latihan full 110 timer di Promo-Full 49rb."],
+[["premium","promo","harga"],"Premium 29rb 3 bulan, upgrade tambah 20rb sampai lulus. Promo-Full 49rb sekali bayar."]
 ];
-function jawabAI(teks){
-let t=teks.toLowerCase();
-for(let i=0;i<OTAK.length;i++){
-for(let j=0;j<OTAK[i][0].length;j++){
-if(t.includes(OTAK[i][0][j]))return OTAK[i][1];
-}}
-return "Pertanyaan bagus. Saya AI Tutor khusus SKD CPNS, saya bisa bahas Pancasila, UUD, deret, analogi, logika, TKP nilai 5, passing grade, dan cara lulus. Coba tanya salah satu topik itu, atau klik tombol topik di atas ya.";
-}
-function tanyaCepat(topik){q.value=topik;askAI()}
-function askAI(){
-if(!q.value.trim())return;
-let pertanyaan=q.value;
-chatBox.innerHTML+='<div class="chat"><b>Kamu:</b> '+pertanyaan+'</div>';
-chatBox.innerHTML+='<div class="chat"><b>🤖 AI Tutor:</b> '+jawabAI(pertanyaan)+'</div>';
-q.value='';
-chatBox.lastElementChild.scrollIntoView({behavior:'smooth'});
-}
+function jawabAI(t){t=t.toLowerCase();for(let a of OTAK)for(let k of a[0])if(t.includes(k))return a[1];return "Selamat datang Pejuang ASN CPNS, saya AI Tutor SKD. Tanya Pancasila UUD deret TKP passing grade cara lulus ya."}
+function tanyaCepat(x){q.value=x;askAI()}
+function askAI(){if(!q.value.trim())return;chatBox.innerHTML+='<div class="chat"><b>Kamu:</b> '+q.value+'</div><div class="chat"><b>🤖 AI Tutor:</b> '+jawabAI(q.value)+'</div>';q.value=''}
 </script></body></html>
