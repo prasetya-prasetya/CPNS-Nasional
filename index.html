@@ -227,4 +227,25 @@ document.querySelectorAll(".card").forEach(function(c){
   if(c.innerText.includes("Soal latihan buatan")) c.remove();
 });
 </script>
+ <script>
+// FINAL: bersihkan FR + header + Gratis jadi Free
+[S,S2].forEach(function(bank){
+  bank.forEach(function(s){
+    s[1]=s[1].replace(/ FR20[0-9][0-9]/g,"");
+  });
+});
+document.querySelectorAll("header p").forEach(function(p){
+  p.innerText=p.innerText.replace("Berdasarkan FR Peserta SKD CPNS 2023-2024 & ","Berdasarkan ");
+});
+function gantiFree(el){
+  el.childNodes.forEach(function(n){
+    if(n.nodeType===3){
+      n.nodeValue=n.nodeValue.replace(/GRATIS/g,"FREE").replace(/Gratis/g,"Free").replace(/gratis/g,"free");
+    }else if(n.nodeType===1){ gantiFree(n); }
+  });
+}
+gantiFree(document.body);
+new MutationObserver(function(){ gantiFree(document.body); })
+  .observe(document.body,{childList:true,subtree:true});
+</script>
 </body></html>
