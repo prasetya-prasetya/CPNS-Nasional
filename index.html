@@ -601,4 +601,12 @@ waAdmin=function(pesan){
 };
 gambarPanelNasa(null);
 </script>
+ <script>
+// BERSIHKAN KARTU NASA DOBEL, SISAKAN PANEL NASA
+document.querySelectorAll("#home .card").forEach(function(k){
+  let teks=k.innerText||"";
+  if(teks.includes("Tanya Nasa, Mentor AI"))k.style.display="none";
+  if(teks.includes("AI Tutor Gratis"))k.style.display="none";
+});
+</script>
 </body></html>
