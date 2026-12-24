@@ -1637,4 +1637,44 @@ function finish(){
   }
 }
 </script>
+ <script>
+// ===== PERBAIKAN FINISH: alamat elemen sesuai file asli =====
+function finish(){
+  if(typeof fullTimer!=="undefined")clearInterval(fullTimer);
+  if(window.speechSynthesis)speechSynthesis.cancel();
+
+  let twk=0,tiu=0,tkp=0,jmlTWK=0,jmlTIU=0,jmlTKP=0;
+  soal.forEach(function(s,idx){
+    if(s[0]==="TWK"){jmlTWK++;if(jaw[idx]===s[4])twk+=5;}
+    else if(s[0]==="TIU"){jmlTIU++;if(jaw[idx]===s[4])tiu+=5;}
+    else if(s[0]==="TKP"){jmlTKP++;tkp+=bobotTKP(s,idx,jaw[idx]);}
+  });
+  let total=twk+tiu+tkp;
+  let maks=(jmlTWK+jmlTIU+jmlTKP)*5;
+
+  let status="Latihan selesai. Ambang batas resmi hanya untuk Full 110.";
+  if(jmlTWK>=30&&jmlTIU>=35&&jmlTKP>=45){
+    status=(twk>=65&&tiu>=80&&tkp>=166)
+      ?"🏆 LULUS AMBANG BATAS SKD (TWK 65, TIU 80, TKP 166)"
+      :"⚠️ BELUM LULUS AMBANG BATAS, target TWK 65, TIU 80, TKP 166";
+  }
+
+  document.getElementById("tryout").classList.add("hide");
+  document.getElementById("hasil").classList.remove("hide");
+  document.getElementById("judulHasil").innerText="Hasil "+mode;
+  document.getElementById("skor").innerHTML=
+    "Total <b>"+total+" / "+maks+"</b><br>"+
+    "TWK <b>"+twk+"</b> dari "+(jmlTWK*5)+" &nbsp;•&nbsp; "+
+    "TIU <b>"+tiu+"</b> dari "+(jmlTIU*5)+" &nbsp;•&nbsp; "+
+    "TKP <b>"+tkp+"</b> dari "+(jmlTKP*5)+" (bertingkat 1-5)<br><br>"+
+    "<b>"+status+"</b>";
+
+  teksAnalisa="Hasil "+mode+". Total "+total+" dari "+maks+
+    ". TWK "+twk+", TIU "+tiu+", TKP "+tkp+". "+status;
+  document.getElementById("analisis").innerHTML="<b>🤖 Analisa AI:</b> "+
+    (jmlTWK&&twk<jmlTWK*3?"TWK perlu diperkuat, fokus Pancasila, UUD, dan sejarah. ":"TWK sudah baik. ")+
+    (jmlTIU&&tiu<jmlTIU*3?"TIU perlu latihan pola deret dan penalaran. ":"TIU sudah baik. ")+
+    (jmlTKP&&tkp<jmlTKP*4?"TKP pilih jawaban paling melayani, berintegritas, dan aktif membantu.":"TKP sudah kuat.");
+}
+</script>
 </body></html>
