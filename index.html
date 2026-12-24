@@ -294,4 +294,34 @@ function pasangAnalisis(){
 new MutationObserver(function(){setTimeout(pasangAnalisis,300);})
   .observe(document.body,{childList:true,subtree:true});
 </script>
+ <script>
+// CHECKOUT QRIS + NOMINAL UNIK + KONFIRMASI WA
+let WA_ADMIN="6289636505530";
+let unik=1+Math.floor(Math.random()*99);
+function beli(paket,harga){
+  let total=harga+unik;
+  let teks="Halo Admin CPNS-NASIONAL, saya sudah bayar QRIS paket "+
+    paket+" sebesar Rp"+total.toLocaleString("id-ID")+
+    ". Berikut bukti bayarnya, mohon kode aksesnya. Terima kasih.";
+  let box=document.getElementById("checkoutBox");
+  box.style.display="block";
+  box.innerHTML="<h3>💳 Bayar "+paket+"</h3>"+
+    '<img src="qris.png" style="width:260px;max-width:90%;display:block;margin:auto">'
+    +"<p>Scan QRIS di atas, bayar tepat <b>Rp"+total.toLocaleString("id-ID")+"</b></p>"
+    +"<p class='small'>Nominal unik "+unik+" rupiah untuk mengenali pembayaran Kakak. "
+    +"Nama merchant yang muncul: <b>Umroh Samira, Travel</b>, admin resmi CPNS-Nasional.</p>"
+    +'<a class="btn" style="display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none" target="_blank" href="https://wa.me/'
+    +WA_ADMIN+"?text="+encodeURIComponent(teks)+'">📲 SUDAH BAYAR, KONFIRMASI KE ADMIN</a>';
+  box.scrollIntoView({behavior:"smooth"});
+}
+let kartu=document.createElement("div");
+kartu.className="card";
+kartu.innerHTML="<h3>👑 Upgrade Premium</h3>"
+ +"<p><b>PREMIUM Rp29.000</b> • Tryout Premium + Pembahasan + Video AI</p>"
+ +'<button class="btn blue" onclick="beli(\'PREMIUM\',29000)">BELI PREMIUM</button>'
+ +"<p><b>PROMO-FULL Rp49.000</b> • Semua fitur Premium + Bonus Full</p>"
+ +'<button class="btn" onclick="beli(\'PROMO-FULL\',49000)">BELI PROMO-FULL</button>'
+ +'<div id="checkoutBox" style="display:none"></div>';
+document.getElementById("home").appendChild(kartu);
+</script>
 </body></html>
