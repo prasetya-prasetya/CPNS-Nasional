@@ -475,4 +475,69 @@ gambarAI();
 let homeAI=document.getElementById("home");
 homeAI.insertBefore(kartuAI,homeAI.children[2]||null);
 </script>
+ <script>
+// MENU KOTAK: AI JAWAB OTOMATIS DENGAN PILIHAN PERTANYAAN
+let panelAI=document.createElement("div");
+panelAI.className="card hide";
+panelAI.id="panelAI";
+panelAI.style.border="2px solid #0b2a6b";
+let homePanel=document.getElementById("home");
+homePanel.insertBefore(panelAI,homePanel.children[2]||null);
+
+let topikAI={
+promo:{judul:"🏷️ Konsultan Promo",tanya:[
+["Bedanya Premium dan Promo-Full apa?","Premium Rp29.000 untuk 3 bulan: Tryout Premium, pembahasan, Video AI. Promo-Full Rp49.000 sekali bayar sampai lulus: semua fitur Premium ditambah Full 110 soal CAT dan bonus lainnya. Kalau serius mau lolos tahun ini, Promo-Full paling hemat Kak."],
+["Cara bayarnya bagaimana?","Tap tombol BELI di kartu Upgrade Premium di beranda, scan QRIS CPNS-Nasional, bayar sesuai nominal unik yang muncul, lalu tap tombol hijau untuk konfirmasi ke admin. Kode akses dikirim lewat WhatsApp sesudah pembayaran terverifikasi."],
+["Ada promo lain tidak?","Harga sekarang sudah harga promo Kak, Premium dari Rp39.000 jadi Rp29.000, Promo-Full dari Rp65.000 jadi Rp49.000. Promo bisa berakhir kapan saja, amankan dulu selagi murah."],
+["Bimbel Live Zoom termasuk tidak?","Tidak Kak, Bimbel Live Zoom program terpisah Rp490.000/bulan. Paket Premium dan Promo-Full adalah paket aplikasi, tetap lengkap tanpa ikut bimbel."]
+]},
+grup:{judul:"👥 Grup & PDF Free",tanya:[
+["Cara gabung grup WA bagaimana?","Grup WA khusus peserta Premium dan Promo-Full Kak, linknya dikirim admin bersama kode akses sesudah pembayaran. Di grup ada info formasi, jadwal, dan diskusi soal tiap hari."],
+["PDF free-nya apa saja?","Ada ringkasan materi TWK, TIU, TKP dan kumpulan trik cepat SKD. PDF dibagikan di grup peserta, jadi gabung dulu lewat paket Premium atau Promo-Full ya Kak."],
+["Bisa minta PDF tanpa beli?","Untuk sekarang PDF khusus peserta berbayar Kak, biar adil sama yang sudah bayar. Tapi tryout Free 45 soal dan Soal Harian bisa Kakak pakai gratis tiap hari di aplikasi ini."]
+]},
+lapor:{judul:"🛠️ Laporkan Masalah",tanya:[
+["QRIS tidak muncul, gambarnya kosong","Coba tutup lalu buka lagi aplikasinya Kak, dan pastikan koneksi internet stabil. Kalau masih kosong, screenshot layarnya dan kirim ke admin lewat tombol di bawah, nanti dibantu cara bayar lainnya."],
+["Sudah bayar tapi belum dapat kode akses","Pastikan Kakak sudah tap tombol hijau konfirmasi dan kirim bukti bayarnya ke WA admin. Admin verifikasi nominal uniknya, lalu kode akses dikirim. Di jam ramai bisa antre, mohon ditunggu ya Kak."],
+["Kode akses tidak bisa dipakai","Cek lagi huruf dan angkanya Kak, jangan ada spasi, dan pastikan kode dipakai di 1 HP yang sama. Masih gagal, kirim screenshot-nya ke admin lewat tombol di bawah."],
+["Aplikasi error atau lemot","Tutup aplikasinya, bersihkan cache browser, lalu buka lagi Kak. Kalau soal atau tombolnya yang bermasalah, catat di menu mana errornya, laporkan ke admin biar cepat diperbaiki."]
+]},
+sos:{judul:"🆘 SOS Administrasi",tanya:[
+["Salah isi data di SSCASN, bagaimana?","Selama belum klik akhiri pendaftaran, data masih bisa diubah Kak. Kalau sudah terlanjur diakhiri, hubungi helpdesk instansi yang dilamar lewat kontak di pengumuman resminya, dan pantau masa sanggah. Jangan buat akun baru, itu bisa menggugurkan."],
+["Dokumen ditolak saat verifikasi","Baca alasan penolakannya di akun SSCASN Kak, biasanya karena scan buram, dokumen tidak sesuai, atau akreditasi tidak terbaca. Perbaiki sesuai alasan itu, lalu ajukan sanggah di masa sanggah yang diumumkan instansi."],
+["Lupa password akun SSCASN","Pakai menu lupa password di sscasn.bkn.go.id Kak, siapkan NIK, nomor KK, dan email yang dipakai daftar. Kalau emailnya sudah tidak aktif, hubungi helpdesk BKN lewat kanal resmi di situsnya."],
+["Jurusan saya bisa daftar formasi apa?","Cek di sscasn.bkn.go.id saat pendaftaran dibuka, filter pakai jurusan dan jenjang pendidikan Kakak. Sambil menunggu, latihan SKD dulu di sini, karena saingan terberat itu nilai SKD, bukan administrasinya."]
+]}
+};
+
+function bukaTopikAI(kunci){
+  let t=topikAI[kunci];
+  panelAI.classList.remove("hide");
+  panelAI.innerHTML="<h3>🦉 Nasa Menjawab: "+t.judul+"</h3>"+
+  "<p class='small'>Tap pertanyaan yang paling mirip dengan kebutuhan Kakak:</p>"+
+  t.tanya.map(function(q,i){
+    return '<button class="opt" onclick="jawabTopikAI(\''+kunci+'\','+i+')">'+q[0]+'</button>';
+  }).join("")+
+  '<div id="jawabPanel"></div>'+
+  '<button class="btn grey" onclick="document.getElementById(\'panelAI\').classList.add(\'hide\')">✖ TUTUP</button>';
+  panelAI.scrollIntoView({behavior:"smooth"});
+}
+function jawabTopikAI(kunci,i){
+  let q=topikAI[kunci].tanya[i];
+  document.getElementById("jawabPanel").innerHTML=
+  "<div class='chat'>🦉 <b>Nasa:</b> "+q[1]+"</div>"+
+  "<p class='small'>Belum ketemu jawabannya?</p>"+
+  '<a class="btn green" target="_blank" href="https://wa.me/6289636505530?text='+
+  encodeURIComponent("Halo Admin CPNS-NASIONAL, saya sudah tanya Nasa soal: "+q[0]+", tapi masih butuh bantuan.")+
+  '">💬 TETAP HUBUNGI ADMIN</a>';
+}
+// Alihkan 4 menu kotak dari WA langsung ke panel AI
+waAdmin=function(pesan){
+  let p=pesan.toLowerCase();
+  if(p.includes("promo"))bukaTopikAI("promo");
+  else if(p.includes("grup"))bukaTopikAI("grup");
+  else if(p.includes("lapor"))bukaTopikAI("lapor");
+  else bukaTopikAI("sos");
+};
+</script>
 </body></html>
