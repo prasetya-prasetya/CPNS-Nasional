@@ -949,4 +949,79 @@ if(!document.getElementById("btnFull110")){
   document.getElementById("premiumMenu").appendChild(btnF);
 }
 </script>
+ <script>
+// ===== FULL 110 BAGIAN TIU - 35 SOAL BARU =====
+const SFTIU=[
+// Verbal - Silogisme 5
+["TIU","Silogisme","Semua berkas yang terverifikasi diberi stempel. Berkas Rina terverifikasi. Kesimpulan pasti...",["Berkas Rina diberi stempel","Berkas Rina belum tentu diberi stempel","Semua berkas diberi stempel","Berkas berstempel pasti milik Rina","Rina memberi stempel"],0,"Tutorial AI: Semua A adalah B, Rina termasuk A. Pembahasan AI: Maka berkas Rina diberi stempel. Trik Cepat: Ikuti arah semua ke khusus."],
+["TIU","Silogisme","Tidak ada peserta tanpa kartu ujian yang boleh masuk ruangan. Budi boleh masuk ruangan. Kesimpulan...",["Budi tidak punya kartu","Budi mempunyai kartu ujian","Semua peserta punya kartu","Budi peserta cadangan","Kartu ujian tidak penting"],1,"Tutorial AI: Yang boleh masuk pasti bukan yang tanpa kartu. Pembahasan AI: Budi punya kartu ujian. Trik Cepat: Tidak ada A yang B, kalau B maka bukan A."],
+["TIU","Silogisme","Jika hujan deras maka jalanan macet. Hari ini jalanan tidak macet. Kesimpulan...",["Hari ini hujan deras","Hari ini tidak hujan deras","Jalanan selalu lancar","Hujan tidak pernah deras","Macet karena hal lain pasti"],1,"Tutorial AI: Pakai kontraposisi. Pembahasan AI: Tidak macet berarti tidak hujan deras. Trik Cepat: Balik dan negasikan."],
+["TIU","Silogisme","Semua pegawai baru mengikuti orientasi. Sebagian peserta orientasi adalah pegawai mutasi. Kesimpulan pasti...",["Semua peserta orientasi pegawai baru","Sebagian peserta orientasi bukan pegawai baru","Pegawai mutasi tidak ikut orientasi","Semua pegawai mutasi pegawai baru","Tidak ada pegawai baru"],1,"Tutorial AI: Sebagian peserta itu pegawai mutasi. Pembahasan AI: Berarti sebagian bukan pegawai baru. Trik Cepat: Sebagian jangan dijadikan semua."],
+["TIU","Silogisme","Semua dokumen rahasia disimpan di brankas. Surat ini tidak disimpan di brankas. Kesimpulan...",["Surat ini rahasia","Surat ini bukan dokumen rahasia","Surat ini hilang","Brankas penuh","Semua surat di brankas"],1,"Tutorial AI: Kontraposisi semua rahasia di brankas. Pembahasan AI: Tidak di brankas berarti bukan rahasia. Trik Cepat: Negasi hasil, negasi sebab."],
+
+// Verbal - Penalaran Induktif 5
+["TIU","Penalaran Induktif","Empat loket yang memakai nomor antrean digital pelayanannya lebih tertib. Loket 5 mulai memakai nomor digital. Dugaan tepat...",["Loket 5 pasti paling tertib","Loket 5 cenderung lebih tertib","Semua loket pasti tertib selamanya","Loket lain pasti kacau","Nomor digital tidak berpengaruh"],1,"Tutorial AI: Pola umum ke kasus baru pakai cenderung. Pembahasan AI: Bukan kepastian mutlak. Trik Cepat: Induktif hindari pasti."],
+["TIU","Penalaran Induktif","Data tiga bulan, pengaduan terbanyak soal antrean, berikutnya soal syarat berkas. Fokus perbaikan paling masuk akal...",["Ganti gedung kantor","Perbaiki sistem antrean lebih dulu","Tambah parkiran","Ganti seragam petugas","Tutup loket pengaduan"],1,"Tutorial AI: Ikuti data terbesar. Pembahasan AI: Antrean sumber pengaduan terbanyak. Trik Cepat: Prioritas dari data, bukan perasaan."],
+["TIU","Penalaran Induktif","Setiap kali sosialisasi dilakukan, berkas tidak lengkap berkurang. Bulan ini tidak ada sosialisasi. Perkiraan paling berpeluang...",["Berkas tidak lengkap cenderung naik lagi","Berkas pasti lengkap semua","Sosialisasi tidak berguna","Warga berhenti mengurus berkas","Petugas tidak bekerja"],0,"Tutorial AI: Hilangnya penyebab membalik kecenderungan. Pembahasan AI: Berkas tidak lengkap cenderung naik. Trik Cepat: Sebab hilang, akibat melemah."],
+["TIU","Penalaran Induktif","Lima pegawai yang rajin mencatat tugas jarang lupa tenggat. Sari mulai mencatat tugasnya. Dugaan tepat...",["Sari pasti tidak pernah lupa","Sari cenderung lebih jarang lupa tenggat","Semua pegawai wajib mencatat","Catatan membuat lupa","Sari paling rajin"],1,"Tutorial AI: Generalisasi hati-hati. Pembahasan AI: Cenderung jarang lupa. Trik Cepat: Cenderung, bukan pasti."],
+["TIU","Penalaran Induktif","Penjualan formulir online naik tiap bulan selama enam bulan. Kesimpulan paling hati-hati...",["Bulan depan pasti naik dua kali lipat","Ada kecenderungan warga beralih ke layanan online","Layanan tatap muka pasti ditutup","Semua warga sudah online","Formulir kertas tidak laku lagi"],1,"Tutorial AI: Tren menunjukkan kecenderungan. Pembahasan AI: Warga beralih ke online. Trik Cepat: Tren bukan ramalan pasti."],
+
+// Verbal - Analitis 5
+["TIU","Analitis","Tiga rapat X Y Z. X sebelum Y. Z sesudah X dan sebelum Y. Urutan yang benar...",["X-Z-Y","Z-X-Y","X-Y-Z","Y-Z-X","Z-Y-X"],0,"Tutorial AI: X paling awal, Y paling akhir. Pembahasan AI: Z di tengah, X-Z-Y. Trik Cepat: Tentukan ujungnya dulu."],
+["TIU","Analitis","Empat kota A B C D. A lebih jauh dari B. C lebih dekat dari B. D paling jauh. Urutan dari terdekat...",["C-B-A-D","B-C-A-D","C-A-B-D","D-A-B-C","C-B-D-A"],0,"Tutorial AI: C dekat, lalu B, lalu A, D terjauh. Pembahasan AI: C-B-A-D. Trik Cepat: Susun berpasangan."],
+["TIU","Analitis","Lima orang duduk berurutan. Ani di tengah. Budi di ujung kiri. Citra di kanan Ani. Dedi di antara Budi dan Ani. Eka duduk di...",["Ujung kanan","Sebelah Budi","Tengah","Sebelah kiri Ani","Ujung kiri"],0,"Tutorial AI: Urutannya Budi Dedi Ani Citra Eka. Pembahasan AI: Eka ujung kanan. Trik Cepat: Isi posisi pasti dulu."],
+["TIU","Analitis","Jadwal Senin sampai Kamis diisi P Q R S. P Selasa. Q sebelum R. S sesudah P dan sebelum Q tidak mungkin, maka S hari...",["Senin","Selasa","Rabu","Kamis","Tidak tentu"],3,"Tutorial AI: P Selasa, sisa Senin Rabu Kamis untuk Q R S dengan Q sebelum R. Pembahasan AI: Agar urutan muat, S Kamis dan Q Senin R Rabu, atau Q Rabu R Kamis S Senin juga muat, cek syarat S sesudah P, jadi S bukan Senin, maka S Kamis. Trik Cepat: Uji tiap kemungkinan."],
+["TIU","Analitis","Nilai Dina lebih tinggi dari Eka. Fani lebih rendah dari Eka. Gita tertinggi. Urutan kedua tertinggi...",["Dina","Eka","Fani","Gita","Tidak tentu"],0,"Tutorial AI: Gita pertama, lalu Dina di atas Eka di atas Fani. Pembahasan AI: Kedua Dina. Trik Cepat: Rantai perbandingan."],
+
+// Numerik - Berhitung 4
+["TIU","Berhitung","Hasil dari 48 dibagi 6 ditambah 7 kali 3 adalah...",["29","35","45","51","63"],0,"Tutorial AI: Kali bagi dulu baru tambah. Pembahasan AI: 8+21=29. Trik Cepat: Dahulukan kali bagi."],
+["TIU","Berhitung","Jika 5x dikurang 10 sama dengan 35, nilai x adalah...",["5","7","9","11","45"],2,"Tutorial AI: Pindah ruas, 5x=45. Pembahasan AI: x=9. Trik Cepat: Lawan operasi."],
+["TIU","Berhitung","Akar kuadrat dari 144 ditambah akar kuadrat dari 81 adalah...",["15","18","21","24","225"],2,"Tutorial AI: Akar 144 itu 12, akar 81 itu 9. Pembahasan AI: 12+9=21. Trik Cepat: Hafalkan kuadrat 1 sampai 15."],
+["TIU","Berhitung","3/5 dari 150 adalah...",["60","75","90","100","120"],2,"Tutorial AI: Bagi 5 dulu lalu kali 3. Pembahasan AI: 150/5=30, kali 3=90. Trik Cepat: Penyebut membagi, pembilang mengali."],
+
+// Numerik - Deret 4
+["TIU","Deret Angka","2, 5, 11, 23, 47, ...",["71","83","94","95","96"],3,"Tutorial AI: Pola kali 2 tambah 1. Pembahasan AI: 47x2+1=95. Trik Cepat: Mendekati dua kali lipat coba x2+1."],
+["TIU","Deret Angka","100, 90, 81, 73, 66, ...",["58","59","60","61","62"],2,"Tutorial AI: Selisih -10 -9 -8 -7. Pembahasan AI: Berikutnya -6, 66-6=60. Trik Cepat: Selisih mengecil satu."],
+["TIU","Deret Angka","1, 4, 9, 16, 25, ...",["30","32","36","40","49"],2,"Tutorial AI: Ini bilangan kuadrat. Pembahasan AI: 6 kuadrat=36. Trik Cepat: 1 4 9 16 25 itu kuadrat."],
+["TIU","Deret Angka","5, 6, 11, 17, 28, ...",["39","45","51","56","62"],1,"Tutorial AI: Jumlah dua bilangan sebelumnya. Pembahasan AI: 17+28=45. Trik Cepat: Deret Fibonacci cek jumlah sebelumnya."],
+
+// Numerik - Perbandingan Kuantitatif 3
+["TIU","Perbandingan Kuantitatif","x adalah 40 persen dari 150. y adalah 30 persen dari 180. Maka...",["x lebih besar","y lebih besar","Sama besar","Tidak tentu","x dua kali y"],0,"Tutorial AI: Hitung keduanya. Pembahasan AI: x=60, y=54. Trik Cepat: 10 persen dulu."],
+["TIU","Perbandingan Kuantitatif","a sama dengan 7 kuadrat. b sama dengan 6 kali 8. Maka...",["a lebih besar","b lebih besar","Sama besar","Tidak tentu","a dua kali b"],0,"Tutorial AI: a=49, b=48. Pembahasan AI: a lebih besar satu. Trik Cepat: Hitung, jangan kira-kira."],
+["TIU","Perbandingan Kuantitatif","p adalah rata-rata 10 dan 20. q adalah rata-rata 12 dan 16. Maka...",["p lebih besar","q lebih besar","Sama besar","Tidak tentu","p dua kali q"],0,"Tutorial AI: p=15, q=14. Pembahasan AI: p lebih besar. Trik Cepat: Rata-rata dua bilangan titik tengahnya."],
+
+// Numerik - Soal Cerita 4
+["TIU","Soal Cerita","Harga 3 buku Rp45.000. Harga 7 buku yang sama adalah...",["Rp90.000","Rp105.000","Rp120.000","Rp135.000","Rp315.000"],1,"Tutorial AI: Cari harga satuan dulu. Pembahasan AI: Satu buku 15 ribu, tujuh buku 105 ribu. Trik Cepat: Satuan dulu baru kali."],
+["TIU","Soal Cerita","Sebuah tangki terisi 3/4 bagian sebanyak 600 liter. Kapasitas penuh tangki...",["700 liter","750 liter","800 liter","850 liter","900 liter"],2,"Tutorial AI: 600 itu tiga per empat. Pembahasan AI: 600/3x4=800 liter. Trik Cepat: Balik pecahannya."],
+["TIU","Soal Cerita","Jarak 180 km ditempuh 3 jam. Kecepatan rata-rata...",["40 km per jam","50 km per jam","60 km per jam","70 km per jam","90 km per jam"],2,"Tutorial AI: Kecepatan jarak dibagi waktu. Pembahasan AI: 180/3=60. Trik Cepat: Segitiga jarak waktu kecepatan."],
+["TIU","Soal Cerita","Umur ayah 4 kali umur anak. Jumlah umur mereka 50 tahun. Umur anak...",["8 tahun","10 tahun","12 tahun","15 tahun","20 tahun"],1,"Tutorial AI: Misalkan anak x, ayah 4x. Pembahasan AI: 5x=50, x=10. Trik Cepat: Jumlahkan perbandingannya."],
+
+// Figural 5
+["TIU","Figural Serial","Pola titik dalam kotak: 1, 2, 4, 7, 11, ... Berikutnya...",["14","15","16","17","22"],2,"Tutorial AI: Tambahnya +1 +2 +3 +4. Pembahasan AI: Berikutnya +5 jadi 16. Trik Cepat: Hitung unsurnya, cari selisih."],
+["TIU","Figural Serial","Panah berputar 90 derajat searah jarum jam tiap langkah. Mulai menghadap atas, sesudah 3 langkah menghadap...",["Atas","Kanan","Bawah","Kiri","Serong"],3,"Tutorial AI: Atas kanan bawah kiri. Pembahasan AI: Tiga langkah sampai kiri. Trik Cepat: Putar satu-satu jangan lompat."],
+["TIU","Figural Analogi","Lingkaran besar berbanding lingkaran kecil sama seperti kotak besar berbanding...",["Segitiga kecil","Kotak kecil","Lingkaran kecil","Kotak besar","Bintang"],1,"Tutorial AI: Hubungannya ukuran mengecil, bentuk tetap. Pembahasan AI: Kotak besar jadi kotak kecil. Trik Cepat: Analogi figural cari hubungannya."],
+["TIU","Figural Matriks","Tiap baris matriks berisi bentuk hitam, putih, dan garis-garis masing-masing satu. Baris kedua sudah ada hitam dan garis-garis. Yang kosong...",["Hitam","Putih","Garis-garis","Bintang","Tidak tentu"],1,"Tutorial AI: Cari yang belum muncul di baris. Pembahasan AI: Yang kurang putih. Trik Cepat: Matriks soal kelengkapan."],
+["TIU","Figural Matriks","Kolom pertama jumlah titik 3, kolom kedua 5, kolom ketiga mengikuti pola tambah 2. Jumlah titik kolom ketiga...",["6","7","8","9","10"],1,"Tutorial AI: 3 tambah 2 jadi 5. Pembahasan AI: 5 tambah 2 jadi 7. Trik Cepat: Pola kolom sama seperti deret."]
+];
+
+if(typeof acakOpsi==="function")acakOpsi(SFTIU);
+
+function startFullTIU(){
+  mode="Simulasi Full 110 - TIU";
+  soal=SFTIU;
+  i=0;
+  jaw=new Array(SFTIU.length).fill(-1);
+  mulai();
+}
+
+if(!document.getElementById("btnFullTIU")){
+  let btnT=document.createElement("button");
+  btnT.id="btnFullTIU";
+  btnT.className="btn";
+  btnT.style.background="#c0392b";
+  btnT.innerText="🔥 SIMULASI FULL 110 - TIU 35";
+  btnT.onclick=startFullTIU;
+  document.getElementById("premiumMenu").appendChild(btnT);
+}
+</script>
 </body></html>
