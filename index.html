@@ -1878,4 +1878,15 @@ if(kotakKode){
   }
 }
 </script>
+ <script>
+// ===== SAMBUTAN LOGIN: SATU PAKET FULL PROMO =====
+setInterval(function(){
+  let info=document.getElementById("loginInfo");
+  if(info&&info.innerText.includes("Paket")){
+    info.innerText=info.innerText
+      .replace("Paket PREMIUM","Paket FULL PROMO")
+      .replace("Paket FULL aktif","Paket FULL PROMO aktif");
+  }
+},500);
+</script>
 </body></html>
