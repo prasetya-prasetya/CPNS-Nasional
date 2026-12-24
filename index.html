@@ -1856,4 +1856,26 @@ if(menuPremium){
   menuPremium.appendChild(gridTryout);
 }
 </script>
+ <script>
+// ===== BERSIHKAN KODE TERSIMPAN + TOMBOL HAPUS KODE =====
+let kotakKode=document.getElementById("kodeInput");
+if(kotakKode){
+  kotakKode.placeholder="Masukkan kode dari admin";
+  if(!document.getElementById("btnHapusKode")){
+    let btnHapus=document.createElement("button");
+    btnHapus.id="btnHapusKode";
+    btnHapus.className="btn grey";
+    btnHapus.innerText="🗑️ HAPUS KODE DI HP INI";
+    btnHapus.onclick=function(){
+      localStorage.removeItem("cpns_kode");
+      kotakKode.value="";
+      document.getElementById("premiumMenu").classList.add("hide");
+      document.getElementById("loginInfo").innerText=
+        "Kode di HP ini sudah dihapus. Masukkan kode lagi untuk membuka Full Promo.";
+    };
+    kotakKode.parentElement.insertBefore(
+      btnHapus, document.getElementById("premiumMenu"));
+  }
+}
+</script>
 </body></html>
