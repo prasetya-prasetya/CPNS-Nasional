@@ -1564,4 +1564,77 @@ if(!document.getElementById("btnTryout10")){
   document.getElementById("premiumMenu").appendChild(btn10);
 }
 </script>
+ <script>
+// ===== SKOR TKP BERTINGKAT 1-5 + AMBANG BATAS =====
+function bobotTKP(s,idx,jawaban){
+  if(jawaban<0)return 0;
+  if(jawaban===s[4])return 5;
+
+  // pulihkan posisi opsi sebelum diacak, kunci asal TKP kita di indeks 1
+  let benih=idx*37+s[2].length*13+1*101;
+  function rnd(){
+    benih=(benih*9301+49297)%233280;
+    return benih/233280;
+  }
+  let urutan=[0,1,2,3,4];
+  for(let i=urutan.length-1;i>0;i--){
+    let j=Math.floor(rnd()*(i+1));
+    let tmp=urutan[i];urutan[i]=urutan[j];urutan[j]=tmp;
+  }
+  // urutan[posisi sekarang] = posisi asal
+  // rancangan asal kita: 0 pasif, 1 terbaik, 2 lumayan, 3 buruk, 4 diam
+  let nilaiAsal=[2,5,3,1,2];
+  return nilaiAsal[urutan[jawaban]];
+}
+
+function finish(){
+  if(typeof fullTimer!=="undefined")clearInterval(fullTimer);
+  if(window.speechSynthesis)speechSynthesis.cancel();
+
+  let twk=0,tiu=0,tkp=0;
+  let jmlTWK=0,jmlTIU=0,jmlTKP=0;
+
+  soal.forEach(function(s,idx){
+    if(s[0]==="TWK"){jmlTWK++;if(jaw[idx]===s[4])twk+=5;}
+    else if(s[0]==="TIU"){jmlTIU++;if(jaw[idx]===s[4])tiu+=5;}
+    else if(s[0]==="TKP"){jmlTKP++;tkp+=bobotTKP(s,idx,jaw[idx]);}
+  });
+
+  let total=twk+tiu+tkp;
+  let maks=jmlTWK*5+jmlTIU*5+jmlTKP*5;
+
+  let status="";
+  if(jmlTWK>=30&&jmlTIU>=35&&jmlTKP>=45){
+    let lulus=(twk>=65&&tiu>=80&&tkp>=166);
+    status=lulus
+      ?"🏆 LULUS AMBANG BATAS SKD"
+      :"⚠️ BELUM LULUS AMBANG BATAS, target TWK 65 TIU 80 TKP 166";
+  }else{
+    status="Latihan selesai, ambang batas resmi hanya untuk Full 110";
+  }
+
+  let elHasil=document.getElementById("hasil");
+  let elJudul=document.getElementById("judul");
+  let elTryout=document.getElementById("tryout");
+  let elAnalisis=document.getElementById("analisis");
+
+  if(elJudul)elJudul.innerText=mode+" Selesai";
+  if(elTryout)elTryout.classList.add("hide");
+  if(elHasil){
+    elHasil.classList.remove("hide");
+    elHasil.innerHTML=
+      "<h2>Total Skor: "+total+" / "+maks+"</h2>"+
+      "<p>TWK: <b>"+twk+"</b> dari "+(jmlTWK*5)+"<br>"+
+      "TIU: <b>"+tiu+"</b> dari "+(jmlTIU*5)+"<br>"+
+      "TKP: <b>"+tkp+"</b> dari "+(jmlTKP*5)+" (bertingkat 1-5)</p>"+
+      "<p><b>"+status+"</b></p>";
+  }
+  if(elAnalisis){
+    elAnalisis.innerHTML="Analisa AI: "+
+      (twk<jmlTWK*3?"TWK perlu diperkuat. ":"TWK sudah baik. ")+
+      (tiu<jmlTIU*3?"TIU perlu latihan pola. ":"TIU sudah baik. ")+
+      (tkp<jmlTKP*4?"TKP pilih jawaban paling melayani dan berintegritas.":"TKP sudah kuat.");
+  }
+}
+</script>
 </body></html>
