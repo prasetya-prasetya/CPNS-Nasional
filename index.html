@@ -1194,4 +1194,78 @@ if(!document.getElementById("btnTryout5")){
   document.getElementById("premiumMenu").appendChild(btn5);
 }
 </script>
+ <script>
+// ===== TRYOUT 6 PREMIUM - 45 SOAL BARU =====
+const S6=[
+// TWK 15 - Tata Negara dan Sejarah
+["TWK","Tata Negara","Lembaga yang berwenang menguji undang-undang terhadap UUD 1945 adalah...",["Mahkamah Agung","Mahkamah Konstitusi","DPR","MPR","Komisi Yudisial"],1,"Tutorial AI: Uji UU lawan UUD itu MK. Pembahasan AI: MA menguji peraturan di bawah UU. Trik Cepat: UU lawan UUD, MK."],
+["TWK","Tata Negara","Komisi Yudisial bertugas antara lain...",["Mengadili perkara pidana","Mengusulkan pengangkatan hakim agung dan menjaga kehormatan hakim","Membuat undang-undang","Mengawasi pemilu","Mengelola anggaran negara"],1,"Tutorial AI: KY urusan hakim. Pembahasan AI: Usul hakim agung dan awasi perilaku hakim. Trik Cepat: KY sama dengan hakim."],
+["TWK","Tata Negara","Badan Pemeriksa Keuangan bertugas...",["Memungut pajak","Memeriksa pengelolaan dan tanggung jawab keuangan negara","Menyusun APBN","Mengadili koruptor","Mengawasi bank"],1,"Tutorial AI: BPK memeriksa keuangan negara. Pembahasan AI: Hasilnya diserahkan ke DPR DPD DPRD. Trik Cepat: BPK memeriksa, bukan memungut."],
+["TWK","Tata Negara","Pemilihan umum diselenggarakan oleh KPU yang bersifat...",["Sementara","Nasional, tetap, dan mandiri","Di bawah presiden","Di bawah DPR","Hanya saat pemilu"],1,"Tutorial AI: Pasal 22E ayat 5. Pembahasan AI: KPU nasional tetap mandiri. Trik Cepat: KPU tetap dan mandiri."],
+["TWK","Tata Negara","Dewan Perwakilan Daerah anggotanya dipilih dari...",["Partai politik","Setiap provinsi melalui pemilu","Ditunjuk presiden","Gubernur","DPR"],1,"Tutorial AI: DPD wakil daerah provinsi. Pembahasan AI: Dipilih pemilu, bukan dari partai. Trik Cepat: DPD itu daerah."],
+["TWK","Sejarah","Perjanjian Linggarjati 1946 antara Indonesia dan Belanda mengakui...",["Kemerdekaan penuh Indonesia","Kekuasaan de facto Indonesia atas Jawa, Madura, dan Sumatra","Irian Barat milik Indonesia","Belanda meninggalkan Indonesia","Indonesia negara federal"],1,"Tutorial AI: Linggarjati pengakuan terbatas. Pembahasan AI: De facto Jawa Madura Sumatra. Trik Cepat: Linggarjati belum merdeka penuh."],
+["TWK","Sejarah","Agresi Militer Belanda I terjadi tahun...",["1945","1947","1948","1949","1950"],1,"Tutorial AI: Sesudah Linggarjati gagal. Pembahasan AI: Juli 1947 agresi pertama. Trik Cepat: 47 pertama, 48 kedua."],
+["TWK","Sejarah","Peristiwa Bandung Lautan Api terjadi pada...",["17 Agustus 1945","24 Maret 1946","10 November 1945","1 Juni 1945","5 Juli 1959"],1,"Tutorial AI: Bandung dibumihanguskan agar tidak dipakai Sekutu. Pembahasan AI: 24 Maret 1946. Trik Cepat: Bandung api Maret 46."],
+["TWK","Sejarah","Pertempuran Surabaya 10 November 1945 dipicu antara lain oleh...",["Proklamasi kemerdekaan","Tewasnya Brigadir Jenderal Mallaby dan ultimatum Sekutu","Perjanjian Renville","Dekrit Presiden","Konferensi Meja Bundar"],1,"Tutorial AI: Mallaby tewas, Sekutu ultimatum. Pembahasan AI: Rakyat Surabaya melawan. Trik Cepat: 10 November Mallaby."],
+["TWK","Sejarah","Konferensi Meja Bundar 1949 menghasilkan...",["Proklamasi","Pengakuan kedaulatan Indonesia oleh Belanda","Pembubaran BPUPKI","Pemilu pertama","Dekrit Presiden"],1,"Tutorial AI: KMB di Den Haag. Pembahasan AI: Belanda mengakui kedaulatan 27 Desember 1949. Trik Cepat: KMB pengakuan kedaulatan."],
+["TWK","Tata Negara","Peraturan pemerintah pengganti undang-undang ditetapkan presiden dalam hal...",["Biasa saja","Kegentingan yang memaksa","DPR libur","Presiden berkenan","Menteri meminta"],1,"Tutorial AI: Perppu syaratnya kegentingan memaksa. Pembahasan AI: Pasal 22 UUD 1945. Trik Cepat: Perppu sama dengan genting."],
+["TWK","Tata Negara","Hak DPR untuk menyatakan pendapat atas kebijakan pemerintah disebut hak...",["Interpelasi","Angket","Menyatakan pendapat","Imunitas","Budget"],2,"Tutorial AI: Tiga hak DPR, interpelasi bertanya, angket menyelidiki, menyatakan pendapat. Pembahasan AI: Yang ditanya hak menyatakan pendapat. Trik Cepat: Tanya, selidik, pendapat."],
+["TWK","Pancasila","Pancasila sebagai pandangan hidup bangsa berarti...",["Hanya untuk upacara","Pedoman bersikap dan berperilaku dalam kehidupan sehari-hari","Pengganti agama","Aturan ASN saja","Slogan politik"],1,"Tutorial AI: Pandangan hidup itu pedoman harian. Pembahasan AI: Beda dengan dasar negara yang fondasi hukum. Trik Cepat: Pandangan hidup sama dengan pedoman hidup."],
+["TWK","UUD 1945","Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil, Pasal...",["28A","28D ayat 1","28E","28F","28G"],1,"Tutorial AI: Kepastian hukum itu 28D. Pembahasan AI: Ayat 1 soal pengakuan dan kepastian hukum. Trik Cepat: 28D urusan hukum adil."],
+["TWK","Bahasa Indonesia","Kalimat pasif yang benar adalah...",["Saya memukul bola","Bola dipukul oleh saya","Bola memukul saya","Saya bola dipukul","Dipukul bola saya"],1,"Tutorial AI: Pasif subjek dikenai tindakan. Pembahasan AI: Bola dipukul oleh saya. Trik Cepat: Pasif pakai di-."],
+
+// TIU 15 - Kuantitatif dan Penalaran
+["TIU","Kuantitatif","Hasil dari 25 kali 16 adalah...",["350","375","400","425","450"],2,"Tutorial AI: 25 kali 4 sama dengan 100. Pembahasan AI: 16 itu 4 kali 4, jadi 400. Trik Cepat: 25 kali bilangan genap."],
+["TIU","Kuantitatif","Jika 8 pekerja selesai 15 hari, 10 pekerja selesai...",["10 hari","11 hari","12 hari","13 hari","18 hari"],2,"Tutorial AI: Total kerja 120. Pembahasan AI: 120/10=12 hari. Trik Cepat: Orang kali hari tetap."],
+["TIU","Kuantitatif","Sebuah bilangan ditambah 15 hasilnya 3 kali bilangan itu. Bilangan tersebut...",["5","7,5","10","15","22,5"],1,"Tutorial AI: x+15=3x, 15=2x. Pembahasan AI: x=7,5. Trik Cepat: Pindah ruas."],
+["TIU","Kuantitatif","Keliling persegi panjang panjang 12 lebar 8 adalah...",["20","40","48","96","100"],1,"Tutorial AI: Keliling 2 kali panjang tambah lebar. Pembahasan AI: 2x20=40. Trik Cepat: Keliling bukan luas."],
+["TIU","Kuantitatif","Luas segitiga alas 10 tinggi 6 adalah...",["16","30","60","36","26"],1,"Tutorial AI: Alas kali tinggi bagi dua. Pembahasan AI: 60/2=30. Trik Cepat: Segitiga selalu bagi dua."],
+["TIU","Deret Angka","3, 6, 12, 24, 48, ...",["72","84","96","100","120"],2,"Tutorial AI: Kali dua terus. Pembahasan AI: 48x2=96. Trik Cepat: Deret lipat dua."],
+["TIU","Deret Angka","2, 3, 5, 8, 13, 21, ...",["26","29","34","36","42"],2,"Tutorial AI: Jumlah dua sebelumnya. Pembahasan AI: 13+21=34. Trik Cepat: Fibonacci."],
+["TIU","Penalaran","Semua dokter adalah sarjana. Sebagian sarjana adalah penulis. Kesimpulan pasti...",["Semua dokter penulis","Sebagian dokter mungkin penulis, belum pasti","Tidak ada dokter penulis","Semua penulis dokter","Sebagian sarjana bukan dokter pasti"],1,"Tutorial AI: Sebagian sarjana penulis belum tentu dokter. Pembahasan AI: Hanya mungkin. Trik Cepat: Sebagian tidak mengikat."],
+["TIU","Penalaran","Jika lampu merah maka kendaraan berhenti. Kendaraan tidak berhenti. Kesimpulan...",["Lampu merah","Lampu tidak merah","Kendaraan rusak","Jalanan sepi","Lampu hijau pasti"],1,"Tutorial AI: Kontraposisi. Pembahasan AI: Tidak berhenti berarti lampu tidak merah. Trik Cepat: Balik negasikan."],
+["TIU","Analitis","Tiga anak P Q R. P lebih tinggi dari Q. R lebih tinggi dari P. Yang terpendek...",["P","Q","R","Sama tinggi","Tidak tentu"],1,"Tutorial AI: R tertinggi, P tengah. Pembahasan AI: Q terpendek. Trik Cepat: Rantai tinggi."],
+["TIU","Kuantitatif","Harga beli Rp80.000 dijual Rp100.000. Persentase keuntungan...",["20 persen","25 persen","30 persen","15 persen","80 persen"],1,"Tutorial AI: Untung 20 ribu dari modal 80 ribu. Pembahasan AI: 20/80=25 persen. Trik Cepat: Persen dari harga beli."],
+["TIU","Kuantitatif","Rata-rata nilai 5 siswa 70. Jumlah nilai mereka...",["300","325","350","375","400"],2,"Tutorial AI: Rata-rata kali jumlah siswa. Pembahasan AI: 70x5=350. Trik Cepat: Balik rumus rata-rata."],
+["TIU","Perbandingan Kuantitatif","x adalah 1/2 dari 90. y adalah 1/3 dari 150. Maka...",["x lebih besar","y lebih besar","Sama besar","Tidak tentu","x dua kali y"],1,"Tutorial AI: x=45, y=50. Pembahasan AI: y lebih besar. Trik Cepat: Hitung keduanya."],
+["TIU","Figural Serial","Pola bentuk berulang: kotak, lingkaran, segitiga, kotak, lingkaran, ... Berikutnya...",["Kotak","Lingkaran","Segitiga","Bintang","Garis"],2,"Tutorial AI: Pola tiga bentuk berulang. Pembahasan AI: Sesudah lingkaran segitiga. Trik Cepat: Cari panjang polanya."],
+["TIU","Penalaran Induktif","Empat kali pelatihan daring diikuti lebih banyak peserta daripada luring. Pelatihan berikutnya daring. Dugaan...",["Peserta pasti dua kali lipat","Peserta cenderung lebih banyak","Tidak ada peserta luring","Daring selalu sempurna","Pelatihan tidak perlu"],1,"Tutorial AI: Kecenderungan dari pola. Pembahasan AI: Cenderung lebih banyak. Trik Cepat: Cenderung bukan pasti."],
+
+// TKP 15
+["TKP","Pelayanan Publik","Warga meminta layanan di luar jam kerja lewat pesan pribadi. Anda...",["Layani diam-diam","Arahkan ke kanal resmi dan jelaskan jam layanan serta jalur darurat bila ada","Abaikan selamanya","Minta bayaran lembur pribadi","Berikan nomor rekan"],1,"Tutorial AI: Layanan lewat kanal resmi. Pembahasan AI: Jelaskan jam dan jalur darurat, nilai 5. Trik Cepat: Resmi dan jelas."],
+["TKP","Jejaring Kerja","Anda diminta jadi notulen rapat antarunit. Anda...",["Tolak, tugas rendahan","Catat keputusan dan penanggung jawabnya, bagikan ke peserta untuk konfirmasi","Catat sekenanya","Rekam diam-diam saja","Tulis pendapat pribadi"],1,"Tutorial AI: Notulen yang baik mencatat keputusan. Pembahasan AI: Bagikan untuk konfirmasi, nilai 5. Trik Cepat: Keputusan dan siapa mengerjakan."],
+["TKP","Sosial Budaya","Lingkungan Anda mengadakan kerja bakti, Anda sedang kurang sehat. Anda...",["Tidak datang tanpa kabar","Sampaikan kondisi, bantu sebisanya seperti menyiapkan konsumsi atau ikut di kesempatan berikutnya","Paksakan sampai pingsan","Suruh keluarga menggantikan tanpa bicara","Ejek yang ikut"],1,"Tutorial AI: Jujur soal kondisi, tetap berkontribusi. Pembahasan AI: Bantu sebisanya, nilai 5. Trik Cepat: Tidak bisa fisik, bantu cara lain."],
+["TKP","Adaptasi TIK","File presentasi Anda tidak terbuka di komputer ruang rapat. Anda...",["Batalkan presentasi","Siapkan cadangan di penyimpanan resmi dan sampaikan inti materi secara lisan sambil file disiapkan","Salahkan panitia","Pulang ambil laptop tanpa kabar","Presentasi mengarang"],1,"Tutorial AI: Cadangan dan penguasaan materi. Pembahasan AI: Sampaikan lisan dulu, nilai 5. Trik Cepat: File cadangan, materi dikuasai."],
+["TKP","Profesionalisme","Anda menemukan anggaran kegiatan bisa dihemat tanpa mengurangi hasil. Anda...",["Simpan selisihnya","Usulkan penghematan resmi dan kembalikan sisa sesuai prosedur","Habiskan biar tidak dikurangi tahun depan","Bagi ke tim","Belanjakan barang tidak perlu"],1,"Tutorial AI: Hemat uang negara itu profesional. Pembahasan AI: Usulkan dan kembalikan sisa, nilai 5. Trik Cepat: Sisa anggaran kembali."],
+["TKP","Antiradikalisme","Grup alumni menyebarkan ajakan menolak upacara bendera. Anda...",["Ikut menyebarkan","Ingatkan makna upacara dan jangan ikut menyebarkan ajakan itu","Balas dengan hinaan","Diam dan simpan","Keluar grup sambil marah"],1,"Tutorial AI: Bela simbol negara dengan penjelasan. Pembahasan AI: Ingatkan makna, nilai 5. Trik Cepat: Jelaskan, bukan menghina."],
+["TKP","Pelayanan Publik","Warga membawa dokumen fotokopi padahal syaratnya asli untuk ditunjukkan. Anda...",["Tolak mentah-mentah","Jelaskan alasannya, terima fotokopinya untuk dicatat, dan beri kesempatan menunjukkan aslinya","Terima tanpa cek","Suruh pulang tanpa penjelasan","Minta uang jaminan"],1,"Tutorial AI: Aturan dijelaskan, warga diberi jalan. Pembahasan AI: Catat dan beri kesempatan, nilai 5. Trik Cepat: Jelaskan alasan aturan."],
+["TKP","Jejaring Kerja","Rekan Anda promosi jabatan dan jadi atasan Anda. Anda...",["Iri dan menjauh","Ucapkan selamat dan dukung kepemimpinannya secara profesional","Ungkit masa lalu","Sabotase pekerjaannya","Minta perlakuan khusus karena teman"],1,"Tutorial AI: Profesional memisahkan pertemanan dan jabatan. Pembahasan AI: Dukung kepemimpinan, nilai 5. Trik Cepat: Teman naik, kita dukung."],
+["TKP","Profesionalisme","Tugas Anda diperiksa auditor dan ada temuan kecil. Anda...",["Sembunyikan dokumen lain","Kooperatif, jelaskan apa adanya, dan tindak lanjuti rekomendasinya","Salahkan rekan","Hindari auditor","Ubah dokumen sesudahnya"],1,"Tutorial AI: Audit itu perbaikan. Pembahasan AI: Kooperatif dan tindak lanjut, nilai 5. Trik Cepat: Temuan ditindaklanjuti."],
+["TKP","Adaptasi TIK","Anda belajar aplikasi baru dari video tutorial. Sikap terbaik...",["Tonton saja tanpa praktik","Praktikkan langsung sambil mencatat langkah pentingnya","Tunggu diajari","Anggap tidak perlu","Sebar videonya tanpa menonton"],1,"Tutorial AI: Belajar digital itu praktik. Pembahasan AI: Praktik dan catat, nilai 5. Trik Cepat: Nonton lalu praktik."],
+["TKP","Sosial Budaya","Tetangga berbeda suku mengundang Anda ke acara adatnya. Anda...",["Tolak karena asing","Hadir dengan menghormati tata cara dan bertanya sopan bila ragu","Datang dan mengejek","Minta acara disesuaikan budaya Anda","Hadir hanya untuk foto"],1,"Tutorial AI: Hadir dan hormat. Pembahasan AI: Bertanya sopan, nilai 5. Trik Cepat: Tamu menghormati tuan rumah."],
+["TKP","Pelayanan Publik","Sistem pembayaran layanan sedang gangguan, warga sudah antre membayar. Anda...",["Suruh pulang","Umumkan gangguan, beri pilihan menunggu atau kembali dengan bukti antrean","Terima tunai tanpa kuitansi","Salahkan bank","Tutup loket diam-diam"],1,"Tutorial AI: Umumkan dan beri pilihan adil. Pembahasan AI: Bukti antrean dijaga, nilai 5. Trik Cepat: Gangguan diumumkan."],
+["TKP","Jejaring Kerja","Anda punya kontak ahli yang dibutuhkan tim lain. Anda...",["Simpan sendiri","Hubungkan tim itu dengan ahlinya lewat perkenalan yang sopan","Minta komisi","Berikan nomor tanpa izin ahlinya","Pura-pura tidak kenal"],1,"Tutorial AI: Jejaring dibagi dengan izin. Pembahasan AI: Perkenalkan sopan, nilai 5. Trik Cepat: Hubungkan, jangan jual kontak."],
+["TKP","Profesionalisme","Rapat membahas kesalahan unit Anda di depan unit lain. Anda...",["Bela diri membabi buta","Akui fakta, sampaikan penyebab dan rencana perbaikannya","Salahkan unit lain","Diam dan dendam","Keluar ruangan"],1,"Tutorial AI: Akui dan perbaiki. Pembahasan AI: Penyebab dan rencana, nilai 5. Trik Cepat: Salah dijawab rencana."],
+["TKP","Antiradikalisme","Media sosial menampilkan pahlawan dari kelompok kekerasan. Anda...",["Bagikan sebagai inspirasi","Jangan bagikan, laporkan, dan ingatkan lingkungan soal bahayanya","Komentari memuji","Simpan untuk anak","Tag teman"],1,"Tutorial AI: Kekerasan tidak diidolakan. Pembahasan AI: Laporkan dan ingatkan, nilai 5. Trik Cepat: Jangan jadikan pahlawan."]
+];
+
+if(typeof acakOpsi==="function")acakOpsi(S6);
+
+function startTryout6(){
+  mode="Tryout 6 Premium";
+  soal=S6;
+  i=0;
+  jaw=new Array(S6.length).fill(-1);
+  mulai();
+}
+
+if(!document.getElementById("btnTryout6")){
+  let btn6=document.createElement("button");
+  btn6.id="btnTryout6";
+  btn6.className="btn blue";
+  btn6.innerText="▶ TRYOUT 6 - 45 SOAL BARU";
+  btn6.onclick=startTryout6;
+  document.getElementById("premiumMenu").appendChild(btn6);
+}
+</script>
 </body></html>
