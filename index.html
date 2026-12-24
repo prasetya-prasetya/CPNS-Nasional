@@ -195,133 +195,84 @@ btn2.className="btn blue";btn2.innerText="▶ TRYOUT 2 - 45 SOAL BARU";
 btn2.onclick=startTryout2;
 document.getElementById("premiumMenu").appendChild(btn2);
 </script>
- <script>
-// 1. Cek dan hapus soal dobel di Tryout Free (S)
-let seen={}, dobel=[];
-for(let k=S.length-1;k>=0;k--){
-  let kunci=S[k][2].toLowerCase().replace(/[^a-z0-9]/g,"");
-  if(seen[kunci]){ dobel.push(S[k][2]); S.splice(k,1); }
-  else seen[kunci]=true;
-}
-if(dobel.length){
-  alert("Ditemukan "+dobel.length+" soal dobel dan sudah dihapus:\n- "+dobel.join("\n- ")+"\nSisa soal Free: "+S.length);
-}else{
-  alert("Aman Kak, tidak ada soal dobel. Soal Free tetap "+S.length+" soal.");
-}
-// 2. Ganti Gratis menjadi Free di semua tulisan
-function gantiFree(el){
-  el.childNodes.forEach(function(n){
-    if(n.nodeType===3){
-      n.nodeValue=n.nodeValue.replace(/GRATIS/g,"FREE").replace(/Gratis/g,"Free").replace(/gratis/g,"free");
-    }else if(n.nodeType===1){ gantiFree(n); }
-  });
-}
-gantiFree(document.body);
-// 3. Jaga tulisan yang muncul belakangan, misalnya sesudah login
-new MutationObserver(function(){ gantiFree(document.body); })
-  .observe(document.body,{childList:true,subtree:true});
-</script>
- <script>
-// Hapus keterangan soal latihan buatan di bawah home
-document.querySelectorAll(".card").forEach(function(c){
-  if(c.innerText.includes("Soal latihan buatan")) c.remove();
-});
-</script>
- <script>
-// FINAL: bersihkan FR + header + Gratis jadi Free
-[S,S2].forEach(function(bank){
-  bank.forEach(function(s){
-    s[1]=s[1].replace(/ FR20[0-9][0-9]/g,"");
-  });
-});
+<script>
+// ===== FINAL CPNS-NASIONAL: bersih-bersih + analisis + checkout =====
+// 1. Label FR dibersihkan, header dirapikan
+[S,S2].forEach(function(bank){bank.forEach(function(s){
+  s[1]=s[1].replace(/ FR20[0-9][0-9]/g,"");
+});});
 document.querySelectorAll("header p").forEach(function(p){
   p.innerText=p.innerText.replace("Berdasarkan FR Peserta SKD CPNS 2023-2024 & ","Berdasarkan ");
 });
-function gantiFree(el){
-  el.childNodes.forEach(function(n){
-    if(n.nodeType===3){
-      n.nodeValue=n.nodeValue.replace(/GRATIS/g,"FREE").replace(/Gratis/g,"Free").replace(/gratis/g,"free");
-    }else if(n.nodeType===1){ gantiFree(n); }
-  });
-}
+// 2. Gratis menjadi Free
+function gantiFree(el){el.childNodes.forEach(function(n){
+  if(n.nodeType===3){
+    let b=n.nodeValue.replace(/GRATIS/g,"FREE").replace(/Gratis/g,"Free").replace(/gratis/g,"free");
+    if(b!==n.nodeValue)n.nodeValue=b;
+  }else if(n.nodeType===1)gantiFree(n);
+});}
 gantiFree(document.body);
-new MutationObserver(function(){ gantiFree(document.body); })
-  .observe(document.body,{childList:true,subtree:true});
-</script>
- <script>
-// ANALISIS HASIL PER SUBTES + BAGIKAN WA
+// 3. Analisis hasil per subtes + bagikan WA
 let analisisTerpasang="";
-function pasangAnalisis(){
-  try{
-    if(typeof soal==="undefined"||typeof jaw==="undefined")return;
-    if(jaw.filter(function(x){return x>=0}).length<soal.length)return;
-    let kunci=mode+"|"+jaw.join(",");
-    if(kunci===analisisTerpasang)return;
-    let target=null;
-    document.querySelectorAll(".card,div").forEach(function(el){
-      if(el.innerText&&el.innerText.includes("Nilai")&&el.innerText.length<600)target=el;
-    });
-    if(!target)return;
-    analisisTerpasang=kunci;
-    let kat=["TWK","TIU","TKP"], baris="", ringkas=[];
-    kat.forEach(function(k){
-      let tot=0,benar=0;
-      soal.forEach(function(s,idx){
-        if(s[0]===k){tot++;if(jaw[idx]===s[5])benar++;}
-      });
-      let persen=tot?Math.round(benar/tot*100):0;
-      let status=persen>=80?"✅ Kuat":persen>=60?"⚠️ Cukup, perlu diasah":"❌ Lemah, fokus latihan di sini";
-      baris+="<p><b>"+k+"</b>: benar "+benar+" dari "+tot+" ("+persen+"%)<br>"+status+"</p>";
-      ringkas.push(k+" "+benar+"/"+tot+" ("+persen+"%)");
-    });
-    let lemah=kat[0],min=101;
-    kat.forEach(function(k){
-      let tot=0,benar=0;
-      soal.forEach(function(s,idx){if(s[0]===k){tot++;if(jaw[idx]===s[5])benar++;}});
-      let p=tot?benar/tot*100:0; if(p<min){min=p;lemah=k;}
-    });
-    let teks="Saya baru selesai "+mode+" di CPNS-NASIONAL 🇮🇩\n"+
-      ringkas.join("\n")+"\nFokus latihan saya berikutnya: "+lemah+
-      "\nYuk latihan SKD TWK TIU TKP bareng, ada tryout FREE-nya!";
-    let div=document.createElement("div");
-    div.innerHTML="<hr><h3>📊 Analisis Hasil per Subtes</h3>"+baris+
-      "<p>🎯 Fokus latihan berikutnya: <b>"+lemah+"</b></p>"+
-      '<a class="btn" style="display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none" target="_blank" href="https://wa.me/?text='+
-      encodeURIComponent(teks)+'">📲 BAGIKAN HASIL KE WHATSAPP</a>';
-    target.appendChild(div);
-  }catch(e){}
-}
-new MutationObserver(function(){setTimeout(pasangAnalisis,300);})
-  .observe(document.body,{childList:true,subtree:true});
-</script>
- <script>
-// CHECKOUT QRIS + NOMINAL UNIK + KONFIRMASI WA
+function pasangAnalisis(){try{
+  if(typeof soal==="undefined"||typeof jaw==="undefined")return;
+  if(jaw.filter(function(x){return x>=0}).length<soal.length)return;
+  let kunci=mode+"|"+jaw.join(",");
+  if(kunci===analisisTerpasang)return;
+  let target=document.getElementById("analisis");
+  if(!target||document.getElementById("hasil").classList.contains("hide"))return;
+  analisisTerpasang=kunci;
+  let baris="",ringkas=[],lemah="TWK",min=101;
+  ["TWK","TIU","TKP"].forEach(function(k){
+    let tot=0,benar=0;
+    soal.forEach(function(s,idx){if(s[0]===k){tot++;if(jaw[idx]===s[5])benar++;}});
+    if(!tot)return;
+    let persen=Math.round(benar/tot*100);
+    if(persen<min){min=persen;lemah=k;}
+    let status=persen>=80?"✅ Kuat":persen>=60?"⚠️ Cukup, perlu diasah":"❌ Lemah, fokus latihan di sini";
+    baris+="<p><b>"+k+"</b>: benar "+benar+" dari "+tot+" ("+persen+"%)<br>"+status+"</p>";
+    ringkas.push(k+" "+benar+"/"+tot+" ("+persen+"%)");
+  });
+  let teks="Saya baru selesai "+mode+" di CPNS-NASIONAL 🇮🇩\n"+ringkas.join("\n")+
+    "\nFokus latihan saya berikutnya: "+lemah+
+    "\nYuk latihan SKD TWK TIU TKP bareng, ada tryout FREE-nya!";
+  let div=document.createElement("div");
+  div.innerHTML="<hr><h3>📊 Analisis Hasil per Subtes</h3>"+baris+
+    "<p>🎯 Fokus latihan berikutnya: <b>"+lemah+"</b></p>"+
+    '<a class="btn green" target="_blank" href="https://wa.me/?text='+
+    encodeURIComponent(teks)+'">📲 BAGIKAN HASIL KE WHATSAPP</a>';
+  target.appendChild(div);
+}catch(e){}}
+// 4. Checkout QRIS CPNS-Nasional + nominal unik + konfirmasi WA
 let WA_ADMIN="6289636505530";
 let unik=1+Math.floor(Math.random()*99);
 function beli(paket,harga){
   let total=harga+unik;
-  let teks="Halo Admin CPNS-NASIONAL, saya sudah bayar QRIS paket "+
-    paket+" sebesar Rp"+total.toLocaleString("id-ID")+
+  let teks="Halo Admin CPNS-NASIONAL, saya sudah bayar QRIS paket "+paket+
+    " sebesar Rp"+total.toLocaleString("id-ID")+
     ". Berikut bukti bayarnya, mohon kode aksesnya. Terima kasih.";
   let box=document.getElementById("checkoutBox");
   box.style.display="block";
   box.innerHTML="<h3>💳 Bayar "+paket+"</h3>"+
-    '<img src="qris.png" style="width:260px;max-width:90%;display:block;margin:auto">'
-    +"<p>Scan QRIS di atas, bayar tepat <b>Rp"+total.toLocaleString("id-ID")+"</b></p>"
-    +"<p class='small'>Nominal unik "+unik+" rupiah untuk mengenali pembayaran Kakak. "
-    +"Nama merchant yang muncul: <b>CPNS-Nasional</b>. Pastikan namanya benar sebelum bayar.</p>"
-    +'<a class="btn" style="display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none" target="_blank" href="https://wa.me/'
-    +WA_ADMIN+"?text="+encodeURIComponent(teks)+'">📲 SUDAH BAYAR, KONFIRMASI KE ADMIN</a>';
+    '<img src="qris.png" style="width:260px;max-width:90%;display:block;margin:auto">'+
+    "<p>Scan QRIS di atas, bayar tepat <b>Rp"+total.toLocaleString("id-ID")+"</b></p>"+
+    "<p class='small'>Nominal unik "+unik+" rupiah untuk mengenali pembayaran Kakak. "+
+    "Nama merchant yang muncul: <b>CPNS-Nasional</b>. Pastikan namanya benar sebelum bayar.</p>"+
+    '<a class="btn green" target="_blank" href="https://wa.me/'+WA_ADMIN+
+    "?text="+encodeURIComponent(teks)+'">📲 SUDAH BAYAR, KONFIRMASI KE ADMIN</a>';
   box.scrollIntoView({behavior:"smooth"});
 }
 let kartu=document.createElement("div");
 kartu.className="card";
-kartu.innerHTML="<h3>👑 Upgrade Premium</h3>"
- +"<p><b>PREMIUM Rp29.000</b> • Tryout Premium + Pembahasan + Video AI</p>"
- +'<button class="btn blue" onclick="beli(\'PREMIUM\',29000)">BELI PREMIUM</button>'
- +"<p><b>PROMO-FULL Rp49.000</b> • Semua fitur Premium + Bonus Full</p>"
- +'<button class="btn" onclick="beli(\'PROMO-FULL\',49000)">BELI PROMO-FULL</button>'
- +'<div id="checkoutBox" style="display:none"></div>';
+kartu.innerHTML="<h3>👑 Upgrade Premium via QRIS</h3>"+
+  "<p><b>PREMIUM Rp29.000</b> • Tryout Premium + Pembahasan + Video AI</p>"+
+  '<button class="btn blue" onclick="beli(\'PREMIUM\',29000)">BELI PREMIUM</button>'+
+  "<p><b>PROMO-FULL Rp49.000</b> • Semua fitur Premium + Bonus Full</p>"+
+  '<button class="btn orange" onclick="beli(\'PROMO-FULL\',49000)">BELI PROMO-FULL</button>'+
+  '<div id="checkoutBox" style="display:none"></div>';
 document.getElementById("home").appendChild(kartu);
+// 5. Jaga tulisan baru yang muncul belakangan
+new MutationObserver(function(){gantiFree(document.body);setTimeout(pasangAnalisis,300);})
+  .observe(document.body,{childList:true,subtree:true});
 </script>
 </body></html>
