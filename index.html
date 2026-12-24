@@ -540,4 +540,65 @@ waAdmin=function(pesan){
   else bukaTopikAI("sos");
 };
 </script>
+ <script>
+// PANEL NASA SATU PINTU
+let panelNasa=document.createElement("div");
+panelNasa.className="card";
+panelNasa.style.border="3px solid #0b2a6b";
+panelNasa.style.background="#f5f8ff";
+let homeNasa=document.getElementById("home");
+homeNasa.insertBefore(panelNasa,homeNasa.children[1]||null);
+
+// Tambah kategori materi SKD ke topik yang sudah ada
+if(typeof topikAI!=="undefined"){
+  topikAI.materi={judul:"📚 Materi SKD",tanya:[
+  ["TWK itu apa saja materinya?","TWK itu Tes Wawasan Kebangsaan Kak: Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, dan sejarah perjuangan bangsa. Kuncinya hafal pasal penting dan paham nilai Pancasila, bukan sekadar hafalan."],
+  ["TIU yang paling sering keluar apa?","TIU itu Tes Intelegensia Umum: deret angka, aritmetika, perbandingan, silogisme, dan figural. Yang paling bisa dikejar nilainya deret dan aritmetika, karena polanya berulang. Latihan tiap hari 15 soal saja sudah terasa bedanya."],
+  ["TKP bagaimana cara dapat nilai 5?","TKP itu Tes Karakteristik Pribadi, tidak ada jawaban salah, nilainya 1 sampai 5. Pilih jawaban yang paling melayani, paling bertanggung jawab, dan paling mengutamakan kepentingan umum di atas kepentingan pribadi. Itu pola nilai 5-nya Kak."],
+  ["Nilai ambang batas SKD berapa?","TWK 65, TIU 80, TKP 166 Kak. Ketiganya harus lewat, satu saja di bawah, gugur. Makanya analisis per subtes sesudah tryout di aplikasi ini penting, biar tahu subtes mana yang masih di bawah ambang."]
+  ]};
+}
+let kategoriNasa=[
+["promo","🏷️ Promo"],["grup","👥 Grup & PDF"],["lapor","🛠️ Masalah"],
+["sos","🆘 SOS Admin"],["materi","📚 Materi SKD"]
+];
+function gambarPanelNasa(kunciAktif){
+  panelNasa.innerHTML=
+  "<h3>🦉 Panel Nasa, Mentor AI</h3>"+
+  "<p class='small'>🟢 Online • Pilih kategori, tap pertanyaan, Nasa jawab langsung</p>"+
+  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'+
+  kategoriNasa.map(function(k){
+    let aktif=k[0]===kunciAktif;
+    return '<button class="chip" style="'+(aktif?"background:#0b2a6b;color:#fff":"")+
+    '" onclick="gambarPanelNasa(\''+k[0]+'\')">'+k[1]+'</button>';
+  }).join("")+"</div>"+
+  '<div id="isiPanelNasa"></div>';
+  if(kunciAktif&&typeof topikAI!=="undefined"&&topikAI[kunciAktif]){
+    document.getElementById("isiPanelNasa").innerHTML=
+    topikAI[kunciAktif].tanya.map(function(q,i){
+      return '<button class="opt" onclick="jawabPanelNasa(\''+kunciAktif+'\','+i+')">'+q[0]+'</button>';
+    }).join("")+'<div id="jawabPanelNasa"></div>';
+  }else{
+    document.getElementById("isiPanelNasa").innerHTML=
+    "<div class='chat'>🦉 <b>Nasa:</b> Halo Pejuang CPNS! Mau tanya soal promo, grup, masalah aplikasi, administrasi, atau materi SKD? Tap kategorinya di atas ya Kak.</div>";
+  }
+}
+function jawabPanelNasa(kunci,i){
+  let q=topikAI[kunci].tanya[i];
+  document.getElementById("jawabPanelNasa").innerHTML=
+  "<div class='chat'>🦉 <b>Nasa:</b> "+q[1]+"</div>"+
+  '<a class="btn green" target="_blank" href="https://wa.me/6289636505530?text='+
+  encodeURIComponent("Halo Admin CPNS-NASIONAL, saya sudah tanya Nasa soal: "+q[0]+", tapi masih butuh bantuan.")+
+  '">💬 TETAP HUBUNGI ADMIN</a>';
+}
+// Menu kotak sekarang membuka Panel Nasa di kategori yang sesuai
+waAdmin=function(pesan){
+  let p=pesan.toLowerCase();
+  let kunci=p.includes("promo")?"promo":p.includes("grup")?"grup":
+            p.includes("lapor")?"lapor":"sos";
+  gambarPanelNasa(kunci);
+  panelNasa.scrollIntoView({behavior:"smooth"});
+};
+gambarPanelNasa(null);
+</script>
 </body></html>
