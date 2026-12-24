@@ -342,4 +342,55 @@ encodeURIComponent("Halo Admin CPNS-NASIONAL, saya mau daftar tunggu Bimbel Live
 '">📲 DAFTAR TUNGGU BIMBEL LIVE ZOOM</a>';
 document.getElementById("home").appendChild(kartuZoom);
 </script>
+ <script>
+// MENU BIMBEL LIVE ZOOM (harga hanya di dalam menu)
+let kartuZoom=document.createElement("div");
+kartuZoom.className="card";
+kartuZoom.style.border="3px solid #7c3aed";
+kartuZoom.style.background="#faf5ff";
+kartuZoom.innerHTML=
+"<b style='color:#7c3aed'>🎥 BIMBEL LIVE ZOOM</b>"+
+"<h3>Kelas Live Bareng Mentor</h3>"+
+"<p class='small'>Bedah soal TWK TIU TKP secara live, tanya jawab langsung, "+
+"plus rekaman kelas. Program terpisah dari Paket Aplikasi.</p>"+
+'<button class="btn purple" onclick="bukaBimbel()">▶ LIHAT MENU BIMBEL</button>';
+document.getElementById("home").appendChild(kartuZoom);
+
+let menuBimbel=document.createElement("div");
+menuBimbel.className="wrap hide";
+menuBimbel.id="menuBimbel";
+menuBimbel.innerHTML=
+'<div class="card" style="border:3px solid #7c3aed">'+
+"<h2>🎥 Bimbel Live Zoom</h2>"+
+"<p><b style='font-size:22px;color:#7c3aed'>Rp490.000</b> / bulan</p>"+
+"<p class='small'>✅ Kelas live Zoom bareng mentor berpengalaman<br>"+
+"✅ Bedah soal TWK, TIU, TKP + trik cepat<br>"+
+"✅ Tanya jawab langsung saat kelas<br>"+
+"✅ Rekaman kelas untuk yang berhalangan<br>"+
+"✅ Grup WA khusus peserta bimbel<br>"+
+"✅ Kuota kelas dibatasi, lebih fokus</p>"+
+"<p class='small'>⚠️ Bimbel Live Zoom adalah program <b>berbayar terpisah</b> "+
+"dari Paket Aplikasi Premium Rp29.000 dan Promo-Full Rp49.000. "+
+"Jadwal kelas dan link Zoom dikirim lewat WhatsApp sesudah pembayaran. "+
+"Tidak ada jaminan lulus, yang kami jual adalah pendampingan belajar terbaik.</p>"+
+'<button class="btn purple" onclick="beli(\'BIMBEL LIVE ZOOM\',490000)">💳 DAFTAR BIMBEL VIA QRIS</button>'+
+'<div id="checkoutBimbel"></div>'+
+'<a class="btn green" target="_blank" href="https://wa.me/6289636505530?text='+
+encodeURIComponent("Halo Admin CPNS-NASIONAL, saya mau tanya-tanya dulu soal Bimbel Live Zoom Rp490.000/bulan.")+
+'">💬 TANYA ADMIN DULU</a>'+
+'<button class="btn grey" onclick="tutupBimbel()">← KEMBALI KE BERANDA</button>'+
+"</div>";
+document.body.appendChild(menuBimbel);
+
+function bukaBimbel(){
+  document.getElementById("home").classList.add("hide");
+  menuBimbel.classList.remove("hide");
+  window.scrollTo(0,0);
+}
+function tutupBimbel(){
+  menuBimbel.classList.add("hide");
+  document.getElementById("home").classList.remove("hide");
+  window.scrollTo(0,0);
+}
+</script>
 </body></html>
