@@ -275,4 +275,50 @@ document.getElementById("home").appendChild(kartu);
 new MutationObserver(function(){gantiFree(document.body);setTimeout(pasangAnalisis,300);})
   .observe(document.body,{childList:true,subtree:true});
 </script>
+ <script>
+// FORM DATA PENGUNJUNG DI MENU AWAL
+let lead=null;
+try{lead=JSON.parse(localStorage.getItem("cpns_lead"));}catch(e){}
+let formLead=document.createElement("div");
+formLead.className="card";
+formLead.style.border="2px solid #0b2a6b";
+if(lead&&lead.nama){
+  formLead.innerHTML="<h3>👋 Halo, "+lead.nama+"!</h3>"+
+  "<p class='small'>Data Kakak sudah tersimpan. Selamat latihan, semoga lolos CPNS tahun ini 🇮🇩</p>";
+}else{
+  formLead.innerHTML="<h3>📝 Lengkapi Data Dulu Yuk</h3>"+
+  "<p class='small'>Isi nama dan nomor WhatsApp untuk membuka Tryout FREE. "+
+  "Info formasi, jadwal SKD, dan soal harian akan kami kirim ke nomor Kakak.</p>"+
+  '<input id="leadNama" placeholder="Nama lengkap" style="margin-bottom:8px">'+
+  '<input id="leadWA" placeholder="Nomor WhatsApp, contoh 081234567890" inputmode="tel" style="margin-bottom:8px">'+
+  '<input id="leadTarget" placeholder="Target instansi, contoh Kemenkumham (boleh kosong)">'+
+  '<button class="btn blue" onclick="simpanLead()">✅ SIMPAN & MULAI LATIHAN</button>'+
+  "<p class='small'>Data hanya dipakai untuk info CPNS-Nasional, tidak dijual ke pihak lain.</p>";
+}
+let homeAwal=document.getElementById("home");
+homeAwal.insertBefore(formLead,homeAwal.firstChild);
+function simpanLead(){
+  let nama=document.getElementById("leadNama").value.trim();
+  let wa=document.getElementById("leadWA").value.replace(/[^0-9]/g,"");
+  let target=document.getElementById("leadTarget").value.trim();
+  if(nama.length<3){alert("Nama diisi dulu ya Kak");return;}
+  if(wa.length<9||wa.length>15){alert("Nomor WhatsApp belum benar Kak");return;}
+  if(wa.startsWith("0"))wa="62"+wa.slice(1);
+  lead={nama:nama,wa:wa,target:target,tanggal:new Date().toISOString()};
+  localStorage.setItem("cpns_lead",JSON.stringify(lead));
+  formLead.innerHTML="<h3>👋 Halo, "+nama+"!</h3>"+
+  "<p class='small'>Data tersimpan. Sekarang tap MULAI 45 SOAL FREE di bawah ya Kak 🇮🇩</p>";
+  formLead.scrollIntoView({behavior:"smooth"});
+}
+// Tryout Free dan Soal Harian terkunci sebelum data diisi
+let startAsli=start, harianAsli=startHarian;
+start=function(){
+  if(!lead){alert("Isi nama dan nomor WhatsApp dulu ya Kak, di paling atas");formLead.scrollIntoView({behavior:"smooth"});return;}
+  startAsli();
+};
+startHarian=function(){
+  if(!lead){alert("Isi nama dan nomor WhatsApp dulu ya Kak, di paling atas");formLead.scrollIntoView({behavior:"smooth"});return;}
+  harianAsli();
+};
+</script>
 </body></html>
