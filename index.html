@@ -1891,7 +1891,7 @@ setInterval(function(){
 </script>
  <script>
 // ===== PANEL ADMIN: BUAT KODE OTOMATIS =====
-// Buka panel: ketik Hankaza di kotak login kode, lalu klik MASUK
+// Buka panel: ketik HANKAZA di kotak login kode, lalu klik MASUK
 let panelAdmin=document.createElement("div");
 panelAdmin.className="card hide";
 panelAdmin.style.border="3px solid #16a34a";
@@ -1908,7 +1908,7 @@ let tombolLoginAsli=document.getElementById("btnLogin");
 let loginAsli=tombolLoginAsli.onclick;
 tombolLoginAsli.onclick=function(){
   let isi=document.getElementById("kodeInput").value.trim().toUpperCase();
-  if(isi==="Hankaza"){
+  if(isi==="HANKAZA"){
     panelAdmin.classList.remove("hide");
     panelAdmin.scrollIntoView({behavior:"smooth"});
     document.getElementById("loginInfo").innerText="🛠️ Panel admin terbuka di bawah.";
