@@ -1342,4 +1342,78 @@ if(!document.getElementById("btnTryout7")){
   document.getElementById("premiumMenu").appendChild(btn7);
 }
 </script>
+ <script>
+// ===== TRYOUT 8 PREMIUM - 45 SOAL BARU =====
+const S8=[
+// TWK 15
+["TWK","Pancasila","Sila keempat dilambangkan kepala banteng, maknanya...",["Kekuatan untuk menang sendiri","Musyawarah dengan kekuatan rakyat","Keadilan sosial","Persatuan","Ketuhanan"],1,"Tutorial AI: Banteng sila 4 kerakyatan. Pembahasan AI: Musyawarah perwakilan. Trik Cepat: Banteng musyawarah."],
+["TWK","Pancasila","Sila kelima dilambangkan padi dan kapas, maknanya...",["Kemakmuran dan keadilan sosial","Musyawarah","Persatuan","Kemanusiaan","Ketuhanan"],0,"Tutorial AI: Padi kapas kebutuhan pokok. Pembahasan AI: Keadilan sosial bagi seluruh rakyat. Trik Cepat: Padi kapas sejahtera."],
+["TWK","Pancasila","Ketuhanan Yang Maha Esa dalam kehidupan bernegara berarti...",["Negara memaksa satu agama","Negara menjamin kemerdekaan beragama dan beribadah","Agama dilarang di ruang publik","ASN wajib satu agama","Tidak ada hari libur agama"],1,"Tutorial AI: Sila 1 dan Pasal 29 sejalan. Pembahasan AI: Negara menjamin kemerdekaan beribadah. Trik Cepat: Jamin, bukan paksa."],
+["TWK","UUD 1945","Negara Indonesia adalah negara hukum, Pasal...",["1 ayat 1","1 ayat 2","1 ayat 3","2 ayat 1","3 ayat 1"],2,"Tutorial AI: 1 ayat 3 negara hukum. Pembahasan AI: Ayat 1 bentuk, ayat 2 kedaulatan. Trik Cepat: 1-3 hukum."],
+["TWK","UUD 1945","Presiden memegang kekuasaan pemerintahan menurut UUD, Pasal...",["3","4 ayat 1","4 ayat 2","5","6"],1,"Tutorial AI: Pasal 4 kekuasaan presiden. Pembahasan AI: Ayat 1 kekuasaan pemerintahan, ayat 2 dibantu wakil presiden. Trik Cepat: 4 presiden memerintah."],
+["TWK","UUD 1945","Syarat menjadi presiden dan wakil presiden diatur lebih lanjut dengan undang-undang, Pasal...",["6 ayat 2","6A","7","8","9"],0,"Tutorial AI: Pasal 6 syarat presiden. Pembahasan AI: Ayat 2 diatur UU. Trik Cepat: 6 syarat, 6A pemilihan."],
+["TWK","UUD 1945","Presiden dan wakil presiden bersumpah di hadapan MPR atau DPR, Pasal...",["8","9","10","11","12"],1,"Tutorial AI: Pasal 9 sumpah presiden. Pembahasan AI: Sesudah pasal kekuasaan dan masa jabatan. Trik Cepat: 9 sumpah."],
+["TWK","UUD 1945","Presiden memegang kekuasaan tertinggi atas TNI dan Polri, Pasal...",["9","10","11","12","13"],1,"Tutorial AI: Pasal 10 kekuasaan atas angkatan bersenjata. Pembahasan AI: Presiden panglima tertinggi. Trik Cepat: 10 panglima."],
+["TWK","Bahasa Indonesia","Kata baku dari kata tidak baku praktek adalah...",["Praktik","Praktekk","Peraktek","Praktis","Praktekan"],0,"Tutorial AI: Serapan disesuaikan ejaan. Pembahasan AI: Praktik yang baku. Trik Cepat: Praktik pakai i."],
+["TWK","Bahasa Indonesia","Penulisan bilangan yang benar dalam kalimat resmi adalah...",["Peserta berjumlah 2 orang","Peserta berjumlah dua orang","Peserta berjumlah 2 (dua) orang saja selalu","Peserta berjumlah II orang","Peserta berjumlah duwa orang"],1,"Tutorial AI: Bilangan satu kata ditulis huruf. Pembahasan AI: Dua orang. Trik Cepat: Kecil tulis huruf."],
+["TWK","Bahasa Indonesia","Awalan me- pada kata menyapu mengalami perubahan bunyi karena bertemu huruf...",["S","P","T","K","A"],0,"Tutorial AI: Me- tambah sapu jadi menyapu. Pembahasan AI: Huruf s luluh. Trik Cepat: S luluh jadi ny."],
+["TWK","Nasionalisme","Cinta tanah air dapat ditunjukkan dengan...",["Merusak fasilitas umum","Menjaga lingkungan dan fasilitas umum","Membuang sampah sembarangan","Mencoret monumen","Menolak aturan"],1,"Tutorial AI: Cinta tanah air itu merawat. Pembahasan AI: Jaga lingkungan dan fasilitas. Trik Cepat: Cinta itu menjaga."],
+["TWK","Integritas","ASN wajib melaporkan harta kekayaannya melalui...",["Media sosial","LHKPN sesuai ketentuan","Grup kantor","Atasan langsung saja tanpa formulir","Tidak wajib"],1,"Tutorial AI: Laporan Harta Kekayaan Penyelenggara Negara. Pembahasan AI: Lewat KPK. Trik Cepat: Harta pejabat LHKPN."],
+["TWK","NKRI","Wawasan Nusantara bertujuan mewujudkan...",["Persatuan dan kesatuan bangsa dalam satu wilayah","Negara federal","Otonomi tanpa batas","Pemisahan daerah","Satu budaya saja"],0,"Tutorial AI: Kesatuan wilayah dan bangsa. Pembahasan AI: Bukan penyeragaman budaya. Trik Cepat: Satu kesatuan, beragam budaya."],
+["TWK","Sejarah","Kerajaan Majapahit mencapai puncak kejayaan pada masa Raja...",["Raden Wijaya","Hayam Wuruk","Kertanegara","Airlangga","Sriwijaya"],1,"Tutorial AI: Hayam Wuruk dibantu Gajah Mada. Pembahasan AI: Sumpah Palapa. Trik Cepat: Majapahit Hayam Wuruk."],
+
+// TIU 15
+["TIU","Kuantitatif","Hasil dari 125 dibagi 5 ditambah 15 adalah...",["25","35","40","45","50"],2,"Tutorial AI: Bagi dulu 25. Pembahasan AI: 25+15=40. Trik Cepat: Bagi sebelum tambah."],
+["TIU","Kuantitatif","Sebuah persegi sisi 9 cm luasnya...",["18","36","72","81","90"],3,"Tutorial AI: Sisi kali sisi. Pembahasan AI: 9x9=81. Trik Cepat: Luas persegi kuadrat sisi."],
+["TIU","Kuantitatif","Jika harga naik dari 50 ribu menjadi 60 ribu, kenaikan persennya...",["10 persen","15 persen","20 persen","25 persen","60 persen"],2,"Tutorial AI: Naik 10 dari 50. Pembahasan AI: 10/50=20 persen. Trik Cepat: Selisih dibagi awal."],
+["TIU","Deret Angka","7, 14, 28, 56, 112, ...",["168","196","224","240","336"],2,"Tutorial AI: Kali dua. Pembahasan AI: 112x2=224. Trik Cepat: Lipat dua."],
+["TIU","Deret Angka","1, 2, 4, 7, 11, 16, ...",["20","21","22","23","32"],2,"Tutorial AI: Tambah 1 2 3 4 5. Pembahasan AI: Berikutnya tambah 6 jadi 22. Trik Cepat: Selisih naik satu."],
+["TIU","Penalaran","Semua bunga mawar berduri. Bunga ini tidak berduri. Kesimpulan...",["Bunga ini mawar","Bunga ini bukan mawar","Semua bunga berduri","Mawar tidak berduri","Tidak tentu"],1,"Tutorial AI: Kontraposisi. Pembahasan AI: Tidak berduri bukan mawar. Trik Cepat: Balik negasikan."],
+["TIU","Analitis","Lima buku disusun. Buku merah di tengah. Biru di kiri merah. Hijau di kanan merah. Kuning paling kiri. Hitam di...",["Paling kanan","Kiri merah","Tengah","Sebelah kuning","Tidak tentu"],0,"Tutorial AI: Kuning biru merah hijau hitam. Pembahasan AI: Hitam paling kanan. Trik Cepat: Isi posisi pasti."],
+["TIU","Soal Cerita","Sebuah kelas 40 siswa, 60 persen perempuan. Jumlah siswa laki-laki...",["16","20","24","28","30"],0,"Tutorial AI: Perempuan 24. Pembahasan AI: Laki-laki 40-24=16. Trik Cepat: Cari sisanya."],
+["TIU","Perbandingan Kuantitatif","x adalah 5 kuadrat. y adalah 4 kali 6. Maka...",["x lebih besar","y lebih besar","Sama","Tidak tentu","x dua kali y"],0,"Tutorial AI: x=25 y=24. Pembahasan AI: x lebih besar. Trik Cepat: Hitung keduanya."],
+["TIU","Penalaran Induktif","Setiap pengumuman lewat grup resmi, peserta yang bertanya ulang berkurang. Pengumuman berikutnya lewat grup resmi. Dugaan...",["Tidak ada yang bertanya lagi pasti","Pertanyaan ulang cenderung berkurang","Grup resmi tidak berguna","Peserta berhenti membaca","Semua paham pasti"],1,"Tutorial AI: Kecenderungan pola. Pembahasan AI: Cenderung berkurang. Trik Cepat: Cenderung bukan pasti."],
+["TIU","Kuantitatif","Rata-rata 8, 12, 16, 20 adalah...",["12","13","14","15","16"],2,"Tutorial AI: Jumlah 56 bagi 4. Pembahasan AI: 14. Trik Cepat: Pasangkan ujung."],
+["TIU","Silogisme","Sebagian pegawai adalah atlet. Semua atlet menjaga kebugaran. Kesimpulan pasti...",["Semua pegawai menjaga kebugaran","Sebagian pegawai menjaga kebugaran","Semua atlet pegawai","Pegawai bukan atlet","Tidak ada yang bugar"],1,"Tutorial AI: Sebagian pegawai itu atlet yang bugar. Pembahasan AI: Sebagian pegawai menjaga kebugaran. Trik Cepat: Sebagian tetap sebagian."],
+["TIU","Kuantitatif","Jika a sama dengan 6 dan b sama dengan 4, nilai a kuadrat dikurang b kuadrat adalah...",["4","10","20","36","52"],2,"Tutorial AI: 36 kurang 16. Pembahasan AI: 20. Trik Cepat: Kuadratkan dulu."],
+["TIU","Figural Serial","Pola titik: 2, 4, 6, 8, ... Berikutnya...",["9","10","12","16","18"],1,"Tutorial AI: Tambah dua. Pembahasan AI: 8+2=10. Trik Cepat: Selisih tetap."],
+["TIU","Analitis","Rapat A sesudah B. C sebelum B. D sesudah A. Urutan pertama...",["A","B","C","D","Tidak tentu"],2,"Tutorial AI: C B A D. Pembahasan AI: Pertama C. Trik Cepat: Susun rantai."],
+
+// TKP 15
+["TKP","Pelayanan Publik","Warga meminta dibantu mengisi formulir online di HP-nya. Anda...",["Ambil HP-nya dan isi sendiri tanpa izin","Dampingi langkahnya sambil ia yang memegang HP dan memasukkan data","Suruh pulang belajar dulu","Isi dengan data perkiraan","Arahkan ke calo"],1,"Tutorial AI: Dampingi, data tetap di tangan warga. Pembahasan AI: Ia yang memasukkan, nilai 5. Trik Cepat: Dampingi bukan mengambil alih."],
+["TKP","Jejaring Kerja","Anda diundang mewakili unit di forum luar. Anda...",["Tolak tanpa kabar","Siapkan bahan, hadir, dan laporkan hasilnya ke unit","Hadir tanpa persiapan","Kirim rekan tanpa pemberitahuan","Jadikan ajang promosi pribadi"],1,"Tutorial AI: Wakil unit membawa dan membawa pulang hasil. Pembahasan AI: Siapkan dan laporkan, nilai 5. Trik Cepat: Hadir dan lapor."],
+["TKP","Sosial Budaya","Warga baru kesulitan mengurus domisili karena belum kenal pengurus lingkungan. Anda...",["Biarkan cari sendiri","Kenalkan ke pengurus lingkungan dan jelaskan alurnya","Minta imbalan perkenalan","Suruh kembali ke daerah asal","Berikan nomor palsu"],1,"Tutorial AI: Jembatani warga baru. Pembahasan AI: Kenalkan dan jelaskan alur, nilai 5. Trik Cepat: Kenalkan, jelaskan."],
+["TKP","Adaptasi TIK","Anda lupa kata sandi aplikasi kantor. Anda...",["Minta kata sandi rekan","Gunakan fitur lupa kata sandi resmi dan buat sandi baru yang kuat","Tebak terus sampai terkunci","Berhenti bekerja","Tulis sandi di monitor"],1,"Tutorial AI: Jalur resmi pemulihan akun. Pembahasan AI: Sandi baru kuat, nilai 5. Trik Cepat: Lupa sandi pakai fitur resmi."],
+["TKP","Profesionalisme","Anda melihat rekan bekerja sambil mengantuk berat dan rawan salah. Anda...",["Foto dan ejek","Tawarkan jeda, bantu periksa hasil kerjanya, sampaikan ke atasan bila berlanjut","Biarkan sampai salah besar","Ambil alih semua tugasnya selamanya","Laporkan minta dihukum"],1,"Tutorial AI: Peduli keselamatan dan kualitas. Pembahasan AI: Jeda dan periksa bersama, nilai 5. Trik Cepat: Ngantuk dijawab jeda."],
+["TKP","Antiradikalisme","Anak muda di lingkungan Anda diajak kelompok yang melarang menghormati bendera. Anda...",["Biarkan pilihannya","Ajak dialog, libatkan orang tua dan tokoh pemuda, jelaskan makna bendera","Usir anak itu","Sebar namanya","Ikut melarang"],1,"Tutorial AI: Dialog dan libatkan keluarga. Pembahasan AI: Jelaskan makna simbol negara, nilai 5. Trik Cepat: Dialog, bukan usir."],
+["TKP","Pelayanan Publik","Loket Anda sepi, loket sebelah antre panjang. Anda...",["Nikmati sepi","Tawarkan membantu loket sebelah sesuai kewenangan dan arahan pimpinan","Pulang lebih awal","Ejek petugas sebelah lambat","Tutup loket Anda"],1,"Tutorial AI: Bantu sesama petugas. Pembahasan AI: Sesuai kewenangan, nilai 5. Trik Cepat: Sepi bantu yang ramai."],
+["TKP","Jejaring Kerja","Data yang Anda kirim ternyata versi lama. Anda...",["Diam berharap tidak ketahuan","Segera kirim versi benar dan beri tahu penerima soal perbaikannya","Salahkan sistem","Minta penerima menghapus tanpa penjelasan","Kirim ulang diam-diam"],1,"Tutorial AI: Koreksi terbuka dan cepat. Pembahasan AI: Beri tahu perbaikannya, nilai 5. Trik Cepat: Salah versi segera koreksi."],
+["TKP","Profesionalisme","Anda diminta lembur padahal ada acara keluarga penting. Anda...",["Menolak kasar","Sampaikan kondisi, tawarkan menyelesaikan bagian mendesak atau tukar jadwal","Tidak datang tanpa kabar","Lembur sambil menggerutu ke warga","Suruh rekan mengganti tanpa koordinasi"],1,"Tutorial AI: Komunikasikan dan tawarkan solusi. Pembahasan AI: Bagian mendesak beres, nilai 5. Trik Cepat: Sampaikan plus solusi."],
+["TKP","Adaptasi TIK","Grup kerja dipenuhi tautan hadiah tidak jelas. Anda...",["Klik siapa tahu dapat","Ingatkan rekan jangan klik dan laporkan tautan mencurigakan","Teruskan ke grup lain","Isi data pribadi","Simpan untuk nanti"],1,"Tutorial AI: Tautan hadiah jebakan phising. Pembahasan AI: Ingatkan dan laporkan, nilai 5. Trik Cepat: Hadiah tidak jelas jangan klik."],
+["TKP","Sosial Budaya","Tetangga mengadakan pengajian dan parkir tamu menutup akses rumah Anda. Anda...",["Kempeskan ban tamu","Sampaikan sopan ke tuan rumah agar akses tetap dibuka","Protes dengan teriak","Tutup jalan sekalian","Diam dan dendam"],1,"Tutorial AI: Sampaikan sopan ke tuan rumah. Pembahasan AI: Akses tetap dibuka, nilai 5. Trik Cepat: Sopan ke tuan rumah."],
+["TKP","Pelayanan Publik","Warga marah karena berkasnya ditolak sistem. Anda...",["Balas marah","Tenangkan, tunjukkan alasan penolakan di sistem, dan bantu perbaiki datanya","Suruh pulang","Salahkan warga","Terima berkas tanpa sistem"],1,"Tutorial AI: Tunjukkan alasan dan bantu perbaiki. Pembahasan AI: Transparan dan solutif, nilai 5. Trik Cepat: Alasan ditunjukkan."],
+["TKP","Jejaring Kerja","Anda punya ide perbaikan, rekan lain punya ide berbeda. Anda...",["Paksa ide Anda","Bandingkan data pendukung kedua ide dan uji yang paling masuk akal","Diam dan simpan ide","Ejek ide rekan","Kerjakan sendiri diam-diam"],1,"Tutorial AI: Ide diuji pakai data. Pembahasan AI: Bandingkan pendukungnya, nilai 5. Trik Cepat: Data yang memutuskan."],
+["TKP","Profesionalisme","Atasan memuji hasil kerja tim di depan umum. Anda...",["Klaim jasa sendiri","Sampaikan terima kasih dan sebut kontribusi anggota tim","Rendahkan tim lain","Minta hadiah pribadi","Diam saja"],1,"Tutorial AI: Pujian tim dibagi. Pembahasan AI: Sebut kontribusi anggota, nilai 5. Trik Cepat: Pujian dibagi."],
+["TKP","Antiradikalisme","Beredar ajakan boikot produk hanya karena pemiliknya berbeda agama. Anda...",["Ikut menyebarkan","Jangan ikut, nilai produk dari kualitasnya, dan ingatkan soal kerukunan","Tambahi daftar boikot","Ejek pemiliknya","Sebar ke grup kantor"],1,"Tutorial AI: Jangan diskriminasi agama. Pembahasan AI: Nilai kualitas, jaga rukun, nilai 5. Trik Cepat: Kualitas, bukan agama pemilik."]
+];
+
+if(typeof acakOpsi==="function")acakOpsi(S8);
+
+function startTryout8(){
+  mode="Tryout 8 Premium";
+  soal=S8;
+  i=0;
+  jaw=new Array(S8.length).fill(-1);
+  mulai();
+}
+
+if(!document.getElementById("btnTryout8")){
+  let btn8=document.createElement("button");
+  btn8.id="btnTryout8";
+  btn8.className="btn blue";
+  btn8.innerText="▶ TRYOUT 8 - 45 SOAL BARU";
+  btn8.onclick=startTryout8;
+  document.getElementById("premiumMenu").appendChild(btn8);
+}
+</script>
 </body></html>
