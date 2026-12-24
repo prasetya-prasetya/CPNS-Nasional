@@ -393,4 +393,38 @@ function tutupBimbel(){
   window.scrollTo(0,0);
 }
 </script>
+ <script>
+// MENU KOTAK-KOTAK ALA PEMBANDING
+let grid=document.createElement("div");
+grid.className="card";
+let menu=[
+["🏛️","Formasi CPNS","info('Formasi CPNS')"],
+["📝","Latsol","startHarian()"],
+["📚","Materi","info('Materi')"],
+["🎯","Drilling Soal","info('Drilling Soal')"],
+["🏆","Tryout","start()"],
+["🎥","Live Class","typeof bukaBimbel==='function'?bukaBimbel():info('Live Class')"],
+["📈","Progres Belajar","info('Progres Belajar')"],
+["ℹ️","Pusat Informasi","info('Pusat Informasi')"],
+["🏷️","Konsultan Promo","waAdmin('Halo Admin, saya mau tanya promo Premium dan Promo-Full')"],
+["👥","Grup & PDF Free","waAdmin('Halo Admin, saya mau gabung grup dan minta PDF free')"],
+["🛠️","Laporkan Masalah","waAdmin('Halo Admin, saya mau lapor masalah di aplikasi')"],
+["🆘","SOS Administrasi","waAdmin('Halo Admin, saya butuh bantuan administrasi pendaftaran CPNS')"]
+];
+grid.innerHTML="<h3>📱 Menu CPNS-Nasional</h3>"+
+'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center">'+
+menu.map(function(m){
+  return '<div onclick="'+m[2]+'" style="cursor:pointer;padding:8px 2px">'+
+  '<div style="font-size:30px">'+m[0]+'</div>'+
+  '<div style="font-size:11px;font-weight:bold;line-height:1.3">'+m[1]+'</div></div>';
+}).join("")+"</div>";
+let homeGrid=document.getElementById("home");
+homeGrid.insertBefore(grid,homeGrid.children[1]||null);
+function info(nama){
+  alert("Menu "+nama+" segera hadir di CPNS-Nasional 🇮🇩\nSementara, latihan dulu lewat Tryout dan Latsol ya Kak.");
+}
+function waAdmin(pesan){
+  window.open("https://wa.me/6289636505530?text="+encodeURIComponent(pesan),"_blank");
+}
+</script>
 </body></html>
