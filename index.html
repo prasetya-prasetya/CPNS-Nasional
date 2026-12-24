@@ -876,4 +876,77 @@ function acakOpsi(bank){
   if(typeof bank!=="undefined")acakOpsi(bank);
 });
 </script>
+ <script>
+// ===== FULL 110 BAGIAN TWK - 30 SOAL BARU =====
+const SFTWK=[
+["TWK","Nasionalisme","Perlakuan yang benar terhadap bendera Merah Putih yang sudah rusak adalah...",["Dibuang ke tempat sampah","Dibakar atau dimusnahkan dengan cara yang pantas","Dijadikan lap","Dijahit lalu dipakai lagi di tiang utama","Disimpan di gudang selamanya"],1,"Tutorial AI: Bendera rusak tidak boleh diperlakukan sembarangan. Pembahasan AI: UU 24 Tahun 2009 mengatur pemusnahannya secara pantas. Trik Cepat: Lambang negara rusak dimusnahkan hormat."],
+["TWK","Nasionalisme","Lambang negara Garuda Pancasila diatur penggunaannya agar...",["Bisa dipakai untuk iklan produk","Menjaga kehormatan dan tidak disalahgunakan untuk kepentingan pribadi","Semua orang wajib memasangnya di rumah","Boleh diubah warnanya","Boleh dijadikan logo usaha"],1,"Tutorial AI: Cari tujuan aturan lambang negara. Pembahasan AI: Intinya menjaga kehormatan lambang. Trik Cepat: Lambang negara bukan alat dagang."],
+["TWK","Integritas","ASN menerima hadiah dari rekanan sesudah proyek selesai, tanpa diminta. Sikap yang benar...",["Terima karena proyek sudah selesai","Laporkan ke unit pengendali gratifikasi sesuai ketentuan","Terima lalu sumbangkan diam-diam","Bagi dengan tim","Kembalikan lewat perantara tanpa catatan"],1,"Tutorial AI: Hadiah terkait jabatan tetap gratifikasi walau sesudah proyek. Pembahasan AI: Jalurnya lapor ke KPK atau unit pengendali gratifikasi. Trik Cepat: Terkait jabatan, lapor."],
+["TWK","Integritas","Benturan kepentingan terjadi ketika ASN...",["Bekerja lembur","Mengambil keputusan yang menguntungkan usaha keluarganya","Menolak tugas tambahan","Berteman dengan rekan satu unit","Mengikuti pelatihan di luar kota"],1,"Tutorial AI: Kepentingan pribadi melawan tugas jabatan. Pembahasan AI: Keputusan untuk usaha keluarga itu contohnya. Trik Cepat: Untung pribadi dari jabatan, benturan."],
+["TWK","Bela Negara","Unsur dasar bela negara yang pertama adalah...",["Rela berkorban","Cinta tanah air","Kesadaran berbangsa dan bernegara","Kemampuan awal bela negara","Keyakinan pada Pancasila"],1,"Tutorial AI: Ingat urutan lima unsur bela negara. Pembahasan AI: Dimulai cinta tanah air, lalu kesadaran berbangsa, yakin Pancasila, rela berkorban, kemampuan awal. Trik Cepat: Cinta dulu baru berkorban."],
+["TWK","Bela Negara","Rela berkorban untuk bangsa dan negara bagi ASN contohnya...",["Bekerja tanpa gaji selamanya","Bersedia ditugaskan ke daerah terpencil demi pelayanan","Menolak cuti seumur hidup","Menyumbang seluruh harta","Tidak pernah pulang kampung"],1,"Tutorial AI: Pengorbanan sesuai tugas jabatan. Pembahasan AI: Siap ditugaskan ke mana pun itu wujudnya. Trik Cepat: Rela berkorban itu siap ditempatkan."],
+["TWK","Pancasila","Pancasila sebagai dasar negara berarti...",["Hanya slogan upacara","Sumber dari segala sumber hukum dan pedoman penyelenggaraan negara","Pengganti undang-undang","Hanya untuk pelajaran sekolah","Aturan untuk ASN saja"],1,"Tutorial AI: Dasar negara itu fondasi hukum. Pembahasan AI: Semua peraturan tidak boleh bertentangan dengan Pancasila. Trik Cepat: Dasar sama dengan fondasi."],
+["TWK","Pancasila","Sila ketiga dilambangkan pohon beringin, maknanya...",["Ketuhanan","Kemanusiaan","Persatuan yang menaungi keberagaman","Musyawarah","Keadilan"],2,"Tutorial AI: Urutan lambang sama urutan sila. Pembahasan AI: Beringin sila 3 Persatuan Indonesia. Trik Cepat: Beringin rimbun menaungi semua."],
+["TWK","UUD 1945","Presiden berhak mengajukan rancangan undang-undang menurut Pasal...",["4","5 ayat 1","5 ayat 2","6","7"],1,"Tutorial AI: Pasal 5 itu kekuasaan presiden soal UU dan peraturan pemerintah. Pembahasan AI: Ayat 1 mengajukan RUU, ayat 2 menetapkan PP. Trik Cepat: 5 ayat 1 presiden ajukan RUU."],
+["TWK","UUD 1945","Jika Presiden dan Wakil Presiden berhalangan tetap bersamaan, tugas dilaksanakan oleh...",["Ketua DPR sendiri","Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan bersama-sama","Ketua MPR","Panglima TNI","Ketua Mahkamah Agung"],1,"Tutorial AI: Ini Pasal 8 ayat 3, triumvirat tiga menteri. Pembahasan AI: Luar negeri, dalam negeri, pertahanan. Trik Cepat: Tiga menteri, luar dalam pertahanan."],
+["TWK","UUD 1945","Kekuasaan kehakiman yang merdeka diatur dalam Pasal...",["23","24","25","26","27"],1,"Tutorial AI: Bab kekuasaan kehakiman mulai Pasal 24. Pembahasan AI: Mahkamah Agung dan Mahkamah Konstitusi di pasal ini. Trik Cepat: 24 urusan hakim."],
+["TWK","NKRI","Negara Indonesia adalah negara kesatuan yang berbentuk republik, Pasal...",["1 ayat 1","1 ayat 2","1 ayat 3","2","3"],0,"Tutorial AI: Pasal 1 ayat 1 bentuk negara. Pembahasan AI: Ayat 2 kedaulatan rakyat, ayat 3 negara hukum. Trik Cepat: 1-1 bentuk, 1-2 kedaulatan, 1-3 hukum."],
+["TWK","NKRI","Otonomi daerah bertujuan utama untuk...",["Memisahkan daerah dari NKRI","Mendekatkan pelayanan dan mempercepat kesejahteraan masyarakat daerah","Menghapus pemerintah pusat","Membuat mata uang daerah","Menentukan presiden sendiri"],1,"Tutorial AI: Otonomi itu urusan pelayanan, bukan pemisahan. Pembahasan AI: Daerah mengatur urusannya dalam bingkai NKRI. Trik Cepat: Otonomi tetap NKRI."],
+["TWK","Bahasa Indonesia","Penulisan kata depan di yang benar adalah...",["Di kantor","Dikantor","Di-kantor","Dikantornya","Di kantornya pergi"],0,"Tutorial AI: Di sebagai kata depan dipisah dari kata tempat. Pembahasan AI: Di kantor benar, dikantor salah. Trik Cepat: Di tempat dipisah, di kerja disambung."],
+["TWK","Bahasa Indonesia","Imbuhan di- pada kata diperbaiki ditulis...",["Dipisah menjadi di perbaiki","Disambung karena imbuhan pasif","Diberi tanda hubung","Dihilangkan","Diganti me-"],1,"Tutorial AI: Diperbaiki itu kata kerja pasif. Pembahasan AI: Imbuhan di- selalu disambung. Trik Cepat: Di kerja disambung."],
+["TWK","Bahasa Indonesia","Kalimat yang menggunakan tanda koma dengan benar adalah...",["Karena hujan, rapat ditunda","Karena, hujan rapat ditunda","Rapat ditunda, karena hujan deras sekali","Rapat, ditunda karena hujan","Karena hujan rapat, ditunda"],0,"Tutorial AI: Anak kalimat di depan dipisah koma. Pembahasan AI: Karena hujan, rapat ditunda. Trik Cepat: Keterangan sebab di depan pakai koma."],
+["TWK","Sejarah","BPUPKI dibentuk pada masa pendudukan Jepang untuk...",["Memilih presiden","Menyelidiki usaha persiapan kemerdekaan Indonesia","Menyusun kabinet pertama","Membentuk tentara","Mengadakan pemilu"],1,"Tutorial AI: BPUPKI itu Badan Penyelidik Usaha Persiapan Kemerdekaan. Pembahasan AI: Dari namanya saja sudah ketahuan tugasnya. Trik Cepat: BPUPKI menyelidiki persiapan."],
+["TWK","Sejarah","Sidang BPUPKI pertama membahas...",["Teks proklamasi","Dasar negara","Pembagian provinsi","Pemilihan presiden","UUD sementara"],1,"Tutorial AI: Sidang pertama 29 Mei sampai 1 Juni 1945 soal dasar negara. Pembahasan AI: Di situlah pidato 1 Juni lahir. Trik Cepat: Sidang 1 dasar, sidang 2 rancangan UUD."],
+["TWK","Sejarah","Panitia Sembilan menghasilkan dokumen yang dikenal sebagai...",["Piagam Jakarta","Proklamasi","Dekrit Presiden","Maklumat Wakil Presiden","Perjanjian Linggarjati"],0,"Tutorial AI: Panitia Sembilan menyusun rancangan pembukaan UUD. Pembahasan AI: Hasilnya Piagam Jakarta 22 Juni 1945. Trik Cepat: Sembilan orang, Piagam Jakarta."],
+["TWK","Pancasila","Nilai instrumental Pancasila contohnya...",["Nilai ketuhanan itu sendiri","Peraturan perundang-undangan yang menjabarkan nilai Pancasila","Sikap jujur sehari-hari","Gotong royong warga","Toleransi antarumat"],1,"Tutorial AI: Instrumental itu penjabaran dalam aturan. Pembahasan AI: UU dan peraturan adalah nilai instrumental. Trik Cepat: Instrumental sama dengan aturan tertulis."],
+["TWK","Integritas","ASN yang menemukan pungutan liar di unitnya sebaiknya...",["Ikut menikmati hasilnya","Melaporkan melalui saluran pengaduan resmi dan menjaga bukti","Diam agar aman","Meminta bagian","Menyebar gosip tanpa bukti"],1,"Tutorial AI: Pungli dilaporkan resmi dengan bukti. Pembahasan AI: Saluran pengaduan melindungi pelapor. Trik Cepat: Ada bukti, lapor resmi."],
+["TWK","Nasionalisme","Sikap bangga sebagai bangsa Indonesia ditunjukkan dengan...",["Meremehkan budaya daerah lain","Menggunakan dan mempromosikan produk serta budaya Indonesia","Menolak belajar bahasa asing","Menganggap bangsa lain lebih rendah","Hanya memakai barang impor"],1,"Tutorial AI: Bangga tanpa meremehkan bangsa lain. Pembahasan AI: Promosikan produk dan budaya sendiri. Trik Cepat: Bangga itu mempromosikan, bukan meremehkan."],
+["TWK","UUD 1945","Hak untuk hidup dan hak tidak disiksa termasuk hak yang tidak dapat dikurangi, Pasal...",["28A","28I ayat 1","28J","29","30"],1,"Tutorial AI: Hak asasi yang tidak bisa dikurangi ada di 28I. Pembahasan AI: Hidup, tidak disiksa, kemerdekaan pikiran hati nurani. Trik Cepat: 28I itu hak mutlak."],
+["TWK","UUD 1945","Warga negara yang menjadi penduduk diatur dalam Pasal...",["25","26","27","28","29"],1,"Tutorial AI: Pasal 26 soal warga negara dan penduduk. Pembahasan AI: Ayat 2 penduduk adalah WNI dan WNA yang bertempat tinggal di Indonesia. Trik Cepat: 26 urusan warga."],
+["TWK","NKRI","Pulau terluar dan perbatasan negara penting dijaga karena...",["Hanya untuk wisata","Menentukan kedaulatan dan keutuhan wilayah NKRI","Tidak berpengaruh apa-apa","Urusan negara tetangga","Hanya soal peta"],1,"Tutorial AI: Perbatasan itu garis kedaulatan. Pembahasan AI: Keutuhan wilayah ditentukan dari sana. Trik Cepat: Perbatasan sama dengan kedaulatan."],
+["TWK","Bahasa Indonesia","Kata serapan yang penulisannya baku adalah...",["Kwalitas","Kualitas","Kwalitet","Qualitas","Kualitet"],1,"Tutorial AI: Serapan disesuaikan ejaan Indonesia. Pembahasan AI: Kualitas yang baku. Trik Cepat: Q jadi k, v jadi f."],
+["TWK","Sejarah","Dekrit Presiden 5 Juli 1959 berisi antara lain...",["Pembubaran DPR","Kembali ke UUD 1945 dan pembubaran Konstituante","Pemilu pertama","Pembentukan BPUPKI","Proklamasi kemerdekaan"],1,"Tutorial AI: Dekrit itu jalan keluar kegagalan Konstituante. Pembahasan AI: Isinya kembali ke UUD 1945. Trik Cepat: 1959 kembali ke 45."],
+["TWK","Pancasila","Musyawarah dalam sila keempat dipimpin oleh hikmat kebijaksanaan, artinya...",["Yang paling keras suaranya menang","Keputusan diambil dengan akal sehat dan mempertimbangkan kepentingan bersama","Pimpinan menentukan segalanya","Voting tanpa diskusi","Yang senior selalu benar"],1,"Tutorial AI: Hikmat kebijaksanaan itu akal sehat. Pembahasan AI: Bukan suara terbanyak semata. Trik Cepat: Musyawarah pakai akal, bukan otot suara."],
+["TWK","Integritas","Transparansi dalam pelayanan publik berarti...",["Semua data warga dibuka","Biaya, syarat, dan waktu layanan diumumkan jelas","Petugas bebas menentukan biaya","Syarat hanya diketahui petugas","Warga menebak sendiri prosedurnya"],1,"Tutorial AI: Transparan itu keterbukaan informasi layanan. Pembahasan AI: Biaya syarat waktu jelas di depan. Trik Cepat: Jelas di awal, tidak ada biaya siluman."],
+["TWK","Bela Negara","Ketahanan nasional yang kuat ditandai dengan...",["Militer besar saja","Bangsa yang bersatu, sejahtera, dan mampu menghadapi ancaman dari dalam dan luar","Menutup diri dari dunia","Tidak ada perbedaan pendapat","Ekonomi bergantung negara lain"],1,"Tutorial AI: Ketahanan itu semua aspek kehidupan. Pembahasan AI: Bersatu dan sejahtera menghadapi ancaman. Trik Cepat: Ketahanan bukan cuma tentara."]
+];
+
+if(typeof acakOpsi==="function")acakOpsi(SFTWK);
+
+// ===== MESIN FULL 110 =====
+let fullTimer=null;
+function startFull110(){
+  mode="Simulasi Full 110 - TWK";
+  soal=SFTWK;
+  i=0;
+  jaw=new Array(SFTWK.length).fill(-1);
+  mulai();
+
+  // timer 100 menit, jalan di elemen timer kalau ada
+  let sisa=100*60;
+  clearInterval(fullTimer);
+  fullTimer=setInterval(function(){
+    sisa--;
+    let el=document.getElementById("timer");
+    if(el){
+      let m=Math.floor(sisa/60), d=sisa%60;
+      el.innerText="⏱ "+m+":"+(d<10?"0":"")+d;
+    }
+    if(sisa<=0){
+      clearInterval(fullTimer);
+      if(typeof selesai==="function")selesai();
+    }
+  },1000);
+}
+
+if(!document.getElementById("btnFull110")){
+  let btnF=document.createElement("button");
+  btnF.id="btnFull110";
+  btnF.className="btn";
+  btnF.style.background="#c0392b";
+  btnF.innerText="🔥 SIMULASI FULL 110 - TWK 30";
+  btnF.onclick=startFull110;
+  document.getElementById("premiumMenu").appendChild(btnF);
+}
+</script>
 </body></html>
