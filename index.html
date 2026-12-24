@@ -1772,4 +1772,88 @@ document.querySelectorAll("#home .card").forEach(function(k){
   }
 });
 </script>
+ <script>
+// ===== GAYA SHOPEE: MENU BAWAH + TRYOUT KOTAK KECIL =====
+let navBawah=document.createElement("div");
+navBawah.id="navBawah";
+navBawah.style.cssText="position:fixed;left:0;right:0;bottom:0;background:#fff;"+
+"border-top:1px solid #e5e7eb;display:flex;z-index:999;"+
+"box-shadow:0 -2px 10px rgba(0,0,0,.08);max-width:520px;margin:auto";
+navBawah.innerHTML=
+  tombolNav("🏠","Beranda","navBeranda()")+
+  tombolNav("🏆","Tryout","navTryout()")+
+  tombolNav("🎁","Harian","startHarian()")+
+  tombolNav("🦉","Nasa","navNasa()")+
+  tombolNav("⭐","Full Promo","navPromo()");
+document.body.appendChild(navBawah);
+document.body.style.paddingBottom="76px";
+
+function tombolNav(ikon,label,aksi){
+  return '<div onclick="'+aksi+'" style="flex:1;text-align:center;'+
+  'padding:8px 0 6px;cursor:pointer">'+
+  '<div style="font-size:22px;line-height:1.1">'+ikon+'</div>'+
+  '<div style="font-size:10px;font-weight:bold;color:#0b2a6b">'+label+'</div></div>';
+}
+function keBeranda(){
+  document.getElementById("tryout").classList.add("hide");
+  document.getElementById("hasil").classList.add("hide");
+  document.getElementById("home").classList.remove("hide");
+}
+function navBeranda(){keBeranda();window.scrollTo({top:0,behavior:"smooth"});}
+function navTryout(){
+  keBeranda();
+  let m=document.getElementById("premiumMenu");
+  let tujuan=(m&&!m.classList.contains("hide"))?m:document.getElementById("kodeInput");
+  if(tujuan)tujuan.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function navNasa(){
+  keBeranda();
+  document.querySelectorAll("#home .card").forEach(function(k){
+    if((k.innerText||"").includes("Panel Nasa"))
+      k.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function navPromo(){
+  keBeranda();
+  document.querySelectorAll("#home .card").forEach(function(k){
+    if((k.innerText||"").includes("FULL PROMO Rp24.900"))
+      k.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+// Menu bawah sembunyi saat mengerjakan soal, biar fokus
+setInterval(function(){
+  let lagi=document.getElementById("tryout")&&
+    !document.getElementById("tryout").classList.contains("hide");
+  navBawah.style.display=lagi?"none":"flex";
+},400);
+
+// --- Tombol tryout jadi kotak kecil, Full 110 di atas, lalu 2 s/d 10 ---
+let menuPremium=document.getElementById("premiumMenu");
+if(menuPremium){
+  let semua=[].slice.call(menuPremium.querySelectorAll("button"));
+  let urut=[];
+  semua.forEach(function(b){
+    let t=b.innerText||"";
+    if(t.includes("FULL 110")&&t.includes("UTUH"))urut[0]=b;
+    for(let n=2;n<=10;n++)
+      if(t.includes("TRYOUT "+n+" "))urut[n-1]=b;
+  });
+  // tombol lama yang dobel disembunyikan
+  semua.forEach(function(b){
+    if(urut.indexOf(b)===-1)b.style.display="none";
+  });
+  let gridTryout=document.createElement("div");
+  gridTryout.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px";
+  urut.forEach(function(b,idx){
+    if(!b)return;
+    b.className="btn "+(idx===0?"orange":"blue");
+    b.style.cssText="margin:0;padding:14px 4px;font-size:13px;line-height:1.35";
+    b.innerText=(idx===0)
+      ?"🏆\nFULL 110\nCAT BKN"
+      :"📝\nTRYOUT "+(idx+1)+"\n45 Soal";
+    gridTryout.appendChild(b);
+  });
+  menuPremium.appendChild(gridTryout);
+}
+</script>
 </body></html>
