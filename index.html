@@ -427,4 +427,52 @@ function waAdmin(pesan){
   window.open("https://wa.me/6289636505530?text="+encodeURIComponent(pesan),"_blank");
 }
 </script>
+ <script>
+// TANYA AI: MENTOR NASA + JATAH 3 KALI + CONTOH PERTANYAAN
+let tanyaHariIni=JSON.parse(localStorage.getItem("cpns_tanya")||"{}");
+let hariIni=new Date().toDateString();
+if(tanyaHariIni.hari!==hariIni)tanyaHariIni={hari:hariIni,jumlah:0};
+function simpanTanya(){localStorage.setItem("cpns_tanya",JSON.stringify(tanyaHariIni));}
+let kartuAI=document.createElement("div");
+kartuAI.className="card";
+kartuAI.style.border="2px solid #0b2a6b";
+function gambarAI(){
+  kartuAI.innerHTML=
+  "<h3>🦉 Tanya Nasa, Mentor AI</h3>"+
+  "<p class='small'>🟢 Online, siap membantu • Jatah tanya hari ini: <b>"+
+  tanyaHariIni.jumlah+"/3</b></p>"+
+  "<p><b>Halo, Pejuang CPNS!</b> Aku Nasa, mentor AI CPNS-Nasional. "+
+  "Tanyakan info seleksi CPNS, formasi, materi SKD, atau cara memakai aplikasi ini.</p>"+
+  '<button class="opt" onclick="tanyaNasa(\'nilai\')">💬 Apa yang harus aku perbaiki dari nilai tryoutku supaya lolos?</button>'+
+  '<button class="opt" onclick="tanyaNasa(\'dokumen\')">💬 Dokumen apa saja yang perlu disiapkan untuk daftar CPNS?</button>'+
+  '<button class="opt" onclick="tanyaNasa(\'formasi\')">💬 Formasi apa saja yang bisa aku daftar sesuai jurusanku?</button>'+
+  '<button class="opt" onclick="tanyaNasa(\'jadwal\')">💬 Kapan jadwal pendaftaran dan SKD CPNS berikutnya?</button>'+
+  '<div id="jawabNasa"></div>'+
+  "<p class='small'>Jawaban AI bisa keliru. Cek ulang informasi penting ke sumber resminya, sscasn.bkn.go.id.</p>";
+}
+function tanyaNasa(topik){
+  if(tanyaHariIni.jumlah>=3){
+    document.getElementById("jawabNasa").innerHTML=
+    "<div class='chat'>Jatah tanya free hari ini sudah habis Kak 🙏 "+
+    "Pengguna <b>Premium</b> bisa tanya Nasa tanpa batas. "+
+    '<a target="_blank" href="https://wa.me/6289636505530?text='+
+    encodeURIComponent("Halo Admin, saya mau Premium biar bisa tanya AI tanpa batas")+
+    '">Upgrade Premium Rp29.000 di sini</a></div>';
+    return;
+  }
+  tanyaHariIni.jumlah++;simpanTanya();
+  let jawaban={
+    nilai:"Lihat analisis per subtes sesudah tryout Kak. Subtes dengan persen paling rendah itu fokus latihan berikutnya. Target aman: TWK di atas 65, TIU di atas 80, TKP di atas 166, itu nilai ambang batas SKD. Latihan 1 tryout per hari lebih bagus daripada 5 tryout seminggu sekali.",
+    dokumen:"Siapkan dari sekarang Kak: KTP, KK, ijazah dan transkrip asli, pas foto latar merah, swafoto, dan dokumen tambahan sesuai formasi seperti sertifikat akreditasi atau STR untuk tenaga kesehatan. Semua discan jelas, format dan ukuran mengikuti pengumuman resmi instansi.",
+    formasi:"Tergantung jurusan dan jenjang pendidikan Kakak. Cara ceknya: buka sscasn.bkn.go.id saat pendaftaran dibuka, filter berdasarkan jurusan. Sambil menunggu, tulis target instansi di form data di beranda, nanti admin bantu carikan info formasinya lewat WhatsApp.",
+    jadwal:"Jadwal resmi CPNS diumumkan BKN dan tiap instansi Kak, jangan percaya tanggal dari sumber tidak resmi. Pantau sscasn.bkn.go.id dan bkn.go.id. Sambil menunggu pengumuman, ini waktu terbaik buat latihan SKD, karena yang mulai duluan yang paling siap."
+  };
+  gambarAI();
+  document.getElementById("jawabNasa").innerHTML=
+  "<div class='chat'>🦉 <b>Nasa:</b> "+jawaban[topik]+"</div>";
+}
+gambarAI();
+let homeAI=document.getElementById("home");
+homeAI.insertBefore(kartuAI,homeAI.children[2]||null);
+</script>
 </body></html>
