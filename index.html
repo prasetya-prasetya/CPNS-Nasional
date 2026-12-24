@@ -747,4 +747,22 @@ if(!document.getElementById("btnTryout3")){
   document.getElementById("premiumMenu").appendChild(btn3);
 }
 </script>
+ <script>
+// ===== POPUP SENDIRI, TANPA ALERT BROWSER =====
+let popupBox=document.createElement("div");
+popupBox.style.cssText="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box";
+popupBox.innerHTML=
+'<div style="background:#fff;border-radius:16px;padding:20px;max-width:380px;width:100%">'+
+'<b style="color:#0b2a6b">🇮🇩 CPNS-Nasional</b>'+
+'<p id="popupTeks" style="line-height:1.6;white-space:pre-line"></p>'+
+'<button class="btn blue" onclick="tutupPopup()">OKE</button>'+
+'</div>';
+document.body.appendChild(popupBox);
+
+function tutupPopup(){popupBox.style.display="none";}
+window.alert=function(pesan){
+  document.getElementById("popupTeks").innerText=pesan;
+  popupBox.style.display="flex";
+};
+</script>
 </body></html>
