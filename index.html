@@ -838,4 +838,42 @@ if(!document.getElementById("btnTryout4")){
   document.getElementById("premiumMenu").appendChild(btn4);
 }
 </script>
+ <script>
+// ===== ACAK POSISI OPSI + KUNCI, SEMUA TRYOUT =====
+function acakOpsi(bank){
+  bank.forEach(function(s,idx){
+    if(s._acak)return;
+    s._acak=true;
+
+    // benih tetap per soal, hasil acakan sama tiap aplikasi dibuka
+    let benih=idx*37+s[2].length*13+s[4]*101;
+    function rnd(){
+      benih=(benih*9301+49297)%233280;
+      return benih/233280;
+    }
+
+    let pasangan=s[3].map(function(teks,i){
+      return {teks:teks,benar:i===s[4]};
+    });
+
+    for(let i=pasangan.length-1;i>0;i--){
+      let j=Math.floor(rnd()*(i+1));
+      let tmp=pasangan[i];pasangan[i]=pasangan[j];pasangan[j]=tmp;
+    }
+
+    s[3]=pasangan.map(function(p){return p.teks;});
+    s[4]=pasangan.findIndex(function(p){return p.benar;});
+
+    // bersihkan sebutan huruf kunci lama di pembahasan
+    s[5]=s[5]
+      .replace(/Solusi [A-E] nilai 5\.?/g,"Itu jawaban nilai 5.")
+      .replace(/Solusi [A-E]\.?/g,"Itu jawaban yang benar.")
+      .replace(/Solusi [A-E] /g,"Jawaban yang benar ");
+  });
+}
+
+[S,S2,S3,S4].forEach(function(bank){
+  if(typeof bank!=="undefined")acakOpsi(bank);
+});
+</script>
 </body></html>
