@@ -1677,4 +1677,47 @@ function finish(){
     (jmlTKP&&tkp<jmlTKP*4?"TKP pilih jawaban paling melayani, berintegritas, dan aktif membantu.":"TKP sudah kuat.");
 }
 </script>
+ <script>
+// ===== BERSIH-BERSIH + HARGA JUJUR + HARIAN CAMPURAN =====
+document.querySelectorAll("#home .card").forEach(function(k){
+  let t=k.innerText||"";
+  if(t.includes("SAMPAI LULUS Rp49.000"))k.style.display="none";
+  if(t.includes("Ranking Nasional")&&t.includes("Rizky"))k.style.display="none";
+  if(t.includes("BIMBEL LIVE ZOOM")||t.includes("Bimbel Live Zoom"))k.style.display="none";
+  if(t.includes("Menu CPNS-Nasional"))k.style.display="none";
+
+  if(t.includes("PREMIUM Rp29.000")&&t.includes("19 Paket")){
+    k.innerHTML="<h3>🔒 PREMIUM Rp29.000</h3>"+
+    "<p class='small'>✅ 9 Paket Tryout Premium (Tryout 2 s/d 10), masing-masing 45 soal<br>"+
+    "✅ Simulasi Full 110 Soal CAT BKN + Timer 100 Menit<br>"+
+    "✅ Total 560 soal TWK TIU TKP, terus ditambah<br>"+
+    "✅ Pembahasan AI + Trik Cepat + Video AI Bersuara<br>"+
+    "✅ Skor TKP bertingkat 1-5 seperti SKD asli<br>"+
+    "<s>Rp39.000</s> jadi <b>Rp29.000 untuk 3 bulan</b></p>"+
+    '<button class="btn green" onclick="beliQRIS(\'PREMIUM\',29000)">💳 BELI PREMIUM VIA QRIS Rp29.000</button>';
+  }
+});
+
+// Tombol Promo-Full di halaman hasil jadi Premium
+document.querySelectorAll("#hasil a, #hasil button").forEach(function(b){
+  if((b.innerText||"").includes("PROMO-FULL")){
+    b.innerText="💳 AMBIL PREMIUM VIA QRIS Rp29.000";
+    b.removeAttribute("target");
+    b.href="javascript:void(0)";
+    b.onclick=function(){
+      document.getElementById("hasil").classList.add("hide");
+      document.getElementById("home").classList.remove("hide");
+      beliQRIS("PREMIUM",29000);
+    };
+  }
+});
+
+// Soal harian campuran 2 TWK 2 TIU 1 TKP, berganti tiap hari
+function startHarian(){
+  mode="Soal Harian";
+  let d=new Date().getDate();
+  soal=[S[d%15],S[(d+7)%15],S[15+(d%15)],S[15+((d+7)%15)],S[30+(d%15)]];
+  i=0;jaw=new Array(5).fill(-1);mulai();
+}
+</script>
 </body></html>
