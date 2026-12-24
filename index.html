@@ -609,4 +609,70 @@ document.querySelectorAll("#home .card").forEach(function(k){
   if(teks.includes("AI Tutor Gratis"))k.style.display="none";
 });
 </script>
+ <script>
+// CHECKOUT QRIS: TANGKAP TOMBOL PREMIUM & PROMO-FULL
+const QRIS_SRC="qris.png"; // <-- ganti kalau nama file QRIS Kakak beda
+let panelBayar=document.createElement("div");
+panelBayar.className="card hide";
+panelBayar.style.border="3px solid #16a34a";
+document.getElementById("home").appendChild(panelBayar);
+function beliQRIS(paket,harga){
+  let unik=Math.floor(Math.random()*900)+100;
+  let total=harga+unik;
+  panelBayar.classList.remove("hide");
+  panelBayar.innerHTML=
+  "<h3>💳 Checkout "+paket+"</h3>"+
+  "<p>Transfer tepat sebesar:</p>"+
+  "<p style='font-size:26px;font-weight:bold;color:#16a34a'>Rp"+total.toLocaleString("id-ID")+"</p>"+
+  "<p class='small'>Harga Rp"+harga.toLocaleString("id-ID")+" + kode unik "+unik+
+  ". Kode unik ini yang membuat admin tahu pembayaran Kakak, jadi jangan dibulatkan ya.</p>"+
+  '<img src="'+QRIS_SRC+'" style="width:100%;max-width:320px;display:block;margin:10px auto" '+
+  'onerror="this.outerHTML=\'<p class=small>⚠️ Gambar QRIS belum ketemu. Cek nama file QRIS di repo, lalu samakan dengan tulisan qris.png di kode.</p>\'">'
+  +"<p class='small'>Scan pakai DANA, OVO, GoPay, ShopeePay, atau m-banking apa saja. "+
+  "Sesudah bayar, tap tombol hijau di bawah dan kirim bukti bayarnya.</p>"+
+  '<a class="btn green" target="_blank" href="https://wa.me/6289636505530?text='+
+  encodeURIComponent("Halo Admin CPNS-NASIONAL, saya sudah bayar "+paket+" sebesar Rp"+
+  total.toLocaleString("id-ID")+" via QRIS. Ini bukti bayarnya, mohon dikirim kode aksesnya.")+
+  '">✅ SAYA SUDAH BAYAR, KONFIRMASI</a>'+
+  '<button class="btn grey" onclick="this.parentElement.classList.add(\'hide\')">✖ BATAL</button>';
+  panelBayar.scrollIntoView({behavior:"smooth"});
+}
+// Alihkan tombol WA lama ke QRIS
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+  let t=(a.innerText||"").toUpperCase();
+  if(t.includes("PREMIUM")&&t.includes("29")){
+    a.removeAttribute("target");
+    a.href="javascript:void(0)";
+    a.innerText="💳 BELI PREMIUM VIA QRIS Rp29.000";
+    a.onclick=function(){beliQRIS("PREMIUM",29000);};
+  }else if(t.includes("PROMO-FULL")||t.includes("PROMO FULL")){
+    a.removeAttribute("target");
+    a.href="javascript:void(0)";
+    a.innerText="💳 AMBIL PROMO-FULL VIA QRIS Rp49.000";
+    a.onclick=function(){beliQRIS("PROMO-FULL",49000);};
+  }
+});
+// Kartu bimbel lama jadi menu bimbel, harga di dalam
+document.querySelectorAll("#home .card").forEach(function(k){
+  if((k.innerText||"").includes("Bimbel Live Zoom CPNS-Nasional")){
+    k.style.border="3px solid #7c3aed";
+    k.innerHTML=
+    "<b style='color:#7c3aed'>🎥 BIMBEL LIVE ZOOM</b>"+
+    "<h3>Kelas Live Bareng Mentor</h3>"+
+    "<p class='small'>Bedah soal TWK TIU TKP secara live, tanya jawab langsung, plus rekaman kelas. Program terpisah dari Paket Aplikasi.</p>"+
+    '<button class="btn purple" onclick="document.getElementById(\'detailBimbel\').classList.toggle(\'hide\')">▶ LIHAT MENU BIMBEL</button>'+
+    '<div id="detailBimbel" class="hide">'+
+    "<p><b style='font-size:22px;color:#7c3aed'>Rp490.000</b> / bulan</p>"+
+    "<p class='small'>✅ Kelas live Zoom bareng mentor berpengalaman<br>"+
+    "✅ Bedah soal TWK, TIU, TKP + trik cepat<br>"+
+    "✅ Tanya jawab langsung saat kelas<br>"+
+    "✅ Rekaman kelas untuk yang berhalangan<br>"+
+    "✅ Grup WA khusus peserta bimbel<br>"+
+    "✅ Kuota kelas dibatasi, lebih fokus</p>"+
+    "<p class='small'>⚠️ Bimbel Live Zoom berbayar terpisah dari Premium Rp29.000 dan Promo-Full Rp49.000. Jadwal dan link Zoom dikirim lewat WhatsApp sesudah pembayaran.</p>"+
+    '<button class="btn purple" onclick="beliQRIS(\'BIMBEL LIVE ZOOM\',490000)">💳 DAFTAR BIMBEL VIA QRIS</button>'+
+    "</div>";
+  }
+});
+</script>
 </body></html>
