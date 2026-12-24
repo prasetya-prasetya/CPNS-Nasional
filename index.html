@@ -1720,4 +1720,56 @@ function startHarian(){
   i=0;jaw=new Array(5).fill(-1);mulai();
 }
 </script>
+ <script>
+// ===== SATU PAKET: FULL PROMO Rp24.900 / TAHUN, BUKA SEMUA =====
+document.querySelectorAll("#home .card").forEach(function(k){
+  let t=k.innerText||"";
+  if(t.includes("PREMIUM Rp29.000")||t.includes("19 Paket")){
+    k.style.border="3px solid #ffcc00";
+    k.style.background="#fffdf0";
+    k.innerHTML="<b style='color:#ff7a00'>⭐ FULL PROMO, BUKA SEMUA</b>"+
+    "<h3>🔓 FULL PROMO Rp24.900 / tahun</h3>"+
+    "<p class='small'>✅ 9 Paket Tryout (Tryout 2 s/d 10), masing-masing 45 soal<br>"+
+    "✅ Simulasi Full 110 Soal CAT BKN + Timer 100 Menit<br>"+
+    "✅ Total 560 soal TWK TIU TKP, terus ditambah sampai seleksi selesai<br>"+
+    "✅ Pembahasan AI + Trik Cepat + Video AI Bersuara tiap soal<br>"+
+    "✅ Skor TKP bertingkat 1-5 seperti SKD asli<br>"+
+    "✅ Satu kode membuka semuanya, aktif 1 tahun<br>"+
+    "<s>Rp39.900</s> jadi <b>Rp24.900 / tahun</b></p>"+
+    '<button class="btn orange" onclick="beliQRIS(\'FULL PROMO\',24900)">💳 AMBIL FULL PROMO VIA QRIS Rp24.900</button>';
+  }
+});
+
+// Semua sisa tulisan Premium Rp29.000 diganti Full Promo Rp24.900
+document.querySelectorAll("#home .card, #hasil .card").forEach(function(k){
+  if(k.style.display==="none")return;
+  k.querySelectorAll("button,a").forEach(function(b){
+    let t=b.innerText||"";
+    if(t.includes("29.000")||t.includes("PROMO-FULL Rp49.000")){
+      b.innerText="💳 AMBIL FULL PROMO VIA QRIS Rp24.900";
+      b.removeAttribute("target");
+      if(b.tagName==="A")b.href="javascript:void(0)";
+      b.onclick=function(){
+        document.getElementById("hasil").classList.add("hide");
+        document.getElementById("home").classList.remove("hide");
+        beliQRIS("FULL PROMO",24900);
+      };
+    }
+  });
+});
+
+// Kartu login kode: bahasanya ikut satu paket
+document.querySelectorAll("#home .card").forEach(function(k){
+  let t=k.innerText||"";
+  if(t.includes("LOGIN KODE")){
+    k.querySelectorAll("h3,p").forEach(function(el){
+      el.innerHTML=el.innerHTML
+        .replace("LOGIN KODE PREMIUM / FULL","LOGIN KODE FULL PROMO")
+        .replace("MASUK PREMIUM","MASUK FULL PROMO");
+    });
+    let btn=document.getElementById("btnLogin");
+    if(btn)btn.innerText="MASUK FULL PROMO";
+  }
+});
+</script>
 </body></html>
