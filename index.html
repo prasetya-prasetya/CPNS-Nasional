@@ -2880,4 +2880,24 @@ beliQRIS=function(paket,harga){
   panelBayar.scrollIntoView({behavior:"smooth"});
 };
 </script>
+ <script>
+// ===== TOMBOL HAPUS KODE JADI KELUAR + KONFIRMASI =====
+setInterval(function(){
+  document.querySelectorAll("button,a").forEach(function(b){
+    if((b.innerText||"").includes("HAPUS KODE DI HP INI")){
+      b.innerText="🚪 KELUAR / GANTI KODE";
+      if(!b.dataset.jaga){
+        b.dataset.jaga="1";
+        b.addEventListener("click",function(e){
+          if(!confirm("Keluar dari kode ini? Paket Kakak tetap aktif, "+
+            "tinggal masukkan lagi kodenya untuk masuk kembali.")){
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        },true);
+      }
+    }
+  });
+},600);
+</script>
 </body></html>
