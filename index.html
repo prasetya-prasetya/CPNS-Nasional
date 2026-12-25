@@ -2459,4 +2459,34 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== SAMAKAN SEMUA ISTILAH PAKET LAMA =====
+setInterval(function(){
+  let ganti=[
+    ["Grup WA khusus peserta Premium dan Promo-Full Kak","Grup WA khusus peserta Full Promo Kak"],
+    ["gabung dulu lewat paket Premium atau Promo-Full ya Kak","gabung dulu lewat paket Full Promo Rp24.900 ya Kak"],
+    ["Tap tombol BELI di kartu Upgrade Premium di beranda","Tap tombol AMBIL FULL PROMO di kartu Full Promo di beranda"],
+    ["peserta Premium dan Promo-Full","peserta Full Promo"],
+    ["paket Premium atau Promo-Full","paket Full Promo"],
+    ["Paket Premium dan Promo-Full","Paket Full Promo"],
+    ["Premium dan Promo-Full","Full Promo"],
+    ["Premium atau Promo-Full","Full Promo"],
+    ["kartu Upgrade Premium","kartu Full Promo"],
+    ["Upgrade Premium","Full Promo"],
+    ["Paket Aplikasi Premium Rp29.000 dan Promo-Full Rp49.000","Paket Full Promo Rp24.900"],
+    ["Premium Rp29.000 dan Promo-Full Rp49.000","Full Promo Rp24.900"],
+    ["Premium Rp29.000","Full Promo Rp24.900"],
+    ["Promo-Full Rp49.000","Full Promo Rp24.900"],
+    ["tanya promo Premium dan Promo-Full","tanya promo Full Promo"]
+  ];
+  let jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let simpul=[];
+  while(jalan.nextNode())simpul.push(jalan.currentNode);
+  simpul.forEach(function(s){
+    let baru=s.nodeValue;
+    ganti.forEach(function(p){baru=baru.split(p[0]).join(p[1]);});
+    if(baru!==s.nodeValue)s.nodeValue=baru;
+  });
+},600);
+</script>
 </body></html>
