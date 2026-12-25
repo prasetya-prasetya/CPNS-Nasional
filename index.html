@@ -2561,4 +2561,15 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== LABEL PEMBAHASAN DOBEL, VERSI MENANGKAP YANG TERPISAH =====
+setInterval(function(){
+  let b=document.getElementById("bahas");
+  if(b&&b.innerHTML.includes("Tutorial AI:")&&
+     b.innerHTML.indexOf("Pembahasan AI:")<b.innerHTML.indexOf("Tutorial AI:")){
+    b.innerHTML=b.innerHTML.replace(
+      /Pembahasan AI:(<\/b>)?\s*Tutorial AI:/,"Tutorial AI:$1");
+  }
+},600);
+</script>
 </body></html>
