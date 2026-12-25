@@ -2421,4 +2421,16 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== SEMBUNYIKAN TOMBOL FULL 110 PANJANG YANG DOBEL =====
+setInterval(function(){
+  let menu=document.getElementById("premiumMenu");
+  if(!menu)return;
+  menu.querySelectorAll("button").forEach(function(b){
+    let t=(b.innerText||"").trim();
+    // yang panjang teksnya FULL 110 SOAL CAT, yang kotak teksnya FULL 110 CAT BKN
+    if(t.includes("FULL 110 SOAL CAT"))b.style.display="none";
+  });
+},600);
+</script>
 </body></html>
