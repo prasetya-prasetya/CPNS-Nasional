@@ -2489,4 +2489,32 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== KATEGORI GRUP SAJA, PDF DIHILANGKAN =====
+setInterval(function(){
+  // ganti nama kategori
+  let jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let simpul=[];
+  while(jalan.nextNode())simpul.push(jalan.currentNode);
+  simpul.forEach(function(s){
+    if(s.nodeValue.includes("Grup & PDF"))
+      s.nodeValue=s.nodeValue.split("Grup & PDF").join("Grup WA");
+    if(s.nodeValue.includes("Grup & PDF Free"))
+      s.nodeValue=s.nodeValue.split("Grup & PDF Free").join("Grup WA");
+  });
+  // sembunyikan pertanyaan dan jawaban soal PDF
+  document.querySelectorAll("#home *").forEach(function(el){
+    if(el.children.length>0)return;
+    let t=(el.innerText||el.textContent||"").trim();
+    if(t==="PDF free-nya apa saja?"||
+       t==="Bisa minta PDF tanpa beli?"||
+       t.includes("PDF khusus peserta berbayar")||
+       t.includes("PDF dibagikan di grup peserta")||
+       t.includes("ringkasan materi TWK, TIU, TKP dan kumpulan trik cepat")){
+      let kotak=el.closest("button,div,li,a")||el;
+      kotak.style.display="none";
+    }
+  });
+},600);
+</script>
 </body></html>
