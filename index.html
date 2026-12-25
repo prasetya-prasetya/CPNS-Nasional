@@ -2433,4 +2433,30 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== SAMAKAN HARGA LAMA DI JAWABAN NASA =====
+setInterval(function(){
+  let ganti=[
+    ["Harga sekarang sudah harga promo Kak, Premium dari Rp39.000 jadi Rp29.000, Promo-Full dari Rp65.000 jadi Rp49.000. Promo bisa berakhir kapan saja, amankan dulu selagi murah.",
+     "Harga sekarang sudah harga promo Kak, Full Promo dari Rp39.900 jadi Rp24.900 untuk 1 tahun, membuka semua 14 paket tryout premium dan Full 110 soal. Promo bisa berakhir kapan saja, amankan dulu selagi murah."],
+    ["Premium Rp29.000 untuk 3 bulan: Tryout Premium, pembahasan, Video AI. Promo-Full Rp49.000 sekali bayar sampai lulus: semua fitur Premium ditambah Full 110 soal CAT dan bonus lainnya.",
+     "Sekarang paketnya satu Kak, Full Promo Rp24.900 untuk 1 tahun: 14 paket tryout premium, Full 110 soal CAT, pembahasan AI, dan Video AI, semuanya terbuka dengan satu kode."],
+    ["Premium 29rb 3 bulan, upgrade tambah 20rb sampai lulus. Promo-Full 49rb sekali bayar.",
+     "Full Promo Rp24.900 untuk 1 tahun, satu kode membuka semuanya."],
+    ["Paket Aplikasi Premium Rp29.000 dan Promo-Full Rp49.000","Paket Full Promo Rp24.900"],
+    ["Premium Rp29.000","Full Promo Rp24.900"],
+    ["Promo-Full Rp49.000","Full Promo Rp24.900"],
+    ["PREMIUM Rp29.000","FULL PROMO Rp24.900"],
+    ["PROMO-FULL Rp49.000","FULL PROMO Rp24.900"]
+  ];
+  let jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let simpul=[];
+  while(jalan.nextNode())simpul.push(jalan.currentNode);
+  simpul.forEach(function(s){
+    let baru=s.nodeValue;
+    ganti.forEach(function(p){baru=baru.split(p[0]).join(p[1]);});
+    if(baru!==s.nodeValue)s.nodeValue=baru;
+  });
+},600);
+</script>
 </body></html>
