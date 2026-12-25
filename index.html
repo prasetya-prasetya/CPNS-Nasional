@@ -2852,4 +2852,32 @@ function startHarianBaru(){
 }
 startHarian=startHarianBaru;
 </script>
+ <script>
+// ===== KODE UNIK KECIL 1-99, TOTAL TETAP DI BAWAH 25 RIBU =====
+beliQRIS=function(paket,harga){
+  let unik=Math.floor(Math.random()*99)+1;
+  let total=harga+unik;
+  panelBayar.classList.remove("hide");
+  panelBayar.innerHTML=
+  "<h3>💳 Checkout "+paket+"</h3>"+
+  "<p>Transfer tepat sebesar:</p>"+
+  "<p style='font-size:26px;font-weight:bold;color:#16a34a'>Rp"+
+    total.toLocaleString("id-ID")+"</p>"+
+  "<p class='small'>Harga Rp"+harga.toLocaleString("id-ID")+
+  " + kode unik "+unik+". Kode unik ini yang membuat admin tahu "+
+  "pembayaran Kakak, jadi jangan dibulatkan ya.</p>"+
+  '<img src="qris.png" style="width:100%;max-width:320px;display:block;margin:10px auto" '+
+  'onerror="this.outerHTML=\'<p class=small>⚠️ Gambar QRIS belum ketemu.</p>\'">'+
+  "<p class='small'>Scan pakai DANA, OVO, GoPay, ShopeePay, atau m-banking apa saja. "+
+  "Nama merchant yang muncul <b>CPNS-Nasional</b>, pastikan benar sebelum bayar. "+
+  "Sesudah bayar, tap tombol hijau di bawah dan kirim bukti bayarnya.</p>"+
+  '<a class="btn green" target="_blank" href="https://wa.me/6289636505530?text='+
+  encodeURIComponent("Halo Admin CPNS-NASIONAL, saya sudah bayar "+paket+
+  " sebesar Rp"+total.toLocaleString("id-ID")+
+  " via QRIS. Ini bukti bayarnya, mohon dikirim kode aksesnya.")+
+  '">✅ SAYA SUDAH BAYAR, KONFIRMASI</a>'+
+  '<button class="btn grey" onclick="this.parentElement.classList.add(\'hide\')">✖ BATAL</button>';
+  panelBayar.scrollIntoView({behavior:"smooth"});
+};
+</script>
 </body></html>
