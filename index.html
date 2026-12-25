@@ -2348,4 +2348,45 @@ if(!document.getElementById("btnTryout15")){
   }
 })();
 </script>
+ <script>
+// ===== BERSIHKAN JANJI 20 TRYOUT JADI 15 + SISA LAMA =====
+(function(){
+  let ganti=[
+    ["19 Paket Tryout Premium (Tryout 2 s/d 20)","14 Paket Tryout Premium (Tryout 2 s/d 15)"],
+    ["19 Paket","14 Paket"],
+    ["9 Paket Tryout Premium (Tryout 2 s/d 10)","14 Paket Tryout Premium (Tryout 2 s/d 15)"],
+    ["9 Paket Tryout (Tryout 2 s/d 10)","14 Paket Tryout (Tryout 2 s/d 15)"],
+    ["Tryout 2 s/d 20","Tryout 2 s/d 15"],
+    ["Tryout 2 s/d 10","Tryout 2 s/d 15"],
+    ["Total 560 soal TWK TIU TKP, terus ditambah sampai seleksi selesai","Total 675 soal di 15 paket tryout, terus ditambah"],
+    ["Total 560 soal TWK TIU TKP, terus ditambah","Total 675 soal di 15 paket tryout, terus ditambah"],
+    ["560 soal","675 soal"]
+  ];
+  // sapu semua tulisan yang tampil di halaman
+  let jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let simpul=[];
+  while(jalan.nextNode())simpul.push(jalan.currentNode);
+  simpul.forEach(function(s){
+    let t=s.nodeValue,baru=t;
+    ganti.forEach(function(p){baru=baru.split(p[0]).join(p[1]);});
+    if(baru!==t)s.nodeValue=baru;
+  });
+  // sembunyikan tombol FULL 110 panjang yang dobel di luar kotak
+  let menu=document.getElementById("premiumMenu");
+  if(menu){
+    menu.querySelectorAll("button").forEach(function(b){
+      let t=(b.innerText||"").trim();
+      if(t==="🔥 FULL 110 SOAL CAT"||t==="FULL 110 SOAL CAT")
+        b.style.display="none";
+    });
+  }
+  // sembunyikan pertanyaan Nasa yang sudah kedaluwarsa
+  document.querySelectorAll("button").forEach(function(b){
+    let t=b.innerText||"";
+    if(t.includes("Bedanya Premium dan Promo-Full")||
+       t.includes("Bimbel Live Zoom termasuk"))
+      b.style.display="none";
+  });
+})();
+</script>
 </body></html>
