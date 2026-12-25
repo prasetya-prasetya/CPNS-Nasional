@@ -2716,4 +2716,58 @@ let pasangTanya=setInterval(function(){
   clearInterval(pasangTanya);
 },800);
 </script>
+ <script>
+// ===== JAWABAN PENDAFTARAN DIARAHKAN KE BKN / SSCASN / INSTANSI =====
+let arahkanBKN=setInterval(function(){
+  let btn=document.getElementById("btnTanyaBebas");
+  if(!btn||btn.dataset.bkn)return;
+  btn.dataset.bkn="1";
+  const ATURAN=[
+   [["password","lupa akun","tidak bisa login sscasn","akun sscasn"],
+    "Urusan akun SSCASN ditangani BKN Kak. Di sscasn.bkn.go.id ada menu lupa password, resetnya pakai NIK, nomor KK, dan email terdaftar. Kalau emailnya sudah tidak aktif, hubungi helpdesk instansi tujuan yang Kakak lamar, karena hanya mereka dan BKN yang bisa membuka akun Kakak."],
+   [["dokumen","ditolak","verifikasi","sanggah","administrasi","tidak lulus"],
+    "Verifikasi dokumen itu kewenangan instansi tujuan Kak, bukan aplikasi ini. Baca alasan penolakannya di akun SSCASN Kakak, lalu ajukan sanggah lewat SSCASN di masa sanggah yang diumumkan instansi. Sanggah hanya diterima kalau kesalahan ada di verifikator, bukan kalau dokumennya memang salah unggah."],
+   [["salah isi","salah data","ubah data","salah nama","salah tanggal"],
+    "Data pendaftaran hanya bisa diubah di SSCASN Kak, selama belum klik akhiri pendaftaran. Kalau sudah terlanjur diakhiri, yang berwenang membantu adalah helpdesk instansi tujuan, sampaikan lewat kontak resmi di pengumuman mereka. Jangan buat akun baru, NIK hanya bisa satu akun."],
+   [["jadwal","kapan dibuka","pengumuman","pendaftaran dibuka"],
+    "Jadwal penerimaan CPNS ditetapkan BKN Kak, pengumuman resminya di bkn.go.id dan sscasn.bkn.go.id. Tiap instansi juga mengumumkan formasinya sendiri. Abaikan tanggal dari akun tidak resmi, yang berlaku hanya pengumuman BKN dan instansi."],
+   [["formasi","jurusan","instansi apa","daftar apa","kualifikasi"],
+    "Formasi dibuka oleh masing-masing instansi Kak, daftar resminya ada di SSCASN sesudah pengumuman BKN. Cocokkan jurusan Kakak persis dengan kualifikasi pendidikan di pengumuman instansi itu, beda satu kata saja bisa gugur administrasi."],
+   [["umur","usia","ijazah","akreditasi","materai","foto","syarat"],
+    "Syarat umur, ijazah, akreditasi, materai, dan foto ditetapkan instansi tujuan Kak, tertulis di pengumuman resmi mereka di SSCASN. Ikuti pengumuman itu persis, karena tiap formasi bisa beda syaratnya."],
+   [["lokasi tes","jadwal tes","kartu ujian","tilok"],
+    "Lokasi dan jadwal SKD ditentukan BKN bersama instansi Kak, diumumkan di akun SSCASN Kakak dan pengumuman instansi. Kartu ujian juga dicetak dari SSCASN sesudah dinyatakan lulus administrasi."],
+   [["hasil","pengumuman hasil","nilai saya","skor resmi"],
+    "Hasil resmi SKD dan kelulusan diumumkan instansi tujuan lewat SSCASN Kak, nilainya juga tampil langsung di layar CAT sesudah tes. Skor di aplikasi ini hanya latihan, bukan nilai resmi."],
+   [["skb","wawancara","psikotes"],
+    "SKB diselenggarakan instansi tujuan Kak, jenis tesnya diumumkan mereka sesudah hasil SKD. Ada yang CAT, wawancara, praktik, atau tes kesehatan, tergantung formasinya."],
+   [["kode","tidak bisa masuk aplikasi","login aplikasi"],
+    "Kalau kode aplikasi ini yang bermasalah, cek lagi huruf dan angkanya Kak, jangan ada spasi, dan pakai 1 HP yang sama dengan saat pertama login."],
+   [["bayar","qris","transfer","dana","ovo","gopay"],
+    "Tap AMBIL FULL PROMO di kartu Full Promo, scan QRIS pakai DANA, OVO, GoPay, ShopeePay, atau m-banking, bayar sesuai nominal uniknya, lalu tap tombol hijau konfirmasi dan kirim bukti bayarnya. Kode dikirim lewat WA sesudah terverifikasi."],
+   [["harga","promo","berapa","diskon"],
+    "Satu paket saja Kak, Full Promo Rp24.900 untuk 1 tahun, dari Rp39.900. Satu kode membuka 14 paket tryout dan Simulasi 110 CAT BKN."],
+   [["grup","group"],
+    "Grup WA khusus peserta Full Promo Kak, linknya dikirim bersama kode akses sesudah pembayaran."],
+   [["passing","nilai minimal","ambang"],
+    "Passing grade SKD ditetapkan BKN Kak: TWK 65, TIU 80, TKP 166, harus lolos ketiganya sekaligus."],
+   [["materi","belajar apa","twk","tiu","tkp"],
+    "SKD itu TWK 30 soal, TIU 35 soal, TKP 45 soal, total 110 dalam 100 menit Kak, sesuai ketentuan BKN. Di aplikasi ini ada tryout per paket dan Simulasi 110 persis komposisi itu."]
+  ];
+  btn.onclick=function(){
+    let t=document.getElementById("inputTanya").value.trim();
+    let box=document.getElementById("jawabBebas");
+    if(!t){box.innerHTML="<div class='chat'>🦉 <b>Nasa:</b> Ketik dulu pertanyaannya ya Kak.</div>";return;}
+    let rendah=t.toLowerCase(), ketemu=null;
+    for(let a of ATURAN){
+      if(a[0].some(function(k){return rendah.includes(k);})){ketemu=a[1];break;}
+    }
+    box.innerHTML="<div class='chat'>🦉 <b>Nasa:</b> "+(ketemu||
+      "Kalau ini soal pendaftaran CPNS, yang berwenang adalah BKN lewat sscasn.bkn.go.id "+
+      "dan helpdesk instansi tujuan Kakak, karena data pendaftaran hanya bisa diubah di sana. "+
+      "Kalau soal aplikasi ini, coba kata kunci kode, bayar, promo, grup, atau materi ya Kak.")+"</div>";
+  };
+  clearInterval(arahkanBKN);
+},800);
+</script>
 </body></html>
