@@ -2770,4 +2770,18 @@ let arahkanBKN=setInterval(function(){
   clearInterval(arahkanBKN);
 },800);
 </script>
+ <script>
+// ===== SAMAKAN TULISAN DI BAWAH TANYA BEBAS =====
+setInterval(function(){
+  let jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let simpul=[];
+  while(jalan.nextNode())simpul.push(jalan.currentNode);
+  simpul.forEach(function(s){
+    if(s.nodeValue.includes("Kalau Nasa belum tahu, Kakak diarahkan ke admin"))
+      s.nodeValue=s.nodeValue.split(
+        "Kalau Nasa belum tahu, Kakak diarahkan ke admin").join(
+        "Soal pendaftaran diarahkan ke BKN dan instansi tujuan");
+  });
+},600);
+</script>
 </body></html>
