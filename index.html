@@ -2517,4 +2517,16 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== FULL 110: BUANG YANG ACAK DOBEL, JELASKAN YANG ASLI =====
+setInterval(function(){
+  // tombol panjang lama: soal Tryout 1 diulang sampai 110, sembunyikan
+  let lama=document.getElementById("btnFull");
+  if(lama)lama.style.display="none";
+  // tombol kotak asli: TWK 30 TIU 35 TKP 45, judul diperjelas
+  let asli=document.getElementById("btnFullUtuh");
+  if(asli&&!asli.innerText.includes("100 Menit"))
+    asli.innerText="🏆\nSIMULASI 110\nCAT BKN • 100 Menit";
+},600);
+</script>
 </body></html>
