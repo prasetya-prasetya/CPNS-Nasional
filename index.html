@@ -2389,4 +2389,36 @@ if(!document.getElementById("btnTryout15")){
   });
 })();
 </script>
+ <script>
+// ===== PEMBERSIH BERJAGA: NASA + TULISAN LAMA =====
+setInterval(function(){
+  // sembunyikan pertanyaan Nasa kedaluwarsa, apa pun bentuk elemennya
+  document.querySelectorAll("#home *").forEach(function(el){
+    if(el.children.length>0)return;
+    let t=(el.innerText||el.textContent||"").trim();
+    if(t==="Bedanya Premium dan Promo-Full apa?"||
+       t==="Bimbel Live Zoom termasuk tidak?"){
+      let kotak=el.closest("button,div,li,a")||el;
+      kotak.style.display="none";
+    }
+  });
+  // sapu ulang tulisan janji lama kalau muncul belakangan
+  let ganti=[
+    ["19 Paket","14 Paket"],
+    ["9 Paket Tryout Premium (Tryout 2 s/d 10)","14 Paket Tryout Premium (Tryout 2 s/d 15)"],
+    ["9 Paket Tryout (Tryout 2 s/d 10)","14 Paket Tryout (Tryout 2 s/d 15)"],
+    ["Tryout 2 s/d 20","Tryout 2 s/d 15"],
+    ["Tryout 2 s/d 10","Tryout 2 s/d 15"],
+    ["560 soal","675 soal"]
+  ];
+  let jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let simpul=[];
+  while(jalan.nextNode())simpul.push(jalan.currentNode);
+  simpul.forEach(function(s){
+    let baru=s.nodeValue;
+    ganti.forEach(function(p){baru=baru.split(p[0]).join(p[1]);});
+    if(baru!==s.nodeValue)s.nodeValue=baru;
+  });
+},600);
+</script>
 </body></html>
