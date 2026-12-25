@@ -2784,4 +2784,72 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== BANK SOAL HARIAN KHUSUS 45 SOAL BARU =====
+const SH=[
+// TWK 15
+["TWK","Pancasila","Sila kelima Pancasila dilambangkan padi dan kapas, maknanya...",["Kekayaan negara","Kesejahteraan dan keadilan sosial bagi seluruh rakyat","Pertanian maju","Kemakmuran pemimpin","Hasil bumi melimpah"],1,"Proses: Padi kapas itu kebutuhan pokok rakyat. Solusi B, kesejahteraan untuk semua."],
+["TWK","UUD 1945","Pasal 27 ayat 1 UUD 1945 menegaskan...",["Warga bebas beragama","Segala warga negara bersamaan kedudukannya di dalam hukum","Presiden dipilih rakyat","Bahasa negara bahasa Indonesia","Negara berdasarkan Ketuhanan"],1,"Proses: Pasal 27 soal warga negara dan kesamaan di depan hukum. Solusi B."],
+["TWK","Nasionalisme","Cinta tanah air yang paling tepat ditunjukkan ASN adalah...",["Memakai produk luar negeri","Bekerja jujur dan melayani rakyat dengan baik","Menghafal lagu daerah saja","Menolak budaya asing sepenuhnya","Memamerkan jabatan"],1,"Proses: Nasionalisme ASN dibuktikan lewat pengabdian. Solusi B."],
+["TWK","Integritas","Rekan kerja menitipkan uang agar urusannya dipercepat. Sikap Anda...",["Terima, bagi rata","Tolak dan jelaskan semua dilayani sesuai urutan","Terima tapi tidak dikerjakan","Suruh titip ke atasan","Diam saja"],1,"Proses: Gratifikasi untuk mempercepat layanan itu pelanggaran. Solusi B."],
+["TWK","Bela Negara","Ancaman nonmiliter terhadap negara contohnya...",["Invasi pasukan asing","Penyebaran hoaks yang memecah persatuan","Latihan militer tetangga","Kapal perang lewat","Pesawat melintas"],1,"Proses: Hoaks pemecah bangsa itu ancaman nonmiliter. Solusi B."],
+["TWK","Pancasila","Musyawarah untuk mufakat adalah pengamalan sila...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],3,"Proses: K-K-P-K-K, sila 4 Kerakyatan, musyawarah. Solusi D."],
+["TWK","UUD 1945","Lembaga yang berwenang menguji undang-undang terhadap UUD 1945 adalah...",["Mahkamah Agung","Mahkamah Konstitusi","DPR","MPR","KPK"],1,"Proses: Uji undang-undang ke UUD itu MK. Solusi B."],
+["TWK","Sejarah","Sumpah Pemuda diikrarkan pada tanggal...",["17 Agustus 1945","28 Oktober 1928","20 Mei 1908","1 Juni 1945","10 November 1945"],1,"Proses: 28 Oktober 1928, satu nusa satu bangsa satu bahasa. Solusi B."],
+["TWK","Nasionalisme","Bahasa Indonesia sebagai bahasa persatuan berfungsi...",["Mengganti bahasa daerah","Menyatukan komunikasi antarsuku bangsa","Bahasa resmi saja di sekolah","Bahasa kalangan terdidik","Menghilangkan budaya daerah"],1,"Proses: Bahasa persatuan menyatukan, bukan menghapus daerah. Solusi B."],
+["TWK","Integritas","Menemukan dompet warga di ruang tunggu, Anda...",["Ambil uangnya","Umumkan dan serahkan ke petugas keamanan untuk dicatat","Biarkan saja","Bawa pulang","Tunggu pemilik memberi imbalan"],1,"Proses: Barang temuan dicatat dan diumumkan. Solusi B."],
+["TWK","Bela Negara","Ketahanan pangan termasuk bela negara karena...",["Urusan petani saja","Bangsa yang pangannya mandiri tidak mudah ditekan negara lain","Harga beras murah","Ekspor meningkat","Petani sejahtera saja"],1,"Proses: Pangan mandiri itu kemandirian bangsa. Solusi B."],
+["TWK","Pancasila","Menghormati tetangga yang beribadah adalah pengamalan sila...",["Pertama","Kedua","Ketiga","Keempat","Kelima"],0,"Proses: Ketuhanan, toleransi beragama sila 1. Solusi A."],
+["TWK","UUD 1945","Presiden dan Wakil Presiden dipilih untuk masa jabatan...",["4 tahun","5 tahun","6 tahun","7 tahun","Seumur hidup"],1,"Proses: Pasal 7, 5 tahun dan dapat dipilih kembali satu kali. Solusi B."],
+["TWK","Sejarah","Proklamasi kemerdekaan Indonesia dibacakan di...",["Istana Merdeka","Jalan Pegangsaan Timur 56 Jakarta","Lapangan Ikada","Gedung Sumpah Pemuda","Rengasdengklok"],1,"Proses: Rumah Soekarno, Pegangsaan Timur 56. Solusi B."],
+["TWK","Nasionalisme","Wawasan Nusantara memandang Indonesia sebagai...",["Kumpulan pulau terpisah","Satu kesatuan wilayah, bangsa, dan tanah air","Negara kepulauan terbesar saja","Wilayah tanpa batas laut","Kesatuan ekonomi saja"],1,"Proses: Wawasan Nusantara itu satu kesatuan utuh. Solusi B."],
+// TIU 15
+["TIU","Deret","2, 6, 12, 20, 30, ...",["36","40","42","44","46"],2,"Proses: Selisih 4,6,8,10 lalu 12. 30 tambah 12 sama dengan 42. Solusi C."],
+["TIU","Deret","81, 27, 9, 3, ...",["1","2","0","6","12"],0,"Proses: Dibagi 3 terus. 3 bagi 3 sama dengan 1. Solusi A."],
+["TIU","Analogi","Dokter : Pasien = Guru : ...",["Sekolah","Murid","Buku","Kelas","Pelajaran"],1,"Proses: Hubungannya profesi dan yang dilayani. Solusi B."],
+["TIU","Analogi","Air : Haus = Makanan : ...",["Piring","Lapar","Dapur","Rasa","Sehat"],1,"Proses: Air menghilangkan haus, makanan menghilangkan lapar. Solusi B."],
+["TIU","Silogisme","Semua peserta yang lulus administrasi mendapat kartu ujian. Dina mendapat kartu ujian. Kesimpulan...",["Dina pasti lulus administrasi","Dina belum tentu lulus administrasi","Dina tidak lulus","Semua yang berkartu pasti Dina","Kartu ujian untuk semua"],1,"Proses: Arahnya tidak bisa dibalik, kartu bisa dari jalur lain. Solusi B."],
+["TIU","Silogisme","Jika rajin latihan maka skor naik. Skor Budi tidak naik. Kesimpulan...",["Budi rajin","Budi tidak rajin latihan","Skor Budi turun","Latihan tidak berguna","Budi pasti gagal"],1,"Proses: Kontraposisi, tidak naik berarti tidak rajin. Solusi B."],
+["TIU","Hitung Cepat","15% dari 240 adalah...",["24","30","36","40","48"],2,"Proses: 10% nya 24, 5% nya 12, jumlah 36. Solusi C."],
+["TIU","Hitung Cepat","Sebuah pekerjaan selesai 6 hari oleh 4 orang. Oleh 8 orang selesai dalam...",["2 hari","3 hari","4 hari","12 hari","8 hari"],1,"Proses: Orang dobel, waktu separuh. 6 bagi 2 sama dengan 3. Solusi B."],
+["TIU","Perbandingan","Umur ayah 3 kali umur anak. Jumlah umur mereka 48. Umur anak...",["10","12","14","16","18"],1,"Proses: 3x tambah x sama dengan 48, x sama dengan 12. Solusi B."],
+["TIU","Deret Huruf","A, C, F, J, O, ...",["S","T","U","R","V"],2,"Proses: Lompat 2,3,4,5 lalu 6. O tambah 6 sama dengan U. Solusi C."],
+["TIU","Figural","Segitiga menghadap atas, lalu kanan, lalu bawah, berikutnya menghadap...",["Atas","Kiri","Kanan","Bawah","Diagonal"],1,"Proses: Berputar searah jarum jam 90 derajat. Solusi B."],
+["TIU","Analogi","Buku : Halaman = Rumah : ...",["Atap","Kamar","Tanah","Pintu saja","Alamat"],1,"Proses: Hubungannya keseluruhan dan bagian. Solusi B."],
+["TIU","Hitung Cepat","Harga Rp80.000 didiskon 25%, bayar...",["Rp20.000","Rp55.000","Rp60.000","Rp65.000","Rp75.000"],2,"Proses: Diskonnya 20 ribu, bayar 60 ribu. Solusi C."],
+["TIU","Silogisme","Tidak ada soal TKP yang jawabannya salah mutlak. Soal ini TKP. Kesimpulan...",["Jawabannya salah","Jawabannya dinilai bertingkat, bukan salah mutlak","Semua jawaban nilai 5","Tidak perlu dijawab","Nilainya nol"],1,"Proses: TKP dinilai 1 sampai 5. Solusi B."],
+["TIU","Deret","5, 5, 10, 15, 25, 40, ...",["55","60","65","70","75"],2,"Proses: Fibonacci, jumlah dua sebelumnya. 25 tambah 40 sama dengan 65. Solusi C."],
+// TKP 15
+["TKP","Pelayanan Publik","Antrean panjang, ada lansia berdiri kepanasan. Anda...",["Biarkan sesuai urutan","Persilakan duduk dan dahulukan sesuai ketentuan prioritas","Suruh pulang","Foto untuk laporan","Panggil keluarganya"],1,"Proses: Prioritas lansia itu ketentuan pelayanan. Nilai 5 B."],
+["TKP","Profesionalisme","Tugas menumpuk dan tenggat bersamaan. Anda...",["Kerjakan yang mudah dulu saja","Urutkan prioritas, kerjakan, dan komunikasikan progres ke atasan","Minta semua ditunda","Lembur tanpa rencana","Serahkan ke rekan"],1,"Proses: Prioritas plus komunikasi. Nilai 5 B."],
+["TKP","Kerja Sama","Rekan satu tim sering terlambat menyerahkan data. Anda...",["Laporkan langsung ke pimpinan","Ajak bicara, cari kendalanya, sepakati tenggat yang jelas","Kerjakan sendiri diam-diam","Sindiri di grup","Biarkan"],1,"Proses: Selesaikan di tim dulu dengan kesepakatan. Nilai 5 B."],
+["TKP","Teknologi Informasi","Sistem layanan error saat warga antre. Anda...",["Suruh warga pulang","Catat manual sesuai prosedur dan informasikan estimasi perbaikan","Tutup loket","Salahkan bagian IT","Tunggu tanpa info"],1,"Proses: Layanan tetap jalan, warga diberi kepastian. Nilai 5 B."],
+["TKP","Antiradikalisme","Ada ajakan menyebar konten kebencian ke kelompok tertentu. Anda...",["Ikut menyebar","Tolak, ingatkan bahayanya, dan laporkan ke pihak berwenang bila perlu","Diam saja","Simpan untuk sendiri","Teruskan ke grup lain"],1,"Proses: Tolak dan cegah penyebaran. Nilai 5 B."],
+["TKP","Pelayanan Publik","Warga marah karena berkasnya kurang. Anda...",["Balas marah","Dengarkan, jelaskan kekurangan berkasnya, dan beri daftar tertulis","Suruh ke loket lain","Panggil keamanan","Abaikan"],1,"Proses: Tenang, jelas, tertulis. Nilai 5 B."],
+["TKP","Profesionalisme","Anda membuat kesalahan data yang sudah terkirim. Anda...",["Sembunyikan","Segera laporkan dan ajukan perbaikan sesuai prosedur","Salahkan sistem","Tunggu ketahuan","Ubah diam-diam"],1,"Proses: Akui dan perbaiki lewat prosedur. Nilai 5 B."],
+["TKP","Kerja Sama","Ide Anda ditolak dalam rapat tim. Anda...",["Ngambek","Terima keputusan tim dan tetap berkontribusi maksimal","Keluar ruangan","Jelekkan ide terpilih","Diam seterusnya"],1,"Proses: Keputusan tim dihormati. Nilai 5 B."],
+["TKP","Teknologi Informasi","Password akun kantor diminta rekan untuk keperluan mendesak. Anda...",["Berikan saja","Tolak, bantu lewat akun Anda sendiri atau jalur resmi","Tulis di kertas","Kirim lewat chat","Berikan separuh"],1,"Proses: Password tidak dibagikan, bantu lewat jalur resmi. Nilai 5 B."],
+["TKP","Antiradikalisme","Tetangga berbeda keyakinan mengadakan acara keagamaan. Anda...",["Laporkan tanpa alasan","Hormati dan jaga ketertiban lingkungan bersama","Protes keras","Jauhi selamanya","Sebar isu"],1,"Proses: Toleransi dan ketertiban bersama. Nilai 5 B."],
+["TKP","Pelayanan Publik","Jam layanan habis, masih ada warga yang sudah antre sejak pagi. Anda...",["Tutup loket tepat waktu","Layani yang sudah terdaftar antre hari itu sesuai ketentuan","Suruh datang besok tanpa nomor","Layani yang dikenal saja","Minta biaya lembur"],1,"Proses: Yang sudah antre dilayani. Nilai 5 B."],
+["TKP","Profesionalisme","Atasan meminta data yang belum terverifikasi untuk laporan. Anda...",["Kirim apa adanya","Sampaikan data sementara dengan catatan belum terverifikasi dan waktu penyelesaiannya","Karangan saja","Tolak mentah-mentah","Tunda tanpa kabar"],1,"Proses: Jujur soal status data. Nilai 5 B."],
+["TKP","Kerja Sama","Beban kerja rekan jauh lebih berat minggu ini. Anda...",["Bukan urusan saya","Tawarkan bantuan pada bagian yang bisa Anda ambil alih","Pamer pekerjaan sendiri","Minta dia lembur","Laporkan dia lambat"],1,"Proses: Saling bantu dalam tim. Nilai 5 B."],
+["TKP","Teknologi Informasi","Ada email mengaku dari pimpinan meminta transfer dana. Anda...",["Transfer segera","Verifikasi lewat jalur resmi sebelum bertindak, ciri penipuan","Balas minta nomor rekening","Teruskan ke rekan","Klik tautannya"],1,"Proses: Verifikasi dulu, jangan klik. Nilai 5 B."],
+["TKP","Pelayanan Publik","Warga difabel kesulitan mengakses loket tinggi. Anda...",["Suruh minta bantuan orang lain","Hampiri, layani di tempat yang aksesibel sesuai prosedur","Teriaki dari loket","Suruh kembali besok","Biarkan"],1,"Proses: Layanan aksesibel untuk semua. Nilai 5 B."]
+];
+if(typeof acakOpsi==="function")acakOpsi(SH);
+
+// Soal harian mengambil dari bank khusus ini, bergilir tiap hari
+function startHarianBaru(){
+  let skrg=new Date();
+  let awal=new Date(skrg.getFullYear(),0,0);
+  let hariKe=Math.floor((skrg-awal)/86400000);
+  let twk=SH.slice(0,15), tiu=SH.slice(15,30), tkp=SH.slice(30,45);
+  mode="Soal Harian";
+  soal=[twk[(hariKe*2)%15],twk[(hariKe*2+1)%15],
+        tiu[(hariKe*2)%15],tiu[(hariKe*2+1)%15],
+        tkp[hariKe%15]];
+  i=0;jaw=new Array(5).fill(-1);mulai();
+}
+startHarian=startHarianBaru;
+</script>
 </body></html>
