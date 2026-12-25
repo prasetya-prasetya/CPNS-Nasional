@@ -2323,4 +2323,29 @@ if(!document.getElementById("btnTryout15")){
   document.getElementById("premiumMenu").appendChild(btn15);
 }
 </script>
+ <script>
+// ===== TOMBOL TRYOUT 11-15 MASUK KOTAK, SAMA SEPERTI 2-10 =====
+(function(){
+  let menu=document.getElementById("premiumMenu");
+  if(!menu)return;
+  // cari kotak grid yang berisi tombol TRYOUT 10
+  let grid=null;
+  menu.querySelectorAll("button").forEach(function(b){
+    if((b.innerText||"").includes("TRYOUT 10"))grid=b.parentElement;
+  });
+  if(!grid){
+    grid=document.createElement("div");
+    grid.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px";
+    menu.appendChild(grid);
+  }
+  for(let n=11;n<=15;n++){
+    let b=document.getElementById("btnTryout"+n);
+    if(!b)continue;
+    b.className="btn blue";
+    b.style.cssText="margin:0;padding:14px 4px;font-size:13px;line-height:1.35";
+    b.innerText="📝\nTRYOUT "+n+"\n45 Soal";
+    grid.appendChild(b);
+  }
+})();
+</script>
 </body></html>
