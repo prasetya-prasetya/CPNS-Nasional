@@ -2900,4 +2900,47 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// ===== BUAT KODE WAJIB KATA RAHASIA ADMIN =====
+buatKodeOtomatis=async function(){
+  let nama=document.getElementById("adminNama").value.trim();
+  let wa=document.getElementById("adminWA").value.trim().replace(/\D/g,"");
+  if(wa.startsWith("0"))wa="62"+wa.slice(1);
+  let kotak=document.getElementById("adminHasil");
+  kotak.classList.remove("hide");
+  if(!nama){kotak.innerHTML="Isi nama pembeli dulu ya Kak.";return;}
+  let rahasia=prompt("Kata rahasia admin:");
+  if(!rahasia){kotak.innerHTML="Dibatalkan, kata rahasia kosong.";return;}
+  kotak.innerHTML="Membuat kode...";
+  let kode=kodeAcak();
+  let exp=new Date();exp.setFullYear(exp.getFullYear()+1);
+  let expired=exp.toISOString().slice(0,10);
+  try{
+    let r=await fetch(FB_URL+encodeURIComponent(kode)+"?key="+FB_KEY,{
+      method:"PATCH",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({fields:{
+        nama:{stringValue:nama},
+        paket:{stringValue:"full"},
+        expired:{stringValue:expired},
+        device:{stringValue:""},
+        kunciAdmin:{stringValue:rahasia}
+      }})
+    });
+    if(!r.ok)throw new Error("gagal");
+    let pesan="Halo Kak "+nama+", terima kasih sudah ambil FULL PROMO "+
+      "CPNS-Nasional Rp24.900/tahun. Kode akses Kakak: "+kode+
+      " (aktif sampai "+expired+"). Cara pakai: buka aplikasinya, "+
+      "masukkan kode itu di kotak LOGIN KODE FULL PROMO, klik MASUK. "+
+      "Satu kode untuk satu HP ya Kak. Semangat belajarnya!";
+    kotak.innerHTML="✅ Kode untuk <b>"+nama+"</b>: "+
+      "<b style='font-size:20px'>"+kode+"</b><br>Aktif sampai "+expired+
+      (wa?'<a class="btn green" target="_blank" href="https://wa.me/'+wa+
+        '?text='+encodeURIComponent(pesan)+'">💬 KIRIM KODE KE WA PEMBELI</a>'
+        :"<br>Nomor WA kosong, salin kodenya manual ya Kak.");
+  }catch(e){
+    kotak.innerHTML="❌ Gagal. Kata rahasia salah atau internet bermasalah.";
+  }
+};
+</script>
 </body></html>
