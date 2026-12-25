@@ -2529,4 +2529,36 @@ setInterval(function(){
     asli.innerText="🏆\nSIMULASI 110\nCAT BKN • 100 Menit";
 },600);
 </script>
+ <script>
+// ===== KOTAK TIMER SIMULASI + RAPIKAN LABEL PEMBAHASAN =====
+(function(){
+  let kartu=document.querySelector("#tryout .card");
+  let judul=document.getElementById("title");
+  if(kartu&&judul&&!document.getElementById("timer")){
+    let t=document.createElement("div");
+    t.id="timer";
+    t.style.cssText="display:none;background:#7d1f16;color:#fff;font-weight:bold;"+
+      "font-size:20px;text-align:center;padding:8px;border-radius:10px;margin:8px 0";
+    t.innerText="⏱ 100:00";
+    judul.parentElement.insertBefore(t,judul.nextSibling);
+  }
+})();
+setInterval(function(){
+  let t=document.getElementById("timer");
+  let lagi=document.getElementById("tryout")&&
+    !document.getElementById("tryout").classList.contains("hide");
+  if(t)t.style.display=(lagi&&typeof mode!=="undefined"&&
+    mode.includes("Simulasi"))?"block":"none";
+  // label pembahasan dobel dirapikan
+  let jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let simpul=[];
+  while(jalan.nextNode())simpul.push(jalan.currentNode);
+  simpul.forEach(function(s){
+    if(s.nodeValue.includes("Pembahasan AI: Tutorial AI:"))
+      s.nodeValue=s.nodeValue.split("Pembahasan AI: Tutorial AI:").join("Tutorial AI:");
+    if(s.nodeValue.includes("Pembahasan AI: Proses:"))
+      s.nodeValue=s.nodeValue.split("Pembahasan AI: Proses:").join("Proses:");
+  });
+},600);
+</script>
 </body></html>
