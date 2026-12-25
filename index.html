@@ -2640,4 +2640,80 @@ setInterval(function(){
   });
 })();
 </script>
+ <script>
+// ===== SEMUA JAWABAN SELESAI DI APLIKASI, TANPA TOMBOL WA ADMIN =====
+setInterval(function(){
+  document.querySelectorAll("a,button").forEach(function(b){
+    let t=(b.innerText||"").toUpperCase();
+    if(t.includes("SUDAH BAYAR"))return; // konfirmasi bayar tetap ada
+    if(t.includes("HUBUNGI ADMIN")||t.includes("TANYA ADMIN")||
+       t.includes("WA ADMIN")||t.includes("CHAT ADMIN")||
+       t.includes("MASIH BUTUH BANTUAN"))
+      b.style.display="none";
+  });
+},600);
+
+// Kotak tanya bebas, dipasang berulang sampai panelnya ketemu
+let pasangTanya=setInterval(function(){
+  if(document.getElementById("tanyaBebas")){clearInterval(pasangTanya);return;}
+  let panel=null;
+  document.querySelectorAll("#home .card").forEach(function(k){
+    if((k.innerText||"").includes("Panel Nasa"))panel=k;
+  });
+  if(!panel)return;
+  let kotak=document.createElement("div");
+  kotak.id="tanyaBebas";
+  kotak.style.cssText="margin-top:12px;border-top:2px dashed #ccc;padding-top:12px";
+  kotak.innerHTML=
+  "<b>💬 Tanya bebas ke Nasa</b>"+
+  "<p class='small'>Ketik pertanyaan Kakak, Nasa jawab langsung di sini.</p>"+
+  '<input id="inputTanya" placeholder="Contoh: kode saya tidak bisa dipakai" '+
+  'style="width:100%;padding:12px;border:2px solid #0b2a6b;border-radius:10px;box-sizing:border-box">'+
+  '<button class="btn blue" id="btnTanyaBebas">🦉 TANYA NASA</button>'+
+  '<div id="jawabBebas"></div>';
+  panel.appendChild(kotak);
+
+  const ATURAN=[
+   [["kode","tidak bisa masuk","login"],"Cek lagi huruf dan angkanya Kak, jangan ada spasi, dan pastikan kode dipakai di 1 HP yang sama dengan saat pertama login. Kalau kodenya benar tapi tetap ditolak, coba tutup aplikasinya, bersihkan cache browser, lalu masuk lagi."],
+   [["ganti hp","hp baru","pindah hp"],"Kode akses terkunci di 1 HP Kak, demi keamanan, supaya satu kode tidak dipakai ramai-ramai. Pakai HP yang sama dengan saat pertama login ya."],
+   [["expired","kadaluarsa","masa aktif","berapa lama"],"Full Promo aktif 1 tahun sejak kode diterbitkan Kak. Lewat dari itu, ambil lagi Rp24.900 untuk 1 tahun berikutnya."],
+   [["bayar","qris","transfer","dana","ovo","gopay"],"Tap tombol AMBIL FULL PROMO di kartu Full Promo, scan QRIS pakai DANA, OVO, GoPay, ShopeePay, atau m-banking, bayar sesuai nominal uniknya, lalu tap tombol hijau konfirmasi dan kirim bukti bayarnya. Kode dikirim lewat WA sesudah terverifikasi."],
+   [["sudah bayar","belum dapat kode","kode belum"],"Pastikan Kakak sudah tap tombol hijau konfirmasi dan kirim bukti bayarnya ya. Kode dikirim sesudah nominal uniknya terverifikasi, di jam ramai bisa antre sebentar."],
+   [["harga","promo","berapa","diskon"],"Satu paket saja Kak, Full Promo Rp24.900 untuk 1 tahun, dari harga normal Rp39.900. Satu kode membuka 14 paket tryout dan Simulasi 110 CAT BKN."],
+   [["grup","group"],"Grup WA khusus peserta Full Promo Kak, linknya dikirim bersama kode akses sesudah pembayaran. Di grup ada info formasi, jadwal, dan diskusi soal tiap hari."],
+   [["pdf"],"PDF ringkasan materi dibagikan di grup peserta Full Promo Kak. Sambil itu, tryout gratis 45 soal dan Soal Harian bisa Kakak pakai tiap hari di aplikasi ini."],
+   [["formasi","jurusan","instansi"],"Formasi resmi diumumkan tiap instansi lewat SSCASN Kak, cocokkan jurusan Kakak dengan kualifikasi pendidikan di pengumumannya. Jangan daftar formasi yang jurusannya tidak sesuai, pasti gugur administrasi."],
+   [["password","lupa akun","sscasn"],"Di halaman login SSCASN ada menu lupa password Kak, resetnya pakai NIK, nomor KK, dan email yang terdaftar."],
+   [["dokumen","ditolak","verifikasi","sanggah","administrasi"],"Baca alasan penolakannya di akun SSCASN Kak, biasanya scan buram, dokumen tidak sesuai, atau akreditasi tidak terbaca. Perbaiki sesuai alasan itu, lalu ajukan sanggah di masa sanggah yang diumumkan instansi. Sanggah hanya untuk kesalahan verifikator, bukan untuk mengganti dokumen yang memang salah unggah."],
+   [["salah isi","salah data","ubah data"],"Selama belum klik akhiri pendaftaran, data di SSCASN masih bisa diubah Kak. Kalau sudah terlanjur diakhiri, data terkunci, dan NIK hanya bisa satu akun, jadi jangan buat akun baru."],
+   [["jadwal","kapan","pengumuman","dibuka"],"Jadwal resmi CPNS diumumkan BKN dan tiap instansi Kak, pantau sscasn.bkn.go.id dan bkn.go.id, jangan percaya tanggal dari sumber tidak resmi. Sambil menunggu, ini waktu terbaik latihan SKD."],
+   [["passing","nilai minimal","ambang"],"Passing grade SKD: TWK 65, TIU 80, TKP 166 Kak, harus lolos ketiganya sekaligus. Di hasil tryout aplikasi ini skor Kakak dibandingkan langsung dengan angka itu."],
+   [["materi","belajar apa","twk","tiu","tkp"],"SKD itu TWK 30 soal, TIU 35 soal, TKP 45 soal, total 110 dalam 100 menit Kak. Di aplikasi ini ada tryout per paket dan Simulasi 110 persis komposisi aslinya, lengkap dengan pembahasan AI tiap soal."],
+   [["bimbel","zoom","live class","kelas"],"Bimbel Live Zoom program terpisah Kak dan saat ini belum dibuka. Paket Full Promo adalah paket aplikasi, tetap lengkap tanpa ikut bimbel."],
+   [["error","lemot","tidak muncul","kosong","blank","masalah"],"Tutup aplikasinya, bersihkan cache browser, lalu buka lagi Kak, dan pastikan koneksi stabil. QRIS kosong biasanya karena koneksi, coba muat ulang halamannya."],
+   [["refund","uang kembali","batal"],"Paket yang sudah aktif kodenya tidak bisa dibatalkan Kak, karena aksesnya langsung terbuka semua. Makanya coba dulu tryout gratis 45 soalnya sebelum ambil Full Promo ya."],
+   [["umur","usia","ijazah","akreditasi","materai","foto"],"Syarat umur, ijazah, akreditasi, materai, dan foto mengikuti pengumuman resmi instansi tujuan Kak, tiap formasi bisa beda. Cek di SSCASN pada formasi yang Kakak incar."],
+   [["skb","wawancara","psikotes"],"Sesudah lolos SKD ada SKB Kak, isinya beda tiap instansi, bisa CAT, wawancara, atau praktik. Fokus SKD dulu, tanpa lolos passing grade tidak bisa lanjut."]
+  ];
+
+  function jawab(){
+    let t=document.getElementById("inputTanya").value.trim();
+    let box=document.getElementById("jawabBebas");
+    if(!t){box.innerHTML="<div class='chat'>🦉 <b>Nasa:</b> Ketik dulu pertanyaannya ya Kak.</div>";return;}
+    let rendah=t.toLowerCase(), ketemu=null;
+    for(let a of ATURAN){
+      if(a[0].some(function(k){return rendah.includes(k);})){ketemu=a[1];break;}
+    }
+    box.innerHTML="<div class='chat'>🦉 <b>Nasa:</b> "+(ketemu||
+      "Yang ini belum ada di catatan Nasa Kak. Coba pakai kata kunci lain, "+
+      "misalnya kode, bayar, promo, grup, formasi, dokumen, jadwal, atau passing grade. "+
+      "Atau pilih kategori di atas, jawabannya lengkap di sana.")+"</div>";
+  }
+  document.getElementById("btnTanyaBebas").onclick=jawab;
+  document.getElementById("inputTanya").addEventListener("keydown",function(e){
+    if(e.key==="Enter")jawab();
+  });
+  clearInterval(pasangTanya);
+},800);
+</script>
 </body></html>
