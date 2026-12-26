@@ -2827,4 +2827,31 @@ setInterval(function(){
   });
 },600);
 </script>
+ <script>
+// KIRIM DATA FORMULIR KE FIRESTORE (KOLEKSI leads)
+(function(){
+  var asli = window.simpanLead;
+  if (typeof asli !== "function") return;
+  window.simpanLead = function(){
+    asli();
+    try {
+      var lead = JSON.parse(localStorage.getItem("cpns_lead") || "null");
+      if (!lead || !lead.wa) return;
+      if (localStorage.getItem("cpns_lead_sent") === lead.wa) return;
+      fetch("https://firestore.googleapis.com/v1/projects/cpns-nasional/databases/(default)/documents/leads", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({fields: {
+          nama:    {stringValue: String(lead.nama || "").slice(0,60)},
+          wa:      {stringValue: String(lead.wa || "")},
+          target:  {stringValue: String(lead.target || "").slice(0,60)},
+          tanggal: {stringValue: String(lead.tanggal || new Date().toISOString()).slice(0,30)}
+        }})
+      }).then(function(r){
+        if (r.ok) localStorage.setItem("cpns_lead_sent", lead.wa);
+      }).catch(function(){});
+    } catch(e){}
+  };
+})();
+</script>
  </body></html>
