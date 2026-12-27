@@ -2913,7 +2913,7 @@ setInterval(function(){
   }
 
   document.querySelectorAll("#premiumMenu button").forEach(function(b){
-    var m = (b.innerText || "").match(/TRYOUT\s+(\d+)\s+-/);
+    var m = (b.innerText || "").match(/    var m = (b.innerText || "").match(/TRYOUT\s+(\d+)\b/);/);
     if (!m) return;
     var n = Number(m[1]);
     if (n < 2 || n > 10) return;
