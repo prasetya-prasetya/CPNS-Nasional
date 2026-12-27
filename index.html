@@ -2858,4 +2858,25 @@ setInterval(function(){
 // URUTAN BERANDA: Tryout Gratis, Soal Harian, sambutan/data, Panel Nasa
 (function(){var h=document.getElementById("home");if(!h)return;var cards=Array.prototype.slice.call(h.children);function find(t){for(var i=0;i<cards.length;i++){if((cards[i].innerText||"").indexOf(t)>=0)return cards[i];}return null;}var urut=[find("Tryout 1 - 45 Soal"),find("SOAL HARIAN GRATIS"),find("SIMPAN & MULAI LATIHAN")||find("Data Kakak sudah tersimpan"),find("Panel Nasa, Mentor AI")];urut.filter(Boolean).reverse().forEach(function(k){h.insertBefore(k,h.firstChild);});})();
 </script>
+ <script>
+// TRYOUT GRATIS AMBIL SOAL DARI DATABASE D1
+(function(){
+  var startLama = start;
+  start = async function(){
+    try {
+      var r = await fetch("https://cpns-kasir.hankaprasetya.workers.dev/soal?paket=tryout1");
+      var d = await r.json();
+      if (d.ok && d.soal && d.soal.length) {
+        soal = d.soal;
+        mode = "Tryout 1 Gratis";
+        i = 0;
+        jaw = new Array(soal.length).fill(-1);
+        mulai();
+        return;
+      }
+    } catch(e) {}
+    startLama();
+  };
+})();
+</script>
  </body></html>
