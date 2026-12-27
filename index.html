@@ -2879,4 +2879,63 @@ setInterval(function(){
   };
 })();
 </script>
- </body></html>
+<script>
+// LOGIN PREMIUM + TRYOUT 2-10 FULL DARI D1
+(function(){
+  var KASIR = "https://cpns-kasir.hankaprasetya.workers.dev";
+
+  loginKode = async function(){
+    var kode = document.getElementById("kodeInput").value.trim().toUpperCase();
+    var info = document.getElementById("loginInfo");
+    if (!kode) return info.innerText = "Isi kodenya dulu ya.";
+    info.innerText = "Mengecek kode...";
+    try {
+      var r = await fetch(KASIR + "/cek-kode?kode=" + encodeURIComponent(kode) + "&device=" + encodeURIComponent(deviceId));
+      var d = await r.json();
+      if (d.ok) {
+        localStorage.setItem("cpns_kode", kode);
+        document.getElementById("premiumMenu").classList.remove("hide");
+        document.getElementById("btnFull").style.display = (d.paket == "full") ? "block" : "none";
+        info.innerText = "✅ Selamat datang! Paket " + d.paket.toUpperCase() + " aktif sampai " + d.expired + ".";
+      } else {
+        info.innerText = "❌ " + (d.alasan || "kode tidak valid") + ". Hubungi admin ya.";
+      }
+    } catch(e) {
+      info.innerText = "❌ Internet bermasalah, coba lagi ya.";
+    }
+  };
+  document.getElementById("btnLogin").onclick = loginKode;
+
+  var kodeTersimpan = localStorage.getItem("cpns_kode");
+  if (kodeTersimpan) {
+    document.getElementById("kodeInput").value = kodeTersimpan;
+    loginKode();
+  }
+
+  document.querySelectorAll("#premiumMenu button").forEach(function(b){
+    var m = (b.innerText || "").match(/TRYOUT\s+(\d+)\s+-/);
+    if (!m) return;
+    var n = Number(m[1]);
+    if (n < 2 || n > 10) return;
+    b.onclick = async function(){
+      try {
+        var kode = localStorage.getItem("cpns_kode") || "";
+        var r = await fetch(KASIR + "/soal?paket=tryout" + n + "&kode=" + encodeURIComponent(kode));
+        var d = await r.json();
+        if (d.ok && d.soal && d.soal.length) {
+          soal = d.soal;
+          mode = "Tryout " + n + " Premium";
+          i = 0;
+          jaw = new Array(soal.length).fill(-1);
+          mulai();
+          return;
+        }
+        alert("Soal belum bisa dibuka: " + (d.alasan || "coba lagi ya Kak"));
+      } catch(e) {
+        alert("Internet bermasalah, coba lagi ya Kak");
+      }
+    };
+  });
+})();
+</script> 
+</body></html>
