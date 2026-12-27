@@ -2322,7 +2322,7 @@ setInterval(function(){
   // sembunyikan pertanyaan Nasa kedaluwarsa, apa pun bentuk elemennya
   document.querySelectorAll("#home *").forEach(function(el){
     if(el.children.length>0)return;
-    let t=(el.innerText||el.textContent||"").trim();
+    let t=(el.innerText||el.||"").trim();
     if(t==="Bedanya Premium dan Promo-Full apa?"||
        t==="Bimbel Live Zoom termasuk tidak?"){
       let kotak=el.closest("button,div,li,a")||el;
@@ -2432,7 +2432,7 @@ setInterval(function(){
   // sembunyikan pertanyaan dan jawaban soal PDF
   document.querySelectorAll("#home *").forEach(function(el){
     if(el.children.length>0)return;
-    let t=(el.innerText||el.textContent||"").trim();
+    let t=(el.innerText||el.||"").trim();
     if(t==="PDF free-nya apa saja?"||
        t==="Bisa minta PDF tanpa beli?"||
        t.includes("PDF khusus peserta berbayar")||
@@ -2913,7 +2913,7 @@ setInterval(function(){
   }
 
   document.querySelectorAll("#premiumMenu button").forEach(function(b){
-        var m = (b.textContent || "").match(/TRYOUT\s+(\d+)\b/);
+            var m = (b.textContent || "").match(/TRYOUT\s+(\d+?)(?:\s*-\s*45|45\s*Soal)/i);
     if (!m) return;
     var n = Number(m[1]);
     if (n < 2 || n > 10) return;
