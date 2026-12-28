@@ -2971,4 +2971,76 @@ setInterval(function(){
   var nasa=find("Panel Nasa, Mentor AI"); if(nasa)h.appendChild(nasa);
 })();
 </script>
+ <script>
+// ===== PERBAIKAN CPNS.MOM v1: satu blok, ganti semua tambalan lama =====
+(function(){
+  var h=document.getElementById("home"); if(!h) return;
+  var SALURAN="https://whatsapp.com/channel/0029VbA7WO06rsQmvWcrCY2g";
+  var cards=Array.prototype.slice.call(h.children);
+  function find(t){for(var i=0;i<cards.length;i++){if((cards[i].innerText||"").indexOf(t)>=0)return cards[i];}return null;}
+  function findAll(t){return cards.filter(function(k){return (k.innerText||"").indexOf(t)>=0;});}
+
+  // 1) Header: ganti klaim FR lama
+  var hd=document.querySelector("header");
+  if(hd) hd.innerHTML=hd.innerHTML.replace(/Berdasarkan FR[^<]*/,"Berdasarkan Kisi-Kisi Resmi BKN (Badan Kepegawaian Negara), soal ditulis orisinal mengikuti pola SKD terbaru");
+
+  // 2) Harga di semua kartu: 24.900 jadi 19.000, coretan 39.900 jadi 39.000
+  cards.forEach(function(k){
+    k.innerHTML=k.innerHTML.split("24.900").join("19.000").split("39.900").join("39.000").split("24900").join("19000");
+  });
+
+  // 3) Form Info CPNS diganti tombol Saluran WA
+  var info=find("Mau Info CPNS")||find("Data Kakak sudah tersimpan");
+  if(info){
+    info.innerHTML="<h3>📢 Info CPNS di Saluran WhatsApp</h3>"+
+    "<p class='small'>Info formasi, jadwal SKD, soal harian gratis, dan PDF informasi resmi dari pemerintah dibagikan di Saluran WA CPNS-Nasional. Ketuk tombol di bawah untuk mengikuti, gratis.</p>"+
+    "<a class='btn green' target='_blank' href='"+SALURAN+"'>📲 IKUTI SALURAN WA CPNS-NASIONAL</a>";
+  }
+
+  // 4) Buang kartu kembar: Login dan Panel Nasa sisakan satu
+  ["LOGIN KODE FULL PROMO","Panel Nasa, Mentor AI"].forEach(function(t){
+    var semua=findAll(t);
+    for(var i=1;i<semua.length;i++) semua[i].remove();
+  });
+
+  // 5) Bersihkan Panel Nasa: hapus topik lama, sesuaikan jawaban
+  var nasa=find("Panel Nasa, Mentor AI");
+  var terlarang=["Grup & PDF","Grup & Pdf","Bimbel","PDF ringkasan","ringkasan TWK","Sudah bayar tapi belum dapat kode","kirim bukti","bukti bayar","nominal unik"];
+  function bersihkanNasa(){
+    if(!nasa) return;
+    nasa.querySelectorAll("button,.chip").forEach(function(b){
+      var t=b.innerText||"";
+      terlarang.forEach(function(x){ if(t.indexOf(x)>=0) b.remove(); });
+    });
+    var jalan=document.createTreeWalker(nasa,NodeFilter.SHOW_TEXT);
+    var simpul;
+    while(simpul=jalan.nextNode()){
+      simpul.nodeValue=simpul.nodeValue
+        .split("24.900").join("19.000")
+        .split("grup peserta").join("Saluran WA CPNS-Nasional")
+        .split("grup WA").join("Saluran WA")
+        .split("Grup WA").join("Saluran WA");
+    }
+  }
+  bersihkanNasa();
+  if(nasa) new MutationObserver(bersihkanNasa).observe(nasa,{childList:true,subtree:true});
+
+  // 6) Susun ulang beranda
+  var urut=[find("Tryout 1 - 45 Soal"),find("FULL PROMO, BUKA SEMUA"),find("LOGIN KODE FULL PROMO"),info,find("SOAL HARIAN GRATIS"),nasa];
+  urut.filter(Boolean).forEach(function(k){h.appendChild(k);});
+  if(nasa) h.appendChild(nasa);
+
+  // 7) Menu bawah: arahkan tegas
+  var nav=document.getElementById("navBawah");
+  if(nav){
+    var tujuan=[["Beranda",cards[0]],["Tryout",find("Tryout 1 - 45 Soal")],["Harian",find("SOAL HARIAN GRATIS")],["Nasa",nasa],["Full Promo",find("FULL PROMO, BUKA SEMUA")]];
+    Array.prototype.slice.call(nav.children).forEach(function(b){
+      var teks=b.innerText||"";
+      tujuan.forEach(function(p){
+        if(teks.indexOf(p[0])>=0 && p[1]) b.onclick=function(){p[1].scrollIntoView({behavior:"smooth"});};
+      });
+    });
+  }
+})();
+</script>
 </body></html>
