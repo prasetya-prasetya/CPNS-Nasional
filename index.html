@@ -2939,4 +2939,36 @@ setInterval(function(){
   });
 })();
 </script> 
+ <script>
+// SUSUN ULANG BERANDA + HARGA 19.000 + SALURAN WA
+(function(){
+  var h=document.getElementById("home"); if(!h) return;
+  var cards=Array.prototype.slice.call(h.children);
+  function find(t){for(var i=0;i<cards.length;i++){if((cards[i].innerText||"").indexOf(t)>=0)return cards[i];}return null;}
+  function findAll(t){return cards.filter(function(k){return (k.innerText||"").indexOf(t)>=0;});}
+
+  // 1) Harga: 24.900 jadi 19.000, coretan 39.900 jadi 39.000
+  cards.forEach(function(k){
+    k.innerHTML=k.innerHTML.split("24.900").join("19.000").split("39.900").join("39.000").split("24900").join("19000");
+  });
+
+  // 2) Form Info CPNS diganti tombol Saluran WA
+  var info=find("Mau Info CPNS")||find("Data Kakak sudah tersimpan");
+  if(info){
+    info.innerHTML="<h3>📢 Info CPNS di Saluran WhatsApp</h3>"+
+    "<p class='small'>Info formasi, jadwal SKD, dan soal harian gratis dibagikan di Saluran WA CPNS-Nasional. Ketuk tombol di bawah untuk mengikuti, gratis.</p>"+
+    "<a class='btn green' target='_blank' href='https://whatsapp.com/channel/0029VbA7WO06rsQmvWcrCY2g'>📲 IKUTI SALURAN WA CPNS-NASIONAL</a>";
+  }
+
+  // 3) Login dobel: buang yang kedua
+  var login=findAll("LOGIN KODE FULL PROMO");
+  for(var i=1;i<login.length;i++){login[i].remove();}
+
+  // 4) Susun ulang: Tryout 1, Full Promo, Login, Saluran WA, Soal Harian, Nasa
+  var urut=[find("Tryout 1 - 45 Soal"),find("FULL PROMO, BUKA SEMUA"),login[0],info,find("SOAL HARIAN GRATIS"),find("Panel Nasa, Mentor AI")];
+  urut.filter(Boolean).forEach(function(k){h.appendChild(k);});
+  // Kartu lain (ranking, menu tryout, dll) tetap di tengah, Nasa dipaksa paling bawah
+  var nasa=find("Panel Nasa, Mentor AI"); if(nasa)h.appendChild(nasa);
+})();
+</script>
 </body></html>
