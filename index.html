@@ -3078,7 +3078,12 @@ setInterval(function(){
       var semua=findAll(t);
       for(var i=1;i<semua.length;i++) semua[i].remove();
     });
-    var nasa=find("Panel Nasa, Mentor AI");
+       // Kartu Saluran WA kembar: sisakan yang ada tombolnya
+    var infoSemua=findAll("Info CPNS di Saluran WhatsApp");
+    var infoUtama=infoSemua.filter(function(k){return (k.innerText||"").indexOf("IKUTI SALURAN")>=0;})[0]||infoSemua[0];
+    infoSemua.forEach(function(k){ if(k!==infoUtama) k.remove(); });
+    if(infoUtama) info=infoUtama; 
+   var nasa=find("Panel Nasa, Mentor AI");
     // 5) Bersihkan isi Nasa
     if(nasa){
       nasa.querySelectorAll("button,.chip").forEach(function(b){
@@ -3117,9 +3122,4 @@ setInterval(function(){
   }
 })();
 </script>
-     // Kartu Saluran WA kembar: sisakan yang ada tombolnya
-    var infoSemua=findAll("Info CPNS di Saluran WhatsApp");
-    var infoUtama=infoSemua.filter(function(k){return (k.innerText||"").indexOf("IKUTI SALURAN")>=0;})[0]||infoSemua[0];
-    infoSemua.forEach(function(k){ if(k!==infoUtama) k.remove(); });
-    if(infoUtama) info=infoUtama;
 </body></html>
