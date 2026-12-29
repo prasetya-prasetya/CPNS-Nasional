@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CPNS-Nasional</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial;margin:0;background:#eef2f7;color:#14213d;padding-bottom:78px}
+header{background:linear-gradient(135deg,#071f4d,#0b3b8f);color:#fff;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.9;font-size:13px}
+.wrap{max-width:520px;margin:auto;padding:14px}.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(11,42,107,.08)}
+.card h2{margin:6px 0;font-size:20px}.small{font-size:13px;color:#5b6b82;line-height:1.55}.badge{display:inline-block;background:#fff3e0;color:#e65100;font-weight:700;font-size:12px;padding:4px 10px;border-radius:99px}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none;font-size:15px}
+.blue{background:#0b3b8f;color:#fff}.orange{background:#ff7a00;color:#fff}.green{background:#1faa55;color:#fff}.purple{background:#7c3aed;color:#fff}.grey{background:#e5eaf2;color:#14213d}
+.promo{border:2px solid #ffb300;background:#fffaf0}.harga{font-size:26px;font-weight:800;color:#e65100}.coret{text-decoration:line-through;color:#8a97a8}
+input{width:100%;padding:13px;border:1.5px solid #ccd6e4;border-radius:12px;font-size:16px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid button{padding:12px 6px;border:0;border-radius:12px;background:#eaf0fb;color:#0b3b8f;font-weight:700;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin-top:9px;border:1.5px solid #d7e0ee;border-radius:12px;background:#fff;font-size:15px;cursor:pointer}
+.correct{background:#e6f7ec;border-color:#1faa55}.wrong{background:#fdecec;border-color:#d32f2f}
+.chat{background:#f1f6ff;border-radius:12px;padding:12px;margin-top:12px;line-height:1.55;font-size:14px}
+.nav{display:flex;gap:9px}.nav button{flex:1}.hide{display:none!important}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e1e8f2;display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));font-size:11px;color:#5b6b82;z-index:9}
+.bottom b{color:#0b3b8f}.bottom span{text-align:center}
+.prog{height:8px;background:#e5eaf2;border-radius:99px;overflow:hidden}.prog div{height:100%;background:#ff7a00;transition:.3s}
+</style></head><body>
+<header><h1>🇮🇩 CPNS-Nasional</h1><p>Tryout SKD • TWK TIU TKP • Pembahasan AI</p><p>Berdasarkan Kisi-Kisi Resmi BKN, soal ditulis orisinal mengikuti pola SKD terbaru</p></header>
+<div class="wrap" id="home">
+<div class="card"><span class="badge">🎁 SOAL HARIAN GRATIS</span><h2>5 Soal Hari Ini</h2><p class="small" id="tgl"></p><button class="btn orange" onclick="startHarian()">▶ KERJAKAN 5 SOAL HARIAN</button></div>
+<div class="card"><span class="badge">GRATIS</span><h2>Tryout 1 - 45 Soal</h2><p class="small">TWK 15 • TIU 15 • TKP 15<br>✅ Pembahasan AI + Trik Cepat<br>✅ Suara AI membacakan pembahasan<br>✅ Analisa kelemahan per kategori</p><button class="btn blue" onclick="ambilSoal('tryout1','Tryout 1 Gratis',false)">▶ MULAI 45 SOAL GRATIS</button></div><div class="card promo"><span class="badge">⭐ FULL PROMO</span><h2>940 Soal Siap Latihan</h2><p class="small">16 paket tryout (720 soal) + Full 110 Simulasi CAT + Simulasi 2 (110 soal)<br>✅ Semua pembahasan AI<br>✅ Masa aktif 1 tahun, 1 kode untuk 1 HP</p><p><span class="coret">Rp39.000</span> <span class="harga">Rp19.000</span> / tahun</p><a class="btn orange" href="https://cpns-kasir.hankaprasetya.workers.dev/bayar">💳 AMBIL FULL PROMO VIA QRIS Rp19.000</a></div>
+<div class="card" id="loginCard"><h2>🔑 Login Kode Premium</h2><p class="small">Sudah beli? Masukkan kode dari admin. 1 kode hanya untuk 1 HP.</p><input id="kodeInput" placeholder="Contoh: CPNS-XXXX-XXXX" style="text-transform:uppercase"><button class="btn blue" onclick="loginKode()">MASUK PREMIUM</button><p class="small" id="loginInfo"></p>
+<div id="premiumMenu" class="hide"><p class="small"><b>Pilih paket:</b></p><div class="grid" id="gridTryout"></div><button class="btn purple" onclick="ambilSoal('full110','Full 110 Simulasi CAT',true)">🔥 FULL 110 SIMULASI CAT</button><button class="btn purple" onclick="ambilSoal('simulasi2','Simulasi 2 - 110 Soal',true)">🔥 SIMULASI 2 - 110 SOAL</button></div></div>
+<div class="card"><h2>🦉 Tanya Nasa</h2><p class="small">Tanya seputar Pancasila, deret TIU, TKP nilai 5, atau passing grade.</p><input id="q" placeholder="Contoh: sila ke 3 apa?" onkeydown="if(event.key=='Enter')tanyaNasa()"><button class="btn blue" onclick="tanyaNasa()">TANYA NASA</button><div id="jawabNasa" class="chat hide"></div></div>
+<div class="card"><h2>📢 Info CPNS</h2><p class="small">Pengumuman resmi BKN dan info seleksi CPNS dibagikan di saluran WhatsApp kami.</p><a class="btn green" target="_blank" href="https://whatsapp.com/channel/0029VbA7WO06rsQmvWcrCY2g">IKUTI SALURAN WHATSAPP</a></div>
+</div>
+<div class="wrap hide" id="tryout"><div class="card"><b id="title"></b><div class="prog" style="margin:10px 0"><div id="bar"></div></div><p class="small" id="sumber"></p><p id="soalTxt" style="font-size:17px;line-height:1.55"></p><div id="opsi"></div><div id="bahas" class="chat hide"></div><button class="btn purple hide" id="videoBtn" onclick="bicara()">▶ DENGARKAN PEMBAHASAN</button><div class="nav"><button class="btn grey" id="prevBtn" onclick="prevQ()">← SEBELUMNYA</button><button class="btn blue" id="nextBtn" onclick="nextQ()">BERIKUTNYA →</button></div><button class="btn grey" onclick="keHome()">✖ KELUAR</button></div></div>
+<div class="wrap hide" id="hasil"><div class="card"><h2 id="judulHasil"></h2><p id="skor" style="font-size:17px;line-height:1.7"></p><div id="analisis" class="chat"></div><a class="btn orange" href="https://cpns-kasir.hankaprasetya.workers.dev/bayar">💳 AMBIL FULL PROMO Rp19.000</a><button class="btn blue" onclick="keHome()">← KEMBALI KE BERANDA</button></div></div>
+<nav class="bottom"><span><b>🏠<br>Beranda</b></span><span onclick="document.getElementById('loginCard').scrollIntoView({behavior:'smooth'})">📝<br>Tryout</span><span onclick="document.getElementById('q').scrollIntoView({behavior:'smooth'})">🦉<br>Tanya Nasa</span><span onclick="window.open('https://whatsapp.com/channel/0029VbA7WO06rsQmvWcrCY2g')">📢<br>Info</span></nav>
+<script>
+const KASIR="https://cpns-kasir.hankaprasetya.workers.dev";
+let deviceId=localStorage.getItem("cpns_device");if(!deviceId){deviceId="dev-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);localStorage.setItem("cpns_device",deviceId)}
+let soal=[],mode="",i=0,jaw=[];
+document.getElementById("tgl").innerText=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+let grid=document.getElementById("gridTryout");
+for(let n=2;n<=16;n++){let b=document.createElement("button");b.innerText="TRYOUT "+n;b.onclick=()=>ambilSoal("tryout"+n,"Tryout "+n+" Premium",true);grid.appendChild(b)}
+  async function loginKode(){let kode=document.getElementById("kodeInput").value.trim().toUpperCase(),info=document.getElementById("loginInfo");if(!kode)return info.innerText="Isi kodenya dulu ya.";info.innerText="Mengecek kode...";
+try{let r=await fetch(KASIR+"/cek-kode?kode="+encodeURIComponent(kode)+"&device="+encodeURIComponent(deviceId));let d=await r.json();
+if(d.ok){localStorage.setItem("cpns_kode",kode);document.getElementById("premiumMenu").classList.remove("hide");info.innerText="✅ Selamat datang! Paket "+String(d.paket).toUpperCase()+" aktif sampai "+d.expired+"."}
+else info.innerText="❌ "+(d.alasan||"kode tidak valid")+". Hubungi admin ya."}catch(e){info.innerText="❌ Internet bermasalah, coba lagi ya."}}
+let tersimpan=localStorage.getItem("cpns_kode");if(tersimpan){document.getElementById("kodeInput").value=tersimpan;loginKode()}
+async function ambilSoal(paket,nama,premium){try{let url=KASIR+"/soal?paket="+paket;if(premium)url+="&kode="+encodeURIComponent(localStorage.getItem("cpns_kode")||"");
+let r=await fetch(url);let d=await r.json();if(d.ok&&d.soal&&d.soal.length){soal=d.soal;mode=nama;i=0;jaw=new Array(soal.length).fill(-1);mulai();return}
+alert("Soal belum bisa dibuka: "+(d.alasan||"coba lagi ya Kak"))}catch(e){alert("Internet bermasalah, coba lagi ya Kak")}}
+function startHarian(){mode="Soal Harian";let tgl=new Date();let awal=(tgl.getDate()*5)%45;soal=[];for(let k=0;k<5;k++)soal.push(SH[(awal+k)%45]);i=0;jaw=new Array(5).fill(-1);mulai()}
+function mulai(){home.classList.add("hide");hasil.classList.add("hide");tryout.classList.remove("hide");window.scrollTo(0,0);show()}
+function keHome(){tryout.classList.add("hide");hasil.classList.add("hide");home.classList.remove("hide");window.scrollTo(0,0);speechSynthesis.cancel()}
+function show(){let s=soal[i];title.innerText=mode+" • Soal "+(i+1)+"/"+soal.length;bar.style.width=((i+1)/soal.length*100)+"%";
+sumber.innerText="📚 "+s[0]+" • "+s[1]+" • Kisi-Kisi BKN";soalTxt.innerText=s[2];opsi.innerHTML="";
+s[3].forEach((o,idx)=>{let b=document.createElement("button");b.className="opt";b.innerText="ABCDE"[idx]+". "+o;
+if(jaw[i]!==-1){b.disabled=true;if(idx===s[4])b.classList.add("correct");else if(idx===jaw[i])b.classList.add("wrong")}
+b.onclick=()=>{jaw[i]=idx;show()};opsi.appendChild(b)});
+if(jaw[i]!==-1){bahas.innerHTML="<b>🤖 Pembahasan AI:</b> "+s[5];bahas.classList.remove("hide");videoBtn.classList.remove("hide")}
+else{bahas.classList.add("hide");videoBtn.classList.add("hide")}
+prevBtn.style.visibility=i===0?"hidden":"visible";nextBtn.innerText=i===soal.length-1?"SELESAI ✓":"BERIKUTNYA →"}
+function prevQ(){if(i>0){i--;show()}}
+function nextQ(){if(jaw[i]===-1)return alert("Pilih jawaban dulu ya");if(i<soal.length-1){i++;show()}else finish()}
+function bicara(){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance("Pembahasan. "+soal[i][5]);u.lang="id-ID";speechSynthesis.speak(u)}
+function finish(){let skor={TWK:0,TIU:0,TKP:0};jaw.forEach((j,idx)=>{if(j===soal[idx][4])skor[soal[idx][0]]+=5});
+let tot=skor.TWK+skor.TIU+skor.TKP;tryout.classList.add("hide");hasil.classList.remove("hide");judulHasil.innerText="Hasil "+mode;
+document.getElementById("skor").innerHTML="Total <b>"+tot+"</b><br>TWK "+skor.TWK+" • TIU "+skor.TIU+" • TKP "+skor.TKP;
+analisis.innerHTML="<b>🤖 Analisa AI:</b> Target passing grade TWK 65, TIU 80, TKP 166. Fokus latihan di kategori dengan skor terendah dulu ya, Kak.";window.scrollTo(0,0)}
+function tanyaNasa(){let q=document.getElementById("q").value.toLowerCase(),box=document.getElementById("jawabNasa");let a="Tanya soal Pancasila, deret, TKP nilai 5, atau passing grade ya, Kak. Contoh: sila ke 3 apa?";
+if(q.includes("pancasila")||q.includes("sila"))a="Pancasila: 1 Ketuhanan (Bintang), 2 Kemanusiaan (Rantai), 3 Persatuan (Beringin), 4 Kerakyatan (Kepala Banteng), 5 Keadilan Sosial (Padi dan Kapas). Triknya: K-K-P-K-K.";
+else if(q.includes("deret"))a="Deret TIU: lihat selisih antarangka dulu. Kalau selisihnya berpola naik, lanjutkan polanya. Contoh 2,6,12,20,30 selisih 4,6,8,10, berikutnya +12 jadi 42.";
+else if(q.includes("tkp"))a="TKP nilai 5: pilih sikap paling proaktif, melayani, jujur, dan memberi solusi resmi. Hindari pilihan menunggu, mengeluh, atau menyalahkan orang lain.";
+else if(q.includes("passing"))a="Passing grade SKD: TWK 65, TIU 80, TKP 166. Lewat ketiganya baru lanjut ke SKB.";
+box.innerText="🦉 Nasa: "+a;box.classList.remove("hide")}
+</script>
+<script>
+  async function startHarian(){try{let r=await fetch(KASIR+"/soal?paket=tryout1");let d=await r.json();
+if(d.ok&&d.soal&&d.soal.length){let awal=(new Date().getDate()*5)%d.soal.length;soal=[];
+for(let k=0;k<5;k++)soal.push(d.soal[(awal+k)%d.soal.length]);
+mode="Soal Harian";i=0;jaw=new Array(5).fill(-1);mulai();return}
+alert("Soal harian belum bisa dibuka, coba lagi ya Kak")}catch(e){alert("Internet bermasalah, coba lagi ya Kak")}}
+</script></body></html>
