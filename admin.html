@@ -18,9 +18,29 @@ input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6p
 <input id="sandi" type="password" placeholder="Kata sandi admin">
 </div>
 <div class="card">
-<h3>🎟️ Buat Kode Full Promo</h3>
+<h3>🎟️ Buat Kode Pembeli</h3>
 <input id="nama" placeholder="Nama pembeli">
 <input id="wa" placeholder="Nomor WA pembeli, contoh 081234567890" inputmode="tel">
+  <select id="paket" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff">
+<option value="full">FULL PROMO Rp19.000/tahun</option>
+<option value="tryout2">Tryout 2 saja Rp6.000</option>
+<option value="tryout3">Tryout 3 saja Rp6.000</option>
+<option value="tryout4">Tryout 4 saja Rp6.000</option>
+<option value="tryout5">Tryout 5 saja Rp6.000</option>
+<option value="tryout6">Tryout 6 saja Rp6.000</option>
+<option value="tryout7">Tryout 7 saja Rp6.000</option>
+<option value="tryout8">Tryout 8 saja Rp6.000</option>
+<option value="tryout9">Tryout 9 saja Rp6.000</option>
+<option value="tryout10">Tryout 10 saja Rp6.000</option>
+<option value="tryout11">Tryout 11 saja Rp6.000</option>
+<option value="tryout12">Tryout 12 saja Rp6.000</option>
+<option value="tryout13">Tryout 13 saja Rp6.000</option>
+<option value="tryout14">Tryout 14 saja Rp6.000</option>
+<option value="tryout15">Tryout 15 saja Rp6.000</option>
+<option value="tryout16">Tryout 16 saja Rp6.000</option>
+<option value="full110">Simulasi 1 CAT Rp10.000</option>
+<option value="simulasi2">Simulasi 2 CAT Rp10.000</option>
+</select>
 <button class="btn" onclick="buat()">⚡ BUAT KODE OTOMATIS</button>
 <p id="hasil" class="chat hide"></p>
 </div>
@@ -34,11 +54,12 @@ async function buat(){
     const r=await fetch("https://cpns-kasir.hankaprasetya.workers.dev/admin-buat-kode",{
       method:"POST",
       headers:{"Content-Type":"application/json","X-Admin-Secret":document.getElementById("sandi").value},
-      body:JSON.stringify({nama:document.getElementById("nama").value,wa:document.getElementById("wa").value})
+      body:JSON.stringify({nama:document.getElementById("nama").value,wa:document.getElementById("wa").value,paket:document.getElementById("paket").value})
     });
     const d=await r.json();
     if(!d.ok) throw new Error(d.alasan||"gagal");
-    const pesan="Halo Kak "+d.nama+", terima kasih sudah ambil FULL PROMO CPNS-Nasional Rp19.000/tahun. Kode akses Kakak: "+d.kode+" (aktif sampai "+d.expired+"). Cara pakai: buka cpns.mom, masukkan kode itu di kotak LOGIN KODE FULL PROMO, klik MASUK. Satu kode untuk satu HP ya Kak. Semangat belajarnya!";
+const label={full:"FULL PROMO CPNS-Nasional Rp19.000/tahun",full110:"Simulasi 1 CAT Rp10.000",simulasi2:"Simulasi 2 CAT Rp10.000"}[d.paket]||("Tryout "+d.paket.replace("tryout","")+" Rp6.000");
+const pesan="Halo Kak "+d.nama+", terima kasih sudah ambil "+label+". Kode akses Kakak: "+d.kode+" (aktif sampai "+d.expired+"). Login pertama kali di HP yang akan dipakai seterusnya ya Kak, karena kode terikat ke perangkat pertama.";
     kotak.innerHTML="✅ Kode untuk <b>"+d.nama+"</b>:<br><span style='font-size:22px'><b>"+d.kode+"</b></span><br>Aktif sampai "+d.expired+"<br><br>"+
       (d.wa?("<a class='btn green' target='_blank' href='https://wa.me/"+d.wa+"?text="+encodeURIComponent(pesan)+"'>KIRIM KODE KE WA PEMBELI</a>"):"Nomor WA kosong, salin kodenya manual ya Kak.");
   }catch(e){ kotak.innerHTML="❌ Gagal: "+e.message; }
