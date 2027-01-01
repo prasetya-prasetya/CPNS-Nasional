@@ -39,16 +39,29 @@ let soal=[],mode="",i=0,jaw=[];
 document.getElementById("tgl").innerText=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 let grid=document.getElementById("gridTryout");
 for(let n=2;n<=16;n++){let b=document.createElement("button");b.innerText="TRYOUT "+n;b.onclick=()=>ambilSoal("tryout"+n,"Tryout "+n+" Premium",true);grid.appendChild(b)}
+  function tandaiPaket(paket){
+document.querySelectorAll("#gridTryout button").forEach((b,i)=>{
+let n=i+2,p="tryout"+n;
+if(paket==="full"||paket===p){b.style.background="#16a34a";b.style.color="#fff";b.innerText="✅ TRYOUT "+n;b.onclick=()=>ambilSoal(p,"Tryout "+n+" Premium",true)}
+else{b.style.background="#e5e7eb";b.style.color="#6b7280";b.innerText="🔒 TRYOUT "+n+" Rp6rb";b.onclick=()=>window.open("https://wa.me/6285226211920?text="+encodeURIComponent("Halo Kak, saya mau ambil Tryout "+n+" Rp6.000"),"_blank")}
+});
+let sim=[["full110","Simulasi 1 CAT"],["simulasi2","Simulasi 2 CAT"]];
+document.querySelectorAll("#premiumMenu .btn.purple").forEach((b,i)=>{
+let p=sim[i][0],label=sim[i][1];
+if(paket==="full"||paket===p){b.innerText="✅ "+label.toUpperCase();b.onclick=()=>ambilSoal(p,label,true)}
+else{b.style.background="#e5e7eb";b.style.color="#6b7280";b.innerText="🔒 "+label.toUpperCase()+" Rp10rb";b.onclick=()=>window.open("https://wa.me/6285226211920?text="+encodeURIComponent("Halo Kak, saya mau ambil "+label+" Rp10.000"),"_blank")}
+});
+}
   async function loginKode(){let kode=document.getElementById("kodeInput").value.trim().toUpperCase(),info=document.getElementById("loginInfo");if(!kode)return info.innerText="Isi kodenya dulu ya.";info.innerText="Mengecek kode...";
 try{let r=await fetch(KASIR+"/cek-kode?kode="+encodeURIComponent(kode)+"&device="+encodeURIComponent(deviceId));let d=await r.json();
-if(d.ok){localStorage.setItem("cpns_kode",kode);document.getElementById("premiumMenu").classList.remove("hide");info.innerText="✅ Selamat datang! Paket "+String(d.paket).toUpperCase()+" aktif sampai "+d.expired+"."}
+if(d.ok){localStorage.setItem("cpns_kode",kode);document.getElementById("premiumMenu").classList.remove("hide");tandaiPaket(d.paket);info.innerText="✅ Selamat datang! Paket "+String(d.paket).toUpperCase()+" aktif sampai "+d.expired+"."}
 else info.innerText="❌ "+(d.alasan||"kode tidak valid")+". Hubungi admin ya."}catch(e){info.innerText="❌ Internet bermasalah, coba lagi ya."}}
 let tersimpan=localStorage.getItem("cpns_kode");if(tersimpan){document.getElementById("kodeInput").value=tersimpan;loginKode()}
 async function ambilSoal(paket,nama,premium){try{let url=KASIR+"/soal?paket="+paket;if(premium)url+="&kode="+encodeURIComponent(localStorage.getItem("cpns_kode")||"");
 let r=await fetch(url);let d=await r.json();if(d.ok&&d.soal&&d.soal.length){soal=d.soal;mode=nama;i=0;jaw=new Array(soal.length).fill(-1);mulai();return}
 alert("Soal belum bisa dibuka: "+(d.alasan||"coba lagi ya Kak"))}catch(e){alert("Internet bermasalah, coba lagi ya Kak")}}
 function startHarian(){mode="Soal Harian";let tgl=new Date();let awal=(tgl.getDate()*5)%45;soal=[];for(let k=0;k<5;k++)soal.push(SH[(awal+k)%45]);i=0;jaw=new Array(5).fill(-1);mulai()}
-function mulai(){home.classList.add("hide");hasil.classList.add("hide");tryout.classList.remove("hide");window.scrollTo(0,0);show()}
+function mulai(){home.classList.add("hide");hasil.classList.add("hide");tryout.classList.remove("hide");;window.scrollTo(0,0);show()}
 function keHome(){tryout.classList.add("hide");hasil.classList.add("hide");home.classList.remove("hide");window.scrollTo(0,0);speechSynthesis.cancel()}
 function show(){let s=soal[i];title.innerText=mode+" • Soal "+(i+1)+"/"+soal.length;bar.style.width=((i+1)/soal.length*100)+"%";
 sumber.innerText="📚 "+s[0]+" • "+s[1]+" • Kisi-Kisi BKN";soalTxt.innerText=s[2];opsi.innerHTML="";
