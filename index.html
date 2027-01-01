@@ -90,7 +90,7 @@ prevBtn.style.visibility=i===0?"hidden":"visible";nextBtn.innerText=i===soal.len
 function prevQ(){if(i>0){i--;show()}}
 function nextQ(){if(jaw[i]===-1)return alert("Pilih jawaban dulu ya");if(i<soal.length-1){i++;show()}else finish()}
 function bicara(){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance("Pembahasan. "+soal[i][5]);u.lang="id-ID";speechSynthesis.speak(u)}
-function finish(){clearInterval(timerInt);document.getElementById("timer").innerText="";let skor={TWK:0,TIU:0,TKP:0};jaw.forEach((j,idx)=>{if(j===soal[idx][4])skor[soal[idx][0]]+=5});
+function finish(){clearInterval(timerInt);document.getElementById("timer").innerText="";let skor={TWK:0,TIU:0,TKP:0};jaw.forEach((j,idx)=>{skor[soal[idx][0]]+=(soal[idx][6]&&j>=0?soal[idx][6][j]:(j===soal[idx][4]?5:0))});
 let tot=skor.TWK+skor.TIU+skor.TKP;tryout.classList.add("hide");hasil.classList.remove("hide");judulHasil.innerText="Hasil "+mode;
 document.getElementById("skor").innerHTML="Total <b>"+tot+"</b><br>TWK "+skor.TWK+" • TIU "+skor.TIU+" • TKP "+skor.TKP;
 analisis.innerHTML="<b>🤖 Analisa AI:</b> Target passing grade TWK 65, TIU 80, TKP 166. Fokus latihan di kategori dengan skor terendah dulu ya, Kak.";window.scrollTo(0,0)}
